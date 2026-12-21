@@ -12,3 +12,6 @@ Run and jump through a dark cave. Every course teaches one trick, and its shortc
 | `studio/PHASE.md` | What's being built right now |
 | `studio/DECISIONS.md` | Every decision, with the date and the reason |
 | `CLAUDE.md` | The rules the AI builder follows |
+
+## License
+[MIT](LICENSE). You can read, copy, change, and reuse this code, including in your own games. Just keep the license notice.
