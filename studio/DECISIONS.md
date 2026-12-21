@@ -4,6 +4,7 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-21 | MIT license, the same as Lantern Echo | "I don't think the license has to change this time around" | Randall |
 | 2026-12-21 | The Brief is re-approved, and planning is closed | The outside review's open items are in the Brief or go to the piece gym | Randall |
 | 2026-12-21 | The repo is public from the start | Randall OK'd it before the build began | Randall |
 | 2026-12-21 | The twist stays open until the core slice gate. The Echo ghost is one candidate, no longer the default | The ghost is "technically not a new twist", and he wants to see the core loop in action first | Randall |
