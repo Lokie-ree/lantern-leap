@@ -1,12 +1,13 @@
 # Lantern Leap: current phase
 
-**Phase:** 2 of 5, Core slice. Not started yet
-**Sittings used:** 0 of 3
+**Phase:** 2 of 5, Core slice. Started 2026-12-21
+**Sittings used:** 1 of 3
 **Gate to pass:** Randall plays Course 1 and says "pass". He also picks the twist at this gate.
 **Rule:** only what's on this list. New ideas go to the parking lot in `GAME_BRIEF.md`.
 
 ## This phase's list
 - [ ] **Sitting 1, the player in one test room:** run, jump, hold to jump higher, coyote time, jump buffer. Check on a phone that pixels stay crisp and the camera moves smoothly. Done when jumping feels good on controller and touch
+  - Built 2026-12-21. The real player measured against the Brief's jump numbers (`tests/jump_check.tscn`): all pass. Waiting on Randall's playtest
 - [ ] **Sitting 2, piece gym 1:** lock the hitbox and air acceleration, then build and time the gap, the lip, the skip and the hook. Done when each piece passes the time rules or is cut
 - [ ] **Sitting 3, piece gym 2:** the recessed pit, the switchback and the crumble. Course 1 painted with tiles, with the camera following
 

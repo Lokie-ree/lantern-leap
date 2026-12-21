@@ -30,11 +30,11 @@ Small 2D Godot run-and-jump racer, the last of the Lantern trilogy (Drift, Echo,
 - Change values in the scene or the Inspector. Change script defaults only when the new value should apply everywhere.
 
 ## Project conventions
-- Scripts live in `scripts/`, scenes in `scenes/`. `scenes/main.tscn` is an empty placeholder until the test room is built.
-- Planned autoloads, reused from Lantern Echo: `Run` (clock, splits, bests), `Sfx` (every sound, by name), `Touch` (fingers into named actions).
+- Scripts live in `scripts/`, scenes in `scenes/`. The game starts in `scenes/test_room.tscn` until there are courses.
+- Autoloads: `Touch` (fingers into named actions). Planned, reused from Lantern Echo: `Run` (clock, splits, bests) and `Sfx` (every sound, by name).
 - One tile is 16 px. Every course edge sits on the tile grid. Sizes and times in the Brief are in tiles and seconds.
 - Clock and physics count fixed steps, never screen frames.
-- Once there's a web build, it lives in `web/`, committed so Vercel can serve it. Rebuild it whenever the game changes, then commit it: `"C:\Tools\Godot\Godot_v4.7.2-stable_win64.exe" --headless --path . --export-release "Web" web/index.html`
+- The web build lives in `web/`, committed so Vercel can serve it. Rebuild it whenever the game changes, then commit it: `"C:\Tools\Godot\Godot_v4.7.2-stable_win64.exe" --headless --path . --export-release "Web" web/index.html`
 - Placeholder shapes until Randall's Piskel art is swapped in during tune and juice. Art never blocks code.
 - Never edit the `.godot/` folder.
 
@@ -52,6 +52,12 @@ For a runtime smoke test that runs about 2 seconds of gameplay logic:
 ```
 
 A change counts as done only when the output has **no** `SCRIPT ERROR`, `Parse Error`, or `ERROR:` lines. If any appear, fix them and run again before reporting back.
+
+After any change to the player, also measure the jump. It must end with `JUMP CHECK PASSED`, because every course is sized from these numbers:
+
+```
+"C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/jump_check.tscn
+```
 
 ## Studio rules (how we work)
 Randall is the **Director** and makes every creative call. Claude works in three named hats and says which one is talking:
