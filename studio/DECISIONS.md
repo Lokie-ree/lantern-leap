@@ -1,0 +1,15 @@
+# Lantern Leap: decision log
+
+One line per call Randall makes. Newest first. Don't re-open a logged decision unless Randall asks. The Brief's "Locked decisions" section has the full wording of the planning ones.
+
+| Date | Decision | Why | Decided by |
+| --- | --- | --- | --- |
+| 2026-12-21 | The Brief is re-approved, and planning is closed | The outside review's open items are in the Brief or go to the piece gym | Randall |
+| 2026-12-21 | The repo is public from the start | Randall OK'd it before the build began | Randall |
+| 2026-12-21 | The twist stays open until the core slice gate. The Echo ghost is one candidate, no longer the default | The ghost is "technically not a new twist", and he wants to see the core loop in action first | Randall |
+| 2026-12-21 | Slow spots and skips get built and timed as pieces in Godot before any course is painted. Budget: 2 sittings, with a pass line for skips and tiers | A box simulation showed that some of the skips and slow spots sketched on paper save no time | Randall |
+| 2026-12-21 | The top route must look risky, and the bottom must look long | An early mockup's top route read as "fast and safe" | Randall |
+| 2026-12-18 | Three layers of course depth: flow, one visible skip per course, and three tiers on the Fork | Echo's lesson: the obvious move must not be the best one | Randall |
+| 2026-12-18 | Between courses, a short fixed fade with the clock paused, then the next course waits for your first move | A run is exactly the sum of its splits, and each course stands alone | Randall |
+| 2026-12-18 | No student playtests over the break. Randall's own playtests pass the gates, and students first see the finished capstone | The break falls in the middle of the build | Randall |
+| 2026-12-18 | Prototype 4 turns this same game into the finished package | Two halves of one capstone, tagged v0.5 and v1.0 | Randall |

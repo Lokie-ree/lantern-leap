@@ -1,0 +1,210 @@
+# Lantern Leap (Prototype 3): Game Brief
+
+**Approved by Randall, 2026-12-18 (Phase 1 locked). Reopened the same day as a logged decision to add course depth (see Locked decisions). Re-approved 2026-12-21 after the outside review: time rules, piece gym, open twist. Planning closed; build next.** Approving this locks the Features list (7 items) and the core scope fence. Jump feel, timings, camera offset and room layouts stay open to tune inside Godot.
+
+Randall's third Godot prototype, the final entry in the Lantern trilogy (Lantern Drift → Lantern Echo → Lantern Leap), and the first half of the beginner capstone. Prototype 4 turns this same game into a finished package with course select, pause, settings, real audio and a polished title (Randall, 2026-12-18). Both halves are designed backward from the final course, the Fork.
+
+## Learning goal (Godot)
+This one comes first, because learning is the point of this prototype. Each concept has a job here:
+1. **Custom Resources + `class_name`** (a data file you design yourself, like a typed JSON file or a Python dataclass saved to disk): one `CourseData` file per course, holding its name, scene, trick and medal times.
+2. **Sprites and animation** (`AnimatedSprite2D` for frame-by-frame, `AnimationPlayer` for timed changes to any property): the player's idle, run, jump and fall frames, plus the medal pop and crumbling tiles.
+3. **TileMapLayer** (paint a level from a grid of tiles instead of placing shapes by hand): every course is painted. Crumbling tiles get changed while the game runs.
+4. **Camera2D** (a view that follows the player): it follows you, looks ahead, and stops at each course's edges.
+
+**Habits:** the debugger (breakpoints, watching values) and `Timer` nodes.
+
+**Reused on purpose,** for more reps with them in a new kind of game: the autoloads (`Run`, `Sfx`, `Touch`), Input Map actions, a state machine (now the player's idle, run, jump and fall), scene instancing, save and load, and fixed steps.
+
+## Question (one bet to check at the playtest)
+Will seeing a faster route you miss or can't pull off yet make players go again?
+
+**Because** the lantern trail shows exactly how far up they got, and the next unlit lantern is right there. At the playtest, watch whether players point at where their trail ended.
+
+**Checked at the first student session after the break, on the finished capstone.** It's a yes if at least 3 of 5 students who finish a run with **"Tried the top"** on the Fork start another run right away, without being asked. A shared PC keeps one save file, so this is counted by hand (a whiteboard tally). Players on their own phones can show their end screen instead.
+
+## One-line pitch
+Run and jump through a dark cave. Every course teaches one trick, and its shortcut asks for that trick chained with the ones before it. The Fork asks for all of them.
+
+## Core loop
+1. **Run** a course the safe way.
+2. **Spot** the fast route above you. The camera keeps you low in the frame so the fast route is on screen.
+3. **Try** the trick. If you miss it, you drop to the safe route and lose time, but the run goes on.
+4. **Finish, see your splits and medals, and go again faster.**
+
+## Courses (designed backward from the Fork)
+| Course | Trick it teaches | Shortcut it hides |
+| --- | --- | --- |
+| 1. Ledge | Running jump: a wide gap you only clear at full speed | A wider gap near the end (running jump) |
+| 2. Low Roof | Short hop: a rock ceiling with a hanging entrance lip over a gap. Hold jump too long and you clip the lip, kill your momentum, and drop to the slow floor below. No spikes, no new hazard | A running jump straight into a low tunnel of short hops |
+| 3. Bridge *(cuttable)* | Crumbling tiles: keep moving | A crumbling bridge you enter with a running jump, with a low rock mid-bridge to short-hop under |
+| 4. The Fork | All three, back to back | The whole top route (if Bridge is cut, its crumbling segment swaps cleanly for a plain gap) |
+
+Each shortcut chains the new trick with the earlier ones, so the Fork isn't a jump from single tricks to a triple combo (the Lantern Drift L2/L3 trap).
+
+### Depth: how a run-50 player differs from a run-10 player (Randall, 2026-12-18)
+Design rule from Echo: **depth comes from many small choices of line, not one big choice of route.** Three layers, all of them level design, not new Features:
+1. **Flow (every course).** Speed is earned by the run-up, and every stop, bonk or clumsy landing throws it away. Every gap and ledge becomes a small choice: take off early or late, hold long or short, land running. Gaps are sized from the jump math, with room for a better line.
+2. **One visible skip per course.** You can see it from the top route, but it's hard to land (for example, a full-speed, edge-perfect, full-hold long jump over a whole section). Knowing it spreads, but doing it doesn't. Each skip gets tuned so it doesn't break the medal times.
+3. **Three tiers on the Fork.** Top (fast, risky), middle (a couple of seconds slower, forgiving), bottom (safe). A miss drops you one tier, so failure is graded. The best route depends on how consistent you are.
+
+**Before painting any course, check that the obvious first move isn't the best one.**
+
+Sketches and beat sheets are working files kept outside this repo. Fork times (Randall, 2026-12-18, graded miss cost): top about 13.5 s with the skip and 14.5 s without, middle about 3 s slower than the top, bottom about 8 s slower (one switchback). Earlier courses are about 8 to 12 s each. **All of these times are targets until the piece gym times them** (Randall, 2026-12-21). Run length is an outcome, not a target.
+
+## Measuring stick (starting targets, Randall 2026-12-18)
+Everything in tiles (16 px) and seconds. Tuning can change these, but course sizes are always chosen relative to the jump, so a jump change resizes gaps by the same math.
+
+**View:** 36 × 18 tiles (2:1, as in Echo), scaled up in whole steps so pixel art stays crisp. Every device sees exactly this. The runner is about 1 × 1.5 tiles. The camera keeps you about 6 tiles above the bottom of the screen (12 tiles visible above you) and shows about 24 tiles ahead while running (about 2.7 s of warning at top speed).
+
+**Moving:** top speed 9 tiles/s, reached in about 0.3 s (ground acceleration ~30 tiles/s²). Air acceleration about half that (~15 tiles/s²), so a standing jump drifts only ~4 tiles and fails a 5-tile gap. Jump tuned for 3.5 tiles high and 0.4 s to the top (gravity = 2 × height ÷ time² ≈ 44 tiles/s²; falling is 1.5× heavier). Short hop = jump released early (velocity halved). Coyote time and jump buffer 0.1 s each (6 fixed steps). Runner hitbox: provisional 0.75 × 1.5 tiles (12 × 24 px), locked in the step 2 test room.
+
+**The numbers every layout uses (60-step sim, 2026-12-20).** These replace every older 3.5 / 6.5 figure:
+- Full jump: peaks at **3.35** tiles, carries **6.6** at full speed, 0.73 s in the air. Tap hop: peaks 0.8, carries 3.3.
+- **Widest clearable gap = travel + hitbox width (+ up to 0.9 with coyote time).** At full speed: 7.35 from the edge, 8.25 with all of coyote time.
+- **Take-off window for a gap G at full speed ≈ (8.25 − G) tiles**, ÷ 9 for seconds. A 5-tile gap gives 0.36 s (easy); 7 gives 0.14 s; 8 gives 0.03 s (frame-tight).
+- **Fall carry:** dropping 4 tiles carries you 3.1 tiles forward, 5 tiles carries 3.5, 8 carries 4.4.
+- **Crumble:** you fall only when the tile under your front foot falls, so you're safe while speed > 1 tile ÷ countdown (0.35 s → 2.9 tiles/s; 0.2 s → 5 tiles/s).
+- **Whole tiles only.** Every edge sits on the 16 px grid; difficulty is tuned with the jump, hitbox and coyote time, not half tiles.
+
+| Thing | Size | Why |
+| --- | --- | --- |
+| Running-jump gap | 5 tiles | Needs about 64% of top speed; a standing jump fails |
+| Visible skip | Sized by take-off window, ~7 to 8 tiles | Tighter on each course (Ledge ~0.14 s window → the Fork ~0.05 s). It only counts as a skip if it cuts out distance or a stop |
+| Low tunnel | 3 tiles tall | A short hop fits; a full jump bonks |
+| Gap between tiers | 4 tiles | Higher than a full jump, so a miss is a one-way drop. All three Fork tiers fit on screen |
+| Course length | ~70 to 100 tiles; Fork top ~120 | From the 8 to 12 s courses and the ~14 s fast Fork |
+
+**Time rules (2026-12-20, from checking the outside review):** time = horizontal distance ÷ speed, and jumping doesn't slow you down. So:
+- **A route is slower only if it's longer** (a switchback, or a hook that turns you back left) **or forces a stop** (a bonk, a mistimed wall or pit). Stepping stones don't slow an expert; they're a rhythm and precision test only (gaps of 2+ tiles, or they can be run over).
+- **A skip saves time only by cutting out distance or a stop.**
+- **One-way tiers:** nothing raised under a gap. Anything you land on below a gap must sit more than 3.35 tiles under the floor above, or you can climb back.
+- **Landing zone:** under every gap, the tier below is solid from the gap's start to 4 tiles past its end, so a miss drops exactly one tier.
+- Each slow spot and skip is tested once in the step 2 test room and timed before it's painted into a course.
+
+**Piece gym pass line (Randall, 2026-12-21):** a skip passes if it saves at least 0.5 s and its take-off window tightens course by course (Ledge ~0.14 s → the Fork ~0.05 s). A tier passes if it lands within 1 s of its target (Fork middle +3 s, bottom +8 s). Budget: 2 sittings for the gym, and the usual 2 tune rounds per piece, then keep, cut or park.
+
+## The look (Randall, 2026-12-18)
+- **The runner:** a small dark figure carrying a lantern. The lantern is the game's only warm color, and it glows brighter at top speed (the speed tell).
+- **Palette:** near-black blue background, two dark slate rock tones, lantern amber as the one warm accent, and a faint ember on crumble tiles.
+- **The top must look risky; the bottom must look long** (Randall, 2026-12-21, after an early mockup's top route read as "fast and safe"). Thin, high ledges over drops you can't see the bottom of, crumble cracks, far lanterns fading into the dark; the safe route visibly winds.
+- **Light to light (route readability):** the safe route is dimly lit the whole way, cool and steady. The fast routes run through darkness, marked only by unlit lanterns spaced along them, so the gaps between lights are visible. Each lantern flares as you pass, leaving a trail that shows your path to anyone watching. Uses Lantern Drift's lights (reused concept). It grew out of early feedback on this Brief.
+
+## Sounds (made in code, as in Echo)
+Every sound tells the player something, so a good run *sounds* different from a sloppy one.
+| Sound | What it tells you |
+| --- | --- |
+| Footsteps that speed up, plus a low lantern hum at top speed | You've hit full speed (the sound half of the speed tell) |
+| Jump: a full jump and a short hop sound different | Which jump you actually did |
+| Landing: a soft thump if you land running, a heavier thud if you land stopped | Whether you kept your speed |
+| Bonk | You held jump too long under rock |
+| Lantern flare: a warm chime that steps up a note with each lantern in a row | A clean top route plays a rising scale; a miss breaks it. Spectators can hear a good run |
+| Drop: a falling whoosh | You lost a tier |
+| Crumble: crackle, then gone | Keep moving |
+| Skip landed: its own chord | You did the hard thing |
+| New best | Echo's new-record moment, reused |
+
+## Title screen and end screen
+Plain versions in this prototype. Prototype 4 polishes them.
+- **Title:** the dark, *Lantern Leap*, your best total, and "tap to begin". That first tap turns on full screen and sound.
+- **End screen,** in this order of size: total time (biggest), then `NEW BEST` or how far off your best you were, then the Fork route (Safe, Middle, Tried the top, or Fast; see the rule below), then each course's split with a small medal, then run number and input used. Rivals and your own best drove replay in Echo, and early feedback on this Brief agreed, so medals stay small. Ignores input for its first second so jumping across the finish line never skips it. "Go again" skips the title.
+
+## Win and lose
+- **Win:** reach the end of the Fork. Everyone who keeps going gets there.
+- **Lose the race:** miss your best or a classmate's.
+- **A miss:** you fall to the safe route below. There's no death and no restart, only lost time (the same rule as Echo's catch).
+- **Fork route label** (everyone starts on the top tier): **Fast** = finished on the top tier; **Tried the top** = got past the tunnel entrance (lantern 3) before dropping; otherwise **Middle** or **Safe** by the tier you finished on. Checked in that order, so Tried the top beats Middle.
+- **Restart:** one button restarts the whole run. Practicing one course alone comes with course select in prototype 4.
+
+## Fair-race rules (carried over from Echo)
+- The clock starts on your first move.
+- **Between courses** (Randall, 2026-12-18): a short, fixed fade with the clock paused, then the next course waits, frozen, until your first move. A run is exactly the sum of four splits, and each course stands alone (prototype 4's course select).
+- Clock and physics count fixed steps, not screen frames.
+- Leaving the page freezes the run until your next move. Crumble countdowns pause with it (Timers stop while the tree is paused).
+- The camera's bottom limit reaches each course's lowest floor (the Fork's switchback at −8).
+- Every device sees the same amount of the course, so nobody gets to see further ahead. Safe and fast routes sit close enough to share one landscape frame.
+- A changed course clears old bests for that version.
+- The end screen says which input was used.
+- The end screen ignores taps and presses for its first second, so nobody skips their time by accident.
+
+## Controls
+| Action | Touch | Keyboard | Controller |
+| --- | --- | --- | --- |
+| `move_left`, `move_right` | Drag on the left half (the stick appears under your thumb) | A/D, arrow keys | Left stick, D-pad |
+| `jump` (hold for higher) | Touch and hold the right half | Space, W, Up | A / Cross |
+| `confirm` (begin, go again) | Tap the right half | Enter, Space | A / Cross |
+| `restart` | Small target in a top corner | R | Start / Options |
+
+`jump` is the one new action. Touch needs press and release on the right half, so a tap is a short hop.
+
+**Feel safeguards, all inputs:** jump buffering (a jump pressed just before landing fires on landing) next to coyote time. Movement snaps to full directional input past a small deadzone (no analog slow-walk on glass), paired with a short, snappy run-up acceleration (~0.25–0.4 s, tuned by building) so a running jump feels distinct from a standstill jump. Top speed has a clear visual tell.
+
+## Design pillars
+1. **Safe is slow; fast is brave.** Every course has a route to learn on run one, a route to master on run ten, and lines to perfect on run fifty.
+2. **Learn each trick from one safe encounter, with no text.**
+3. **A miss costs time, never the run.**
+4. **One new trick per course, chained with the ones before it.** The Fork asks for all of them.
+5. **Clean dark look.** Sprites stay simple and readable on a phone, and light is the accent color.
+6. **Sound matters.** Jump, land, crumble and medal sounds each get real care (made in code, as in Echo; imported audio is prototype 4).
+
+## Features (7 of 7, locked)
+1. A run-and-jump player built as a state machine with an `AnimatedSprite2D` (variable jump height, coyote time, jump buffering, full directional input past a small deadzone with short run-up acceleration and a visible top-speed tell), on touch, keyboard and controller
+2. Courses painted with `TileMapLayer`, including crumbling tiles that each break on their own countdown
+3. A `CourseData` Resource for each course: scene, trick, medal times
+4. A `Camera2D` that follows you, looks ahead, keeps you in the lower third so the fast route shows, and stops at course edges
+5. Four courses built backward from the Fork, where a miss drops you to the safe route
+6. Title screen, one clock for the whole run, whole-run restart, and an end screen (with a 1-second input guard) showing splits, medals, best, run number, input used, and the Fork route (Safe, Middle, Tried the top, or Fast); bests saved
+7. **The twist (Phase 4): open, decided after the core slice gate** (Randall, 2026-12-21). The ghost from Echo isn't a new twist, so it's no longer the default; it's one candidate in the Parking lot. The twist gets picked once the core loop is playable, from what the core shows, and it must fit the scope fence (no new moves, nothing from prototype 4's list)
+
+That's all seven. Anything new goes to the parking lot.
+
+## Build order
+1. **Repo setup.** One public repo, `lantern-leap` (public OK'd by Randall, 2026-12-21), for Lantern Leap covering both halves, tagged v0.5 at the end of prototype 3 and v1.0 at the end of prototype 4.
+2. **The player in one test room:** running, jumping and animation. Check touch hold-to-jump (short hop vs. full jump) on Android and iPhone before painting Course 1. Stop and rethink if jumping doesn't feel good. Then the piece gym: build each slow spot and skip once, time it, and keep only pieces that pass the time rules.
+3. **Course 1 painted with tiles,** with the camera following.
+4. **`CourseData`, medals, splits and the end screen.**
+5. **Courses 2 and 3, then the Fork.**
+6. **No student playtests over the holiday break** (Randall, 2026-12-18). Randall's own playtests pass the gates for both halves. The students' first look is the polished capstone after the break, and that session answers the Question. Without a student baseline before Phase 3, Randall's own times on each course are the "before" numbers.
+
+**Cut in this order if time runs short:** the Bridge course and crumbling tiles (swapping the Fork's crumbling section for a plain gap), then the Fork's middle tier, then the skips on courses 1 to 3 (keep the Fork's), then `AnimationPlayer` extras, then the twist. Flow is never cut: it comes from the jump math. Never cut the Fork, the clock, bests, medals, or the title and end screens.
+
+## Locked decisions
+- **Name:** Lantern Leap (Drift → Echo → Leap).
+- **Art:** drawn in Piskel (~8–10 runner frames plus a small 16×16 dark cave tileset: rock, floor edge, crumble tile, low rock). No license questions in a public repo.
+- **Shortcuts:** chained across courses.
+- **Repo:** one repo, tagged v0.5 (prototype 3) and v1.0 (prototype 4).
+- **Clock:** one continuous clock for the whole run (single-course practice waits for prototype 4).
+- **Question test:** replay after a "Tried the top" finish, counted by hand (Randall, 2026-12-18).
+- **Course depth (logged decision, 2026-12-18):** all three layers: flow, one visible skip per course, and three tiers on the Fork. Reason: Echo's lesson that the obvious move must not be the best one, and players enjoy hunting for a faster way through. Features unchanged; the cut order grew.
+- **The twist is open (logged decision, Randall 2026-12-21).** The ghost is a reuse from Echo, not a new twist, so Feature 7 now gets decided after the core slice gate, once the core loop can be played. The Features list stays at 7.
+- **Slow spots and skips get tested as pieces in Godot first (logged decision, Randall 2026-12-21).** The outside review and the box sim showed the paper stones and skips save no time. The step 2 test room becomes a piece gym: it locks the hitbox, jump, coyote time and air acceleration, then builds each slow spot (switchback, hook, recessed pit) and each skip once and times it against the time rules. The courses get painted from tested pieces. The beat sheets keep what each beat teaches; their coordinates are replaced by the tested pieces.
+
+## Open to tune inside Godot (not locked by this Brief)
+- Jump height, gravity, run-up acceleration, coyote time, and jump-buffer window
+- Camera vertical offset and look-ahead distance
+- Crumble tile countdown duration
+- Exact tile layouts, Course 2's hanging entrance lip height and width, and medal times. **Medal rule:** gold = Randall's best clean run on that course on controller (the most common way to race), bronze = a clean safe-route run, silver halfway between. Check that silver is reachable on touch.
+
+## Keep
+Empty until things get built and Randall loves them.
+
+## Avoid
+- A miss that restarts the course
+- A trick that can only be learned from text
+- A shortcut that's a secret (every route and skip is visible; the hard part is landing it)
+- Fixed on-screen D-pads
+- Recreating the look or levels of a specific existing platformer
+
+## Out of scope (prototype 4 or later)
+- Course select, pause menu, settings, imported audio and buses, polished title
+- New moves beyond run and jump (wall jump, dash)
+- Online leaderboard, portrait mode
+
+## Parking lot
+- 2026-12-18 (early feedback on this Brief): beating a friend's time is a stronger reason to go again than medals. This raises the shared-device leaderboard for prototype 4's Brief.
+- 2026-12-18 (early feedback on this Brief): the "light to light" look, adopted the same day (see The look).
+- 2026-12-21: twist candidate, the Echo ghost per course (position plus animation, showing your best run's route). Was Feature 7's default until the twist was reopened.
+
+Carried over from Echo:
+- 2026-12-15: build the web export in GitHub Actions and deploy to Vercel on merge
+- 2026-12-14: a speed burst or dash
+- 2026-12-14: a shared-device leaderboard (initials plus times)
