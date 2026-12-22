@@ -4,6 +4,8 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-22 | Each course's best saves the moment you finish that course, even if you quit the run later. Playtest builds count restarts and which course they happen in. The risky jump can sit anywhere in a course: a "put it late" rule was looked at and dropped | In Echo, record chasers restarted at the first small mistake. A run here is about four times longer, so the next course should always be a fresh record to chase. A late miss costs a record chaser more than an early one | Randall, after a Designer, Producer and Builder meeting |
+| 2026-12-22 | The test room passes: run and jump numbers stay as built, on touch, keyboard and controller | The three inputs feel the same, and the full-screen picture looks right on an Android phone | Randall |
 | 2026-12-22 | The picture fills the whole screen on every device, so pixels no longer scale in whole steps only. Everyone still sees 24 tiles ahead while running; wider screens show more behind you, and taller ones show more above and below | Black borders were "a net negative" in the phone playtest | Randall |
 | 2026-12-21 | MIT license, the same as Lantern Echo | "I don't think the license has to change this time around" | Randall |
 | 2026-12-21 | The Brief is re-approved, and planning is closed | The outside review's open items are in the Brief or go to the piece gym | Randall |
