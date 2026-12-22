@@ -113,6 +113,7 @@ Plain versions in this prototype. Prototype 4 polishes them.
 - **Lose the race:** miss your best or a classmate's.
 - **A miss:** you fall to the safe route below. There's no death and no restart, only lost time (the same rule as Echo's catch).
 - **Fork route label** (everyone starts on the top tier): **Fast** = finished on the top tier; **Tried the top** = got past the tunnel entrance (lantern 3) before dropping; otherwise **Middle** or **Safe** by the tier you finished on. Checked in that order, so Tried the top beats Middle.
+- **Course bests save right away** (Randall, 2026-12-22): finishing a course saves its best, even if you quit the run later. A blown course still leaves the next one to chase.
 - **Restart:** one button restarts the whole run. Practicing one course alone comes with course select in prototype 4.
 
 ## Fair-race rules (carried over from Echo)
