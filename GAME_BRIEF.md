@@ -54,7 +54,7 @@ Sketches and beat sheets are working files kept outside this repo. Fork times (R
 ## Measuring stick (starting targets, Randall 2026-12-18)
 Everything in tiles (16 px) and seconds. Tuning can change these, but course sizes are always chosen relative to the jump, so a jump change resizes gaps by the same math.
 
-**View:** 36 × 18 tiles (2:1, as in Echo), scaled up in whole steps so pixel art stays crisp. Every device sees exactly this. The runner is about 1 × 1.5 tiles. The camera keeps you about 6 tiles above the bottom of the screen (12 tiles visible above you) and shows about 24 tiles ahead while running (about 2.7 s of warning at top speed).
+**View:** at least 36 × 18 tiles, scaled to fill the whole screen with no borders (Randall, 2026-12-22). Wider screens show more behind you, and taller ones show more above and below. The runner is about 1 × 1.5 tiles. The camera keeps you about 6 tiles above the bottom of the screen (12 tiles visible above you) and shows about 24 tiles ahead while running (about 2.7 s of warning at top speed).
 
 **Moving:** top speed 9 tiles/s, reached in about 0.3 s (ground acceleration ~30 tiles/s²). Air acceleration about half that (~15 tiles/s²), so a standing jump drifts only ~4 tiles and fails a 5-tile gap. Jump tuned for 3.5 tiles high and 0.4 s to the top (gravity = 2 × height ÷ time² ≈ 44 tiles/s²; falling is 1.5× heavier). Short hop = jump released early (velocity halved). Coyote time and jump buffer 0.1 s each (6 fixed steps). Runner hitbox: provisional 0.75 × 1.5 tiles (12 × 24 px), locked in the step 2 test room.
 
@@ -121,7 +121,7 @@ Plain versions in this prototype. Prototype 4 polishes them.
 - Clock and physics count fixed steps, not screen frames.
 - Leaving the page freezes the run until your next move. Crumble countdowns pause with it (Timers stop while the tree is paused).
 - The camera's bottom limit reaches each course's lowest floor (the Fork's switchback at −8).
-- Every device sees the same amount of the course, so nobody gets to see further ahead. Safe and fast routes sit close enough to share one landscape frame.
+- Every device sees 24 tiles ahead while running, so nobody gets more warning than anyone else. Safe and fast routes sit close enough to share one landscape frame.
 - A changed course clears old bests for that version.
 - The end screen says which input was used.
 - The end screen ignores taps and presses for its first second, so nobody skips their time by accident.

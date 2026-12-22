@@ -31,10 +31,16 @@ var _time: float = 0.0
 func _ready() -> void:
 	layer = 20
 	process_mode = Node.PROCESS_MODE_ALWAYS  # keeps working while the game is paused
-	_view = get_viewport().get_visible_rect().size
+	_measure()
+	get_viewport().size_changed.connect(_measure)
 	_canvas = Node2D.new()
 	_canvas.draw.connect(_draw_controls)
 	add_child(_canvas)
+
+
+## The view's shape follows the screen, and it changes when the page goes full screen.
+func _measure() -> void:
+	_view = get_viewport().get_visible_rect().size
 
 
 func _process(delta: float) -> void:

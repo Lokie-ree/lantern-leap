@@ -100,6 +100,8 @@ body {
 html, body, canvas { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 </style>
 <script>
+// Draw right to the edges on phones with a notch, instead of leaving a strip down each side.
+document.querySelector('meta[name=viewport]').content += ', viewport-fit=cover';
 // Worked out on Lantern Echo's phone test page.
 // iPhones treat page sound as background sound and mute it in silent mode. This asks for the same
 // treatment as a video: it plays on silent, the volume buttons still work, other music pauses.
@@ -166,7 +168,7 @@ document.addEventListener('touchend', function () {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":24156,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":24332,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 

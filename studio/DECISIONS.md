@@ -4,6 +4,7 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-22 | The picture fills the whole screen on every device, so pixels no longer scale in whole steps only. Everyone still sees 24 tiles ahead while running; wider screens show more behind you, and taller ones show more above and below | Black borders were "a net negative" in the phone playtest | Randall |
 | 2026-12-21 | The Brief is re-approved, and planning is closed | The outside review's open items are in the Brief or go to the piece gym | Randall |
 | 2026-12-21 | The repo is public from the start | Randall OK'd it before the build began | Randall |
 | 2026-12-21 | The twist stays open until the core slice gate. The Echo ghost is one candidate, no longer the default | The ghost is "technically not a new twist", and he wants to see the core loop in action first | Randall |

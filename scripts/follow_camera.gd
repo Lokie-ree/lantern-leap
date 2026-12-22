@@ -9,8 +9,9 @@ const TILE: float = 16.0
 
 @export var target_path: NodePath
 @export_group("Framing (tiles)")
-## How far the view looks ahead of you. 6 shows about 24 tiles in front.
-@export var look_ahead: float = 6.0
+## How much you see in front of you while running. Every screen gets the same, so nobody has more
+## warning than anyone else. A wider screen shows more behind you instead.
+@export var view_ahead: float = 24.0
 ## How far your feet sit below the middle of the view. 3 leaves 6 tiles under you.
 @export var feet_below_middle: float = 3.0
 @export_group("Smoothing (higher = snappier)")
@@ -32,7 +33,7 @@ func _ready() -> void:
 
 ## Jump straight to the player, with no smoothing.
 func snap() -> void:
-	_ahead = look_ahead * TILE
+	_ahead = _look_ahead()
 	_ground_y = _target.position.y
 	_place()
 	reset_physics_interpolation()
@@ -40,12 +41,17 @@ func snap() -> void:
 
 func _physics_process(delta: float) -> void:
 	if absf(_target.velocity.x) > TILE:
-		var wanted: float = signf(_target.velocity.x) * look_ahead * TILE
+		var wanted: float = signf(_target.velocity.x) * _look_ahead()
 		_ahead = lerpf(_ahead, wanted, 1.0 - exp(-look_ahead_speed * delta))
 	# Follow you up only once you've landed, but follow you down right away.
 	if _target.is_on_floor() or _target.position.y > _ground_y:
 		_ground_y = lerpf(_ground_y, _target.position.y, 1.0 - exp(-vertical_speed * delta))
 	_place()
+
+
+## How far the middle of the view sits in front of you, worked out from how wide this screen is.
+func _look_ahead() -> float:
+	return view_ahead * TILE - get_viewport_rect().size.x / 2.0
 
 
 func _place() -> void:
