@@ -30,7 +30,7 @@ Small 2D Godot run-and-jump racer, the last of the Lantern trilogy (Drift, Echo,
 - Change values in the scene or the Inspector. Change script defaults only when the new value should apply everywhere.
 
 ## Project conventions
-- Scripts live in `scripts/`, scenes in `scenes/`. The game starts in `scenes/test_room.tscn` until there are courses.
+- Scripts live in `scripts/`, scenes in `scenes/`. The game starts in `scenes/piece_gym.tscn` until there are courses. Each obstacle is its own scene in `scenes/pieces/`, and courses get painted from the ones that pass.
 - Autoloads: `Touch` (fingers into named actions). Planned, reused from Lantern Echo: `Run` (clock, splits, bests) and `Sfx` (every sound, by name).
 - One tile is 16 px. Every course edge sits on the tile grid. Sizes and times in the Brief are in tiles and seconds.
 - Clock and physics count fixed steps, never screen frames.
@@ -57,6 +57,12 @@ After any change to the player, also measure the jump. It must end with `JUMP CH
 
 ```
 "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/jump_check.tscn
+```
+
+After any change to the player or a piece, time the pieces too. It must end with `PIECE CHECK PASSED`. Add `-- gap`, `-- lip` or `-- hook` to time just one:
+
+```
+"C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/piece_check.tscn
 ```
 
 ## Studio rules (how we work)

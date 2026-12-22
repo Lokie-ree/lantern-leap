@@ -1,7 +1,7 @@
 # Lantern Leap: current phase
 
 **Phase:** 2 of 5, Core slice. Started 2026-12-21
-**Sittings used:** 1 of 3
+**Sittings used:** 2 of 3
 **Gate to pass:** Randall plays Course 1 and says "pass". He also picks the twist at this gate.
 **Rule:** only what's on this list. New ideas go to the parking lot in `GAME_BRIEF.md`.
 
@@ -10,6 +10,7 @@
   - Built 2026-12-21. The real player measured against the Brief's jump numbers (`tests/jump_check.tscn`): all pass
   - Playtest 2026-12-22: run and jump feel the same on touch, keyboard and controller, and the camera follows smoothly. Black borders had to go. The full-screen picture then passed on an Android phone. **Pass, 2026-12-22.** Not tried on a real iPhone yet
 - [ ] **Sitting 2, piece gym 1:** lock the hitbox and air acceleration, then build and time the gap, the lip, the skip and the hook. Done when each piece passes the time rules or is cut
+  - Built 2026-12-22, and timed by a scripted runner (`tests/piece_check.tscn`): all pass. The hitbox stays 12 x 24 px and air acceleration stays 15, the values that passed the test room. Waiting on Randall's playtest
 - [ ] **Sitting 3, piece gym 2:** the recessed pit, the switchback and the crumble. Course 1 painted with tiles, with the camera following
 
 ## For later sittings
@@ -20,6 +21,10 @@ A skip passes if it saves at least 0.5 s and its take-off window tightens course
 
 | Piece | Time | Pass? |
 | --- | --- | --- |
+| The gap (5 tiles) | Costs nothing. Take-off window 0.35 s | Yes, waiting on Randall |
+| The lip (2 tiles up, 1 tile after a 5-tile gap) | Clean costs nothing, clipping it costs 0.27 s. Clean take-off window about 0.14 s | Yes, but it's as tight as the skip. One tile further back, a full jump from the edge clears it and it teaches nothing. Waiting on Randall |
+| The skip (7 tiles), then a 5-tile gap | Saves 0.98 s against the best hook found. Take-off window 0.13 s | Yes, waiting on Randall |
+| The hook (under the skip) | 4.53 s at best, against 3.56 s for the skip | Yes, waiting on Randall |
 
 ## Tune rounds (2 per target, then keep / cut / park)
 | Target | Rounds used | Status |
