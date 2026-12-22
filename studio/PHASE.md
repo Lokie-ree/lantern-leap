@@ -12,6 +12,7 @@
 - [ ] **Sitting 2, piece gym 1:** lock the hitbox and air acceleration, then build and time the gap, the lip, the skip and the hook. Done when each piece passes the time rules or is cut
   - Built 2026-12-22, and timed by a scripted runner (`tests/piece_check.tscn`): all pass. The hitbox stays 12 x 24 px and air acceleration stays 15, the values that passed the test room
   - Playtest 2026-12-22: the lip seems fair. The 7-tile skip is very difficult to hit, as it should be. That is one player's view, so it doesn't say how hard students will find it. The gap and the hook weren't mentioned, so they're still open
+- [ ] **Trial, the dark switch** (added 2026-12-22, see the decision log): your light reaches 3.5 tiles standing still and 17 after 1.2 s of running flat out, and shrinks in 0.35 s when you slow down. Unlit lanterns stay visible as markers. Question for the playtest: does the dark make you think, or only annoy you?
 - [ ] **Sitting 3, piece gym 2:** the recessed pit, the switchback and the crumble. Course 1 painted with tiles, with the camera following
 
 ## For later sittings

@@ -18,6 +18,9 @@ extends CanvasLayer
 @export var restart_radius: float = 8.0
 ## How close a tap has to land. Bigger than the picture, because thumbs are.
 @export var restart_touch_radius: float = 22.0
+@export_group("Dark switch target")
+## Distance from the top left corner. Only shows in rooms that have a dark switch.
+@export var lights_inset: Vector2 = Vector2(24, 24)
 
 var _stick_finger: int = -1
 var _stick_home: Vector2 = Vector2.ZERO
@@ -73,6 +76,9 @@ func _finger_down(finger: int, at: Vector2) -> void:
 	if at.distance_to(_restart_at()) < restart_touch_radius:
 		Input.action_press("restart")
 		Input.action_release("restart")
+	elif _has_dark_switch() and at.distance_to(lights_inset) < restart_touch_radius:
+		Input.action_press("lights")
+		Input.action_release("lights")
 	elif at.x >= _view.x / 2.0:
 		# A second thumb takes over from the first, so quick two-thumb taps all count.
 		Input.action_release("jump")
@@ -118,6 +124,10 @@ func _set_pressed(action: String, pressed: bool) -> void:
 		Input.action_release(action)
 
 
+func _has_dark_switch() -> bool:
+	return get_tree().get_first_node_in_group("dark_switch") != null
+
+
 func _restart_at() -> Vector2:
 	return Vector2(_view.x - restart_inset.x, restart_inset.y)
 
@@ -138,6 +148,10 @@ func _draw_controls() -> void:
 	_canvas.draw_arc(at, restart_radius, 0.6, TAU - 0.3, 24, ink, 1.5, true)
 	var tip: Vector2 = at + Vector2.from_angle(0.6) * restart_radius
 	_canvas.draw_colored_polygon([tip + Vector2(-5, 0), tip + Vector2(3, 2), tip + Vector2(1, -6)], ink)
+	if _has_dark_switch():
+		# Half light, half dark.
+		_canvas.draw_arc(lights_inset, restart_radius, 0.0, TAU, 32, ink, 1.5, true)
+		_canvas.draw_arc(lights_inset, restart_radius / 2.0, PI / 2.0, PI * 1.5, 16, ink, restart_radius, false)
 	if _stick_finger != -1:
 		_canvas.draw_arc(_stick_home, stick_radius + 12.0, 0.0, TAU, 48, ink, 1.0, true)
 		_canvas.draw_circle(_stick_now, 12.0, ink)

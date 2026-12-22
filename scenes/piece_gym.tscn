@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" path="res://scenes/pieces/gap.tscn" id="5"]
 [ext_resource type="PackedScene" path="res://scenes/pieces/lip.tscn" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/pieces/hook.tscn" id="7"]
+[ext_resource type="Script" path="res://scripts/dark.gd" id="8"]
+[ext_resource type="Script" path="res://scripts/lantern.gd" id="9"]
 
 [node name="PieceGym" type="Node2D"]
 script = ExtResource("1")
@@ -42,6 +44,43 @@ limit_top = -640
 limit_right = 2048
 limit_bottom = 240
 script = ExtResource("4")
+target_path = NodePath("../Player")
+
+[node name="Lanterns" type="Node2D" parent="."]
+
+[node name="GapFar" type="Area2D" parent="Lanterns"]
+position = Vector2(176, -41.6)
+script = ExtResource("9")
+
+[node name="LipFar" type="Area2D" parent="Lanterns"]
+position = Vector2(688, -22.4)
+script = ExtResource("9")
+
+[node name="SkipFar" type="Area2D" parent="Lanterns"]
+position = Vector2(1168, -41.6)
+script = ExtResource("9")
+
+[node name="WallTop" type="Area2D" parent="Lanterns"]
+position = Vector2(1360, -41.6)
+script = ExtResource("9")
+
+[node name="Hook1" type="Area2D" parent="Lanterns"]
+position = Vector2(1072, 46.4)
+script = ExtResource("9")
+steady = true
+
+[node name="Hook2" type="Area2D" parent="Lanterns"]
+position = Vector2(1184, 46.4)
+script = ExtResource("9")
+steady = true
+
+[node name="Hook3" type="Area2D" parent="Lanterns"]
+position = Vector2(1304, 46.4)
+script = ExtResource("9")
+steady = true
+
+[node name="Dark" type="Node2D" parent="."]
+script = ExtResource("8")
 target_path = NodePath("../Player")
 
 [node name="Hud" type="CanvasLayer" parent="."]
