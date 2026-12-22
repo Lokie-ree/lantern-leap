@@ -1,7 +1,7 @@
 # Lantern Leap: current phase
 
 **Phase:** 2 of 5, Core slice. Started 2026-12-21
-**Sittings used:** 2 of 3
+**Sittings used:** 3 of 3
 **Gate to pass:** Randall plays Course 1 and says "pass". He also picks the twist at this gate.
 **Rule:** only what's on this list. New ideas go to the parking lot in `GAME_BRIEF.md`.
 
@@ -11,9 +11,11 @@
   - Playtest 2026-12-22: run and jump feel the same on touch, keyboard and controller, and the camera follows smoothly. Black borders had to go. The full-screen picture then passed on an Android phone. **Pass, 2026-12-22.** Not tried on a real iPhone yet
 - [ ] **Sitting 2, piece gym 1:** lock the hitbox and air acceleration, then build and time the gap, the lip, the skip and the hook. Done when each piece passes the time rules or is cut
   - Built 2026-12-22, and timed by a scripted runner (`tests/piece_check.tscn`): all pass. The hitbox stays 12 x 24 px and air acceleration stays 15, the values that passed the test room
-  - Playtest 2026-12-22: the lip seems fair. The 7-tile skip is very difficult to hit, as it should be. That is one player's view, so it doesn't say how hard students will find it. The gap and the hook weren't mentioned, so they're still open
+  - Playtest 2026-12-22: the lip seems fair. The 7-tile skip is very difficult to hit, as it should be. That is one player's view, so it doesn't say how hard students will find it. The hook doesn't feel like a chore. The gap wasn't mentioned, so it's still open. Pieces are hard to judge on their own, so the rest of the feel calls wait for the painted course
 - [ ] **Trial, the dark switch** (added 2026-12-22, see the decision log): your light reaches 3.5 tiles standing still and 17 after 1.2 s of running flat out, and shrinks in 0.35 s when you slow down. Unlit lanterns stay visible as markers. Question for the playtest: does the dark make you think, or only annoy you?
 - [ ] **Sitting 3, piece gym 2:** the recessed pit, the switchback and the crumble. Course 1 painted with tiles, with the camera following
+  - Built 2026-12-22: the pit, and Ledge (80 tiles) painted from it and the gym's pieces, with the dark switch in it. The switchback and the crumble aren't in Ledge, so they aren't built yet
+  - Ledge timed by a scripted runner (`tests/course_check.tscn`): 9.03 s landing every jump, 10.07 s missing the skip, 10.72 s falling at the first gap. The skip is 6 tiles as a placeholder, with a take-off window of about 0.22 s. The Brief asks for about 0.14 s on this course
 
 ## For later sittings
 - Once courses are linked, playtest builds count restarts and which course they happen in. If people keep restarting at the Fork, the choices are a cheaper miss, or a restart that goes back to the current course (that one changes the Brief)
@@ -26,7 +28,8 @@ A skip passes if it saves at least 0.5 s and its take-off window tightens course
 | The gap (5 tiles) | Costs nothing. Take-off window 0.35 s | Yes, waiting on Randall |
 | The lip (2 tiles up, 1 tile after a 5-tile gap) | Clean costs nothing, clipping it costs 0.27 s. Clean take-off window about 0.14 s | Yes, but it's as tight as the skip. One tile further back, a full jump from the edge clears it and it teaches nothing. Randall: fair |
 | The skip (7 tiles), then a 5-tile gap | Saves 0.98 s against the best hook found. Take-off window 0.13 s | Yes. Randall: very difficult, as it should be |
-| The hook (under the skip) | 4.53 s at best, against 3.56 s for the skip | Yes, waiting on Randall |
+| The hook (under the skip) | 4.53 s at best, against 3.56 s for the skip | Yes. Randall: not a chore |
+| The pit (5 wide, 3 deep, under a low roof) | Dropping through costs 0.33 s at best. Jumping clean over it has a 0.11 s window. 4 wide is too easy to clear, and 6 wide costs nothing | Yes, waiting on Randall |
 
 ## Tune rounds (2 per target, then keep / cut / park)
 | Target | Rounds used | Status |
