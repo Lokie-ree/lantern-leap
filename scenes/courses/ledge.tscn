@@ -56,6 +56,7 @@ pass_size = Vector2(1.2, 1.2)
 position = Vector2(992, 16)
 script = ExtResource("3_pstno")
 pass_size = Vector2(1.2, 1.2)
+from_above = true
 
 [node name="Fast8" type="Area2D" parent="Lanterns" unique_id=645249569]
 position = Vector2(1168, -67)

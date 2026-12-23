@@ -25,6 +25,8 @@ var _player: Player
 var _failed: bool = false
 ## Every sound since the last restart, except footsteps.
 var _heard: Array[String] = []
+## Times the lantern on the hook's shelf played for a runner climbing out from below. It shouldn't.
+var _climb_notes: int = 0
 
 
 func _ready() -> void:
@@ -139,9 +141,13 @@ func _best_hook(jumps: Array[float]) -> float:
 		for wait: int in [0, 3, 6, 9, 12, 15]:
 			for pause: int in [0, 3, 6]:
 				var time: float = await _run(jumps, turn, 0.0, wait, pause)
+				# A runner who gets up top and falls back in did come from above, so only count clean climbs.
+				if time < INF:
+					_climb_notes += _notes().count(7)
 				ways += 1 if time < INF else 0
 				best = minf(best, time)
-	print("%d ways out of the hook found" % ways)
+	print("%d ways out of the hook found, and the shelf's lantern played %d times" % [ways, _climb_notes])
+	_check("Climbing out past the shelf's lantern is quiet", _climb_notes == 0)
 	return best
 
 
