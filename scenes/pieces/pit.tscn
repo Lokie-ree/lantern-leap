@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/piece.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/block.gd" id="2"]
+
+[node name="Pit" type="Node2D"]
+script = ExtResource("1")
+title = "The pit"
+length = 20
+miss_depth = 8
+
+[node name="Near" type="StaticBody2D" parent="."]
+position = Vector2(-160, 0)
+script = ExtResource("2")
+tiles = Vector2i(14, 16)
+
+[node name="PitFloor" type="StaticBody2D" parent="."]
+position = Vector2(64, 48)
+script = ExtResource("2")
+tiles = Vector2i(5, 13)
+
+[node name="Far" type="StaticBody2D" parent="."]
+position = Vector2(144, 0)
+script = ExtResource("2")
+tiles = Vector2i(11, 16)
+
+[node name="Roof" type="StaticBody2D" parent="."]
+position = Vector2(-160, -80)
+script = ExtResource("2")
+tiles = Vector2i(30, 1)

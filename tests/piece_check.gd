@@ -3,7 +3,7 @@ extends Node2D
 ## or the player:
 ## "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/piece_check.tscn
 ## It loads the same piece scenes you play, so what gets timed is what gets played.
-## To time one piece, add "-- gap", "-- lip" or "-- hook" to the end.
+## To time one piece, add "-- gap", "-- lip", "-- hook" or "-- pit" to the end.
 
 const TILE: float = 16.0
 const STEPS_PER_SECOND: float = 60.0
@@ -40,6 +40,8 @@ func _ready() -> void:
 		await _check_lip()
 	if only.is_empty() or "hook" in only:
 		await _check_skip_and_hook()
+	if only.is_empty() or "pit" in only:
+		await _check_pit()
 	print("PIECE CHECK ", "FAILED" if _failed else "PASSED")
 	get_tree().quit(1 if _failed else 0)
 
@@ -91,6 +93,21 @@ func _check_skip_and_hook() -> void:
 	print("Skip saves %.2f s against a perfect hook" % (hooks[0] - skip))
 	_check("Skip: saves 0.5 s or more", hooks[0] - skip >= 0.5)
 	_check("Skip: the window is near 0.14 s", absf(window - 0.14) <= 0.03)
+
+
+func _check_pit() -> void:
+	_load_piece("pit")
+	var over: Array[Try] = []
+	var window: float = await _window(func(late: int, nudge: float) -> Try: return await _edge_jumps([4.0], [late], FULL_HOLD, nudge), -30, over, true)
+	var through: Array[Try] = []
+	for step: int in 30:
+		# Drop in, then jump out from here.
+		var one: Try = await _edge_jumps([5.5 + step * 0.15], [0], FULL_HOLD, 0.0)
+		if one.made_it():
+			through.append(one)
+	print("Pit: jumped clean over in a %.2f s window, dropped through in %.2f s at best (%d ways), flat ground %.2f s" % [window, _fastest(through), through.size(), _flat()])
+	_check("Pit: dropping in costs 0.3 s or more", _fastest(through) - _flat() >= 0.3)
+	_check("Pit: jumping clean over it is as hard as a skip, or worse", window <= 0.15)
 
 
 # --- Ways of playing -------------------------------------------------------------------------
