@@ -20,6 +20,7 @@ Small 2D Godot run-and-jump racer, the last of the Lantern trilogy (Drift, Echo,
 | `jump` (hold for higher) | Touch and hold the right half | Space, W, Up | A / Cross |
 | `confirm` (begin, go again) | Tap the right half | Enter, Space | A / Cross |
 | `restart` | Small target in a top corner | R | Start / Options |
+| `lights` (trial: the dark switch) | Small target in the top left corner | L | Y / Triangle |
 
 - Movement snaps to full speed input past a small deadzone. No analog slow-walk.
 - A new action needs all three in the same change. A change that adds or alters input isn't done until it's been tried on all three.
