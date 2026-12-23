@@ -78,9 +78,7 @@ func _finish() -> void:
 func _go_to(index: int) -> void:
 	_current = index
 	_steps = -1
-	_player.position = _piece(index).start_position()
-	_player.velocity = Vector2.ZERO
-	_player.reset_physics_interpolation()
+	_player.place(_piece(index).start_position())
 	_before_x = _player.position.x
 	_camera.snap()
 	_dark.reset()

@@ -11,33 +11,50 @@ const EDGES: Array[float] = [12.0, 26.0, 48.0, 61.0]
 const EARLY: float = 0.35
 ## Steps after turning back in the hook before a try counts as stuck.
 const GIVE_UP: int = 300
+const LANTERN_SCALE: Array[String] = [
+	"lantern_1", "lantern_2", "lantern_3", "lantern_4", "lantern_5", "lantern_6", "lantern_7", "lantern_8"]
 
 var _course: Course
 var _player: Player
 var _failed: bool = false
+## Every sound since the last restart, except footsteps.
+var _heard: Array[String] = []
 
 
 func _ready() -> void:
 	_course = LEDGE.instantiate() as Course
 	add_child(_course)
 	_player = _course.get_node("Player") as Player
+	_player.placed.connect(func() -> void: _heard.clear())
+	Sfx.played.connect(_on_sound)
 	var only: PackedStringArray = OS.get_cmdline_user_args()
 	if only.is_empty() or "fast" in only:
 		var fast: float = await _run(EDGES, -1.0)
 		print("Every jump landed: %.2f s" % fast)
 		_check("The fast line is 8 to 12 s", fast >= 8.0 and fast <= 12.0)
+		print("Heard: ", ", ".join(_heard))
+		var notes: Array[String] = _heard.filter(func(sound: String) -> bool: return sound.begins_with("lantern"))
+		_check("A clean run plays the whole lantern scale", notes == LANTERN_SCALE)
+		_check("A clean run plays the skip's chord once", _heard.count("skip") == 1)
+		_check("A clean run has no miss in it", not ("drop" in _heard or "thud" in _heard or "bonk" in _heard))
 	if only.is_empty() or "skip" in only:
 		await _check_skip()
 	if only.is_empty() or "hook" in only:
 		var hook: float = await _best_hook([12.0, 26.0])
 		print("Drop at the skip, then the hook: %.2f s" % hook)
 		_check("Missing the skip still finishes", hook < INF)
+		_check("Missing the skip whooshes and plays no chord", "drop" in _heard and not "skip" in _heard)
 	if only.is_empty() or "early" in only:
 		var early: float = await _best_hook([38.6])
 		print("Fall at the first gap, then the pit and the hook: %.2f s" % early)
 		_check("Falling at the first gap still finishes", early < INF)
 	print("COURSE CHECK ", "FAILED" if _failed else "PASSED")
 	get_tree().quit(1 if _failed else 0)
+
+
+func _on_sound(sound: String) -> void:
+	if sound != "step":
+		_heard.append(sound)
 
 
 ## How many seconds of take-off land the skip.

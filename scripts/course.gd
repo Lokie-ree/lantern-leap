@@ -12,6 +12,8 @@ const TILE: float = 16.0
 	set(value):
 		finish = value
 		queue_redraw()
+## The skip's gap, from edge to edge in tiles. Landing it plays its own chord.
+@export var skip: Vector2 = Vector2.ZERO
 @export var post_color: Color = Color(0.32, 0.39, 0.5)
 
 ## Fixed steps since your first move.
@@ -33,6 +35,7 @@ var _was_dark: bool = false
 
 func _ready() -> void:
 	process_physics_priority = 5  # after the player has moved
+	_player.landed.connect(_on_landed)
 	_show()
 
 
@@ -50,9 +53,23 @@ func _physics_process(_delta: float) -> void:
 		if _player.position.x >= finish * TILE:
 			running = false
 			finished = true
-			if not _mixed:
-				_bests[_dark.on] = minf(_bests.get(_dark.on, INF), seconds())
+			_finish()
 	_show()
+
+
+func _finish() -> void:
+	# Your first time isn't a new best: there's nothing to beat yet.
+	var beaten: bool = not _mixed and _bests.has(_dark.on) and seconds() < _bests[_dark.on]
+	Sfx.play("new_best" if beaten else "finish")
+	if not _mixed:
+		_bests[_dark.on] = minf(_bests.get(_dark.on, INF), seconds())
+
+
+## You landed the skip if you left the floor on one side of its gap and came down on the other, no lower.
+func _on_landed(from: Vector2) -> void:
+	var middle: float = (skip.x + skip.y) / 2.0 * TILE
+	if skip.y > skip.x and from.x < middle and _player.position.x > middle and _player.position.y <= from.y + 1.0:
+		Sfx.play("skip")
 
 
 func seconds() -> float:
@@ -64,9 +81,7 @@ func _restart() -> void:
 	running = false
 	finished = false
 	_mixed = false
-	_player.position = _start
-	_player.velocity = Vector2.ZERO
-	_player.reset_physics_interpolation()
+	_player.place(_start)
 	_camera.snap()
 	_dark.reset()
 	get_tree().call_group("lanterns", "put_out")

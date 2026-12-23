@@ -7,6 +7,20 @@ extends CharacterBody2D
 
 enum State { IDLE, RUN, JUMP, FALL }
 
+signal jumped
+## You kept holding jump long enough that this is no short hop.
+signal jump_held
+## from is where you last stood.
+signal landed(from: Vector2)
+## Your head hit rock on the way up.
+signal bonked
+## You fell below the floor you were on: a miss.
+signal dropped
+## A lantern on the fast way lit as you passed it.
+signal lantern_lit
+## Put back at a start, so anything counting your run begins again.
+signal placed
+
 const TILE: float = 16.0
 
 @export_group("Running (tiles, seconds)")
@@ -37,6 +51,12 @@ const TILE: float = 16.0
 ## A jump pressed this many steps before landing still fires when you land.
 @export var buffer_steps: int = 6
 
+@export_group("What counts (for sounds and effects)")
+## Hold jump this many steps and it stops being a short hop.
+@export var held_steps: int = 7
+## Fall this many tiles below the floor you left and it's a miss.
+@export var miss_drop: float = 1.0
+
 @export_group("Lantern (the top-speed tell)")
 @export var lantern_color: Color = Color(1.0, 0.72, 0.3)
 ## Glow size in pixels, standing still and at top speed.
@@ -46,19 +66,56 @@ const TILE: float = 16.0
 var state: State = State.IDLE
 var _coyote_left: int = 0
 var _buffer_left: int = 0
-## Height of the last floor you stood on.
-var _floor_y: float = 0.0
+## Where you last stood.
+var _floor_at: Vector2 = Vector2.ZERO
 ## True from take-off until you let go of jump or start to fall: letting go now cuts the jump short.
 var _can_cut: bool = false
+## Fixed steps since take-off, while the jump can still be cut short.
+var _held: int = 0
+var _has_dropped: bool = false
+## Just placed: the first touch of the floor isn't a landing.
+var _settling: bool = true
 
 @onready var _sprite: AnimatedSprite2D = $Sprite
+
+
+func _ready() -> void:
+	_floor_at = position
 
 
 func _physics_process(delta: float) -> void:
 	_run(delta)
 	_jump(delta)
+	var was_on_floor: bool = is_on_floor()
+	var was_rising: bool = velocity.y < 0.0
 	move_and_slide()
 	_choose_state()
+	_tell(was_on_floor, was_rising)
+
+
+## Stand still at a spot, for a fresh start.
+func place(at: Vector2) -> void:
+	position = at
+	velocity = Vector2.ZERO
+	reset_physics_interpolation()
+	_floor_at = at
+	_has_dropped = false
+	_settling = true
+	placed.emit()
+
+
+## Says what just happened. Nothing here changes how you move.
+func _tell(was_on_floor: bool, was_rising: bool) -> void:
+	if was_rising and is_on_ceiling():
+		bonked.emit()
+	if is_on_floor():
+		if not was_on_floor and not _settling:
+			landed.emit(_floor_at)
+		_settling = false
+		_has_dropped = false
+	elif not _has_dropped and position.y - _floor_at.y > miss_drop * TILE:
+		_has_dropped = true
+		dropped.emit()
 
 
 ## 0 at a standstill, 1 at top speed.
@@ -83,7 +140,7 @@ func _run(delta: float) -> void:
 func _jump(delta: float) -> void:
 	# Two countdowns make jumping forgiving: one remembers the floor, one remembers the button.
 	if is_on_floor():
-		_floor_y = position.y
+		_floor_at = position
 	_coyote_left = coyote_steps if is_on_floor() else maxi(_coyote_left - 1, -1)
 	_buffer_left = buffer_steps if Input.is_action_just_pressed("jump") else maxi(_buffer_left - 1, -1)
 
@@ -92,16 +149,23 @@ func _jump(delta: float) -> void:
 	if _coyote_left >= 0 and _buffer_left >= 0:
 		# A late jump starts from the edge's height, not from the few pixels you've already dropped,
 		# so being forgiven never costs you height.
-		move_and_collide(Vector2(0.0, minf(_floor_y - position.y, 0.0)))
+		move_and_collide(Vector2(0.0, minf(_floor_at.y - position.y, 0.0)))
 		velocity.y = -2.0 * jump_height * TILE / jump_time
 		_coyote_left = -1
 		_buffer_left = -1
 		_can_cut = true
+		_held = 0
+		_settling = false
+		jumped.emit()
 	if velocity.y >= 0.0:
 		_can_cut = false
 	elif _can_cut and not Input.is_action_pressed("jump"):
 		velocity.y *= release_cut
 		_can_cut = false
+	elif _can_cut:
+		_held += 1
+		if _held == held_steps:
+			jump_held.emit()
 
 	if velocity.y >= 0.0:
 		gravity *= fall_multiplier
