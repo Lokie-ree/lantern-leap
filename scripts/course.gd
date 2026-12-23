@@ -25,6 +25,8 @@ var _bests: Dictionary[bool, float] = {}
 ## True if the dark switch was flipped mid-run. Such a run sets no best.
 var _mixed: bool = false
 var _was_dark: bool = false
+## The lanterns you have to reach, from left to right. Each one plays its own note.
+var _tune: Array[Lantern] = []
 
 @onready var _player: Player = $Player
 @onready var _camera: FollowCamera = $Camera
@@ -36,6 +38,7 @@ var _was_dark: bool = false
 func _ready() -> void:
 	process_physics_priority = 5  # after the player has moved
 	_player.landed.connect(_on_landed)
+	_write_tune()
 	_show()
 
 
@@ -57,10 +60,22 @@ func _physics_process(_delta: float) -> void:
 	_show()
 
 
+func _write_tune() -> void:
+	for node: Node in $Lanterns.get_children():
+		var lantern := node as Lantern
+		if lantern != null and not lantern.steady:
+			_tune.append(lantern)
+	_tune.sort_custom(func(a: Lantern, b: Lantern) -> bool: return a.position.x < b.position.x)
+	for i: int in _tune.size():
+		_tune[i].note = i + 1
+
+
 func _finish() -> void:
 	# Your first time isn't a new best: there's nothing to beat yet.
 	var beaten: bool = not _mixed and _bests.has(_dark.on) and seconds() < _bests[_dark.on]
 	Sfx.play("new_best" if beaten else "finish")
+	if not _tune.is_empty() and _tune.all(func(lantern: Lantern) -> bool: return lantern.lit):
+		Sfx.play("whole_tune")
 	if not _mixed:
 		_bests[_dark.on] = minf(_bests.get(_dark.on, INF), seconds())
 

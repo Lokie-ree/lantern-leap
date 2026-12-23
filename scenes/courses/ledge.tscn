@@ -23,36 +23,44 @@ tile_set = ExtResource("2_t8mgy")
 [node name="Lanterns" type="Node2D" parent="." unique_id=1356661927]
 
 [node name="Fast1" type="Area2D" parent="Lanterns" unique_id=1192886004]
-position = Vector2(128, -40)
+position = Vector2(128, -19)
 script = ExtResource("3_pstno")
+pass_size = Vector2(1.2, 1.2)
 
 [node name="Fast2" type="Area2D" parent="Lanterns" unique_id=198342773]
-position = Vector2(304, -40)
+position = Vector2(208, -64)
 script = ExtResource("3_pstno")
+pass_size = Vector2(1.2, 1.2)
 
 [node name="Fast3" type="Area2D" parent="Lanterns" unique_id=722571328]
-position = Vector2(456, -40)
+position = Vector2(456, -56)
 script = ExtResource("3_pstno")
+pass_size = Vector2(1.2, 1.2)
 
 [node name="Fast4" type="Area2D" parent="Lanterns" unique_id=410413350]
-position = Vector2(640, -40)
+position = Vector2(592, -42)
 script = ExtResource("3_pstno")
+pass_size = Vector2(1.2, 1.2)
 
 [node name="Fast5" type="Area2D" parent="Lanterns" unique_id=742597088]
-position = Vector2(816, -40)
+position = Vector2(768, -80)
 script = ExtResource("3_pstno")
+pass_size = Vector2(1.2, 1.2)
 
 [node name="Fast6" type="Area2D" parent="Lanterns" unique_id=451405199]
-position = Vector2(920, -40)
+position = Vector2(936, -64)
 script = ExtResource("3_pstno")
+pass_size = Vector2(1.2, 1.2)
 
 [node name="Fast7" type="Area2D" parent="Lanterns" unique_id=1072721624]
-position = Vector2(1120, -40)
+position = Vector2(992, 16)
 script = ExtResource("3_pstno")
+pass_size = Vector2(1.2, 1.2)
 
 [node name="Fast8" type="Area2D" parent="Lanterns" unique_id=645249569]
-position = Vector2(1232, -40)
+position = Vector2(1168, -67)
 script = ExtResource("3_pstno")
+pass_size = Vector2(1.2, 1.2)
 
 [node name="Safe1" type="Area2D" parent="Lanterns" unique_id=771651432]
 position = Vector2(256, 48)

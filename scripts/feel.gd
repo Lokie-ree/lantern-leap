@@ -22,7 +22,7 @@ const FEET: float = 12.0
 ## The share of top speed that counts as flat out.
 @export_range(0.0, 1.0, 0.05) var flat_out: float = 0.95
 
-## Lanterns lit since your last miss. Each one chimes a note higher.
+## Lanterns lit since your last miss. In the piece gym, each one chimes a note higher.
 var _in_a_row: int = 0
 var _squash: Tween
 
@@ -72,9 +72,10 @@ func _on_dropped() -> void:
 	_in_a_row = 0
 
 
-func _on_lantern_lit() -> void:
+## In a course every lantern has its own note, so one you skip leaves a hole in the tune.
+func _on_lantern_lit(note: int) -> void:
 	_in_a_row += 1
-	Sfx.play_lantern(_in_a_row)
+	Sfx.play_lantern(note if note > 0 else _in_a_row)
 
 
 func _on_placed() -> void:
