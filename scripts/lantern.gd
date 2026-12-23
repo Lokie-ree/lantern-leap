@@ -29,6 +29,8 @@ const LIGHT: float = 0.8
 @export_group("Passing it (tiles)")
 ## You light it anywhere inside this box around it.
 @export var pass_size: Vector2 = Vector2(1.0, 8.0)
+## Only lights if the floor you came from is above it, so climbing past from below leaves it quiet.
+@export var from_above: bool = false
 
 var lit: bool = false
 ## Its place in the course's tune, counted from 1. 0 means it has none, as in the piece gym.
@@ -67,6 +69,8 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	# Steady ones are always lit, so this only happens once per run, on the fast way.
 	if body is Player and not lit:
+		if from_above and (body as Player).last_floor().y > position.y:
+			return
 		lit = true
 		_refresh()
 		_sparks.restart()

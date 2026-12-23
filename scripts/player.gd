@@ -118,6 +118,11 @@ func _tell(was_on_floor: bool, was_rising: bool) -> void:
 		dropped.emit()
 
 
+## Where you last stood on a floor.
+func last_floor() -> Vector2:
+	return _floor_at
+
+
 ## 0 at a standstill, 1 at top speed.
 func speed_share() -> float:
 	return clampf(absf(velocity.x) / (top_speed * TILE), 0.0, 1.0)

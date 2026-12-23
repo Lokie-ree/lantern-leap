@@ -25,6 +25,9 @@
   - Timed by a scripted runner: only jumping the gaps, 9.03 s with 3 notes. Seven notes, 9.03 s with more risk. All eight, 10.20 s, because the high lantern before the skip can't be reached in the same run-up as the skip
   - Missing a note costs a first-timer nothing: the route and the gaps haven't changed
   - Questions for the playtest: do you choose between the time and the tune, or does one always win? Does it feel like collecting things?
+  - Playtest 2026-12-22: some runs went for the light and others for speed, and it doesn't feel like a checklist. Lantern 5 forces a decision. Lighting all eight feels like an Easter egg most people won't catch
+  - Fixed 2026-12-22: the lantern on the hook's shelf played its note on its own as you climbed out from below, which sounded odd. It now lights only if you drop in from above
+  - Still open: is chasing the time fun for someone else, and does anyone go back for a note? A couple of people play Ledge before Saturday, with nothing explained. Watch whether they start another run unasked, what they talk about, and whether they go back for a missed lantern
   - Only if that works: each note grows your light in the dark, and a miss shrinks it. It should make the next jump tenser, never end the run
 
 ## For later sittings
