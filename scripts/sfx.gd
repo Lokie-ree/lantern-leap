@@ -22,6 +22,7 @@ signal played(sound: String)
 @export var lantern_db: float = -12.0
 @export var skip_db: float = -7.0
 @export var finish_db: float = -9.0
+@export var whole_tune_db: float = -5.0
 ## The new-best tune, which plays instead of the finish tune.
 @export var new_best_db: float = -6.0
 @export_group("Lantern hum")
@@ -54,6 +55,8 @@ func _ready() -> void:
 	# Echo's finish and new-best tunes.
 	_add("finish", Tone.tune([523.0, 659.0, 784.0, 1047.0] as Array[float], 0.5, 0.11), finish_db)
 	_add("new_best", Tone.sparkle([1047.0, 1319.0, 1568.0, 2093.0, 2637.0, 3136.0] as Array[float], 0.6, 0.06, 2, 0.18, 0.45), new_best_db)
+	# Every lantern lit: a deep, slow chord that rings on under the finish tune.
+	_add("whole_tune", Tone.chord([131.0, 196.0, 262.0, 330.0, 392.0, 523.0] as Array[float], 2.4, 0.09), whole_tune_db)
 	_hum = AudioStreamPlayer.new()
 	_hum.stream = Tone.hum([110, 165, 220, 330] as Array[int], 3)
 	add_child(_hum)
@@ -64,9 +67,9 @@ func play(sound: String) -> void:
 	played.emit(sound)
 
 
-## The chime for the first, second, third... lantern in a row.
-func play_lantern(in_a_row: int) -> void:
-	play("lantern_%d" % clampi(in_a_row, 1, SCALE.size()))
+## The chime for one note of the scale, counted from 1.
+func play_lantern(note: int) -> void:
+	play("lantern_%d" % clampi(note, 1, SCALE.size()))
 
 
 ## Say every frame whether you're at top speed. It swells and dies away on its own.

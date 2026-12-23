@@ -1,7 +1,7 @@
 # Lantern Leap: current phase
 
 **Phase:** 2 of 5, Core slice. Started 2026-12-21
-**Sittings used:** 4 of 5 (3 planned, plus 2 added 2026-12-22, see the decision log). Decide by Saturday, 2026-12-26
+**Sittings used:** 5 of 5 (3 planned, plus 2 added 2026-12-22, see the decision log). Decide by Saturday, 2026-12-26
 **Gate to pass:** Randall plays Course 1 and says "pass". He also picks the twist at this gate.
 **Rule:** only what's on this list. New ideas go to the parking lot in `GAME_BRIEF.md`.
 
@@ -19,7 +19,13 @@
   - Playtest 2026-12-22: the dark adds ambiance and isn't annoying. The fast path never felt risky, and the course was a little easy. Then **9.03 s on five runs in a row**, exactly the scripted runner's time, so there was nothing left to find: "definitely too shallow". It also feels too rigid. Not passed
 - [ ] **Sitting 4, sound and effects in Ledge** (added 2026-12-22): the Brief's sounds that Ledge can use, plus landing and lantern effects
   - Built 2026-12-22. Every time on the course is unchanged. The crumble's sound waits for the crumble. Question for the playtest: does it still feel rigid, and can you hear a good run?
-- [ ] **Sitting 5, depth in Ledge** (added 2026-12-22): not designed yet. A best line should stay worth chasing after five runs
+  - Playtest 2026-12-22: "10 times more playable", and one run was spent just setting off sounds. No sound is annoying so far. Still a little too rigid
+- [ ] **Sitting 5, depth in Ledge** (added 2026-12-22): a best line should stay worth chasing after five runs
+  - Trial built 2026-12-22, **play the tune**: the fast lanterns hang at different heights and you have to reach them. Each has its own note, so one you skip leaves a hole. Lighting all eight adds a deep chord at the finish. No counter on screen
+  - Timed by a scripted runner: only jumping the gaps, 9.03 s with 3 notes. Seven notes, 9.03 s with more risk. All eight, 10.20 s, because the high lantern before the skip can't be reached in the same run-up as the skip
+  - Missing a note costs a first-timer nothing: the route and the gaps haven't changed
+  - Questions for the playtest: do you choose between the time and the tune, or does one always win? Does it feel like collecting things?
+  - Only if that works: each note grows your light in the dark, and a miss shrinks it. It should make the next jump tenser, never end the run
 
 ## For later sittings
 - Once courses are linked, playtest builds count restarts and which course they happen in. If people keep restarting at the Fork, the choices are a cheaper miss, or a restart that goes back to the current course (that one changes the Brief)

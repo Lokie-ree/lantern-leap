@@ -31,6 +31,8 @@ const LIGHT: float = 0.8
 @export var pass_size: Vector2 = Vector2(1.0, 8.0)
 
 var lit: bool = false
+## Its place in the course's tune, counted from 1. 0 means it has none, as in the piece gym.
+var note: int = 0
 var _dark: bool = false
 var _light: PointLight2D
 var _sparks: CPUParticles2D
@@ -70,7 +72,7 @@ func _on_body_entered(body: Node2D) -> void:
 		_sparks.restart()
 		_flaring = create_tween()
 		_flaring.tween_method(_set_flare, 1.0, 0.0, flare_time)
-		(body as Player).lantern_lit.emit()
+		(body as Player).lantern_lit.emit(note)
 
 
 ## For a fresh run.

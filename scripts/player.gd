@@ -16,8 +16,8 @@ signal landed(from: Vector2)
 signal bonked
 ## You fell below the floor you were on: a miss.
 signal dropped
-## A lantern on the fast way lit as you passed it.
-signal lantern_lit
+## A lantern on the fast way lit as you passed it. note is its place in the course's tune, or 0.
+signal lantern_lit(note: int)
 ## Put back at a start, so anything counting your run begins again.
 signal placed
 
