@@ -1,7 +1,7 @@
 # Lantern Leap: current phase
 
 **Phase:** 2 of 5, Core slice. Started 2026-12-21
-**Sittings used:** 3 of 3
+**Sittings used:** 4 of 5 (3 planned, plus 2 added 2026-12-22, see the decision log). Decide by Saturday, 2026-12-26
 **Gate to pass:** Randall plays Course 1 and says "pass". He also picks the twist at this gate.
 **Rule:** only what's on this list. New ideas go to the parking lot in `GAME_BRIEF.md`.
 
@@ -16,6 +16,10 @@
 - [ ] **Sitting 3, piece gym 2:** the recessed pit, the switchback and the crumble. Course 1 painted with tiles, with the camera following
   - Built 2026-12-22: the pit, and Ledge (80 tiles) painted from it and the gym's pieces, with the dark switch in it. The switchback and the crumble aren't in Ledge, so they aren't built yet
   - Ledge timed by a scripted runner (`tests/course_check.tscn`): 9.03 s landing every jump, 10.07 s missing the skip, 10.72 s falling at the first gap. The skip is 6 tiles as a placeholder, with a take-off window of about 0.22 s. The Brief asks for about 0.14 s on this course
+  - Playtest 2026-12-22: the dark adds ambiance and isn't annoying. The fast path never felt risky, and the course was a little easy. Then **9.03 s on five runs in a row**, exactly the scripted runner's time, so there was nothing left to find: "definitely too shallow". It also feels too rigid. Not passed
+- [ ] **Sitting 4, sound and effects in Ledge** (added 2026-12-22): the Brief's sounds that Ledge can use, plus landing and lantern effects
+  - Built 2026-12-22. Every time on the course is unchanged. The crumble's sound waits for the crumble. Question for the playtest: does it still feel rigid, and can you hear a good run?
+- [ ] **Sitting 5, depth in Ledge** (added 2026-12-22): not designed yet. A best line should stay worth chasing after five runs
 
 ## For later sittings
 - Once courses are linked, playtest builds count restarts and which course they happen in. If people keep restarting at the Fork, the choices are a cheaper miss, or a restart that goes back to the current course (that one changes the Brief)
