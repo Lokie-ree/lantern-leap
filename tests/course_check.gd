@@ -7,9 +7,9 @@ const TILE: float = 16.0
 const LEDGE: PackedScene = preload("res://scenes/courses/ledge.tscn")
 ## Take off this many tiles before each spot in a list of jumps.
 const EARLY: float = 0.35
-## Jumps for the dark line, in tiles: the 2-tile gap, the rock, the 5-tile gap. Then it drops in the wide
+## Jumps for the dark line, in tiles: the 2-tile gap, the rock, the 5-tile gap, the second rock. Then it drops in the wide
 ## gap. It leaves early for the first one, or it lands too close to the rock to clear it.
-const DARK: Array[float] = [10.5, 18.2, 26.0]
+const DARK: Array[float] = [10.5, 18.2, 26.0, 41.6]
 ## Steps after turning back in the hook before a try counts as stuck.
 const GIVE_UP: int = 300
 ## What the light has to win back, detour included.
@@ -24,8 +24,8 @@ const TURN_BACK: Array[Array] = [[17.8, 1, true], [21.0, 1, false], [23.8, -1, f
 ## Drop in the wide gap, turn back, climb onto the shelf and jump out.
 const HOOK: Array[Array] = [[63.0, -1, false], [63.7, -1, true], [63.5, 1, false], [63.6, 1, true], [66.0, 1, false]]
 const FIRST_GAP: Array[Array] = [[25.3, 1, true], [28.7, 1, false], [34.2, 1, true], [37.6, 1, false]]
-## Over the bridge, down onto the ledge, and one more gap.
-const BRIDGE: Array[Array] = [[60.2, 1, true], [63.4, 1, false]]
+## Over the second rock and the bridge, down onto the ledge, and one more gap.
+const BRIDGE: Array[Array] = [[41.2, 1, true], [44.6, 1, false], [60.2, 1, true], [63.4, 1, false]]
 ## Where to jump that last gap after landing the long jump, in tiles.
 const LAST_GAP: float = 60.8
 
