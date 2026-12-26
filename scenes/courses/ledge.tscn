@@ -7,13 +7,14 @@
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_nx0d7"]
 [ext_resource type="Script" path="res://scripts/follow_camera.gd" id="6_uwmmj"]
 [ext_resource type="Script" path="res://scripts/dark.gd" id="7_caa4s"]
+[ext_resource type="Resource" path="res://courses/ledge.tres" id="8_ledge"]
 
 [sub_resource type="CanvasItemMaterial" id="glow"]
 light_mode = 1
 
 [node name="Ledge" type="Node2D" unique_id=1132309622]
 script = ExtResource("1_0e01t")
-title = "Ledge"
+data = ExtResource("8_ledge")
 skip = Vector2(48, 56)
 
 [node name="Rock" type="TileMapLayer" parent="." unique_id=29583756]

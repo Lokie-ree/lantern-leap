@@ -50,7 +50,9 @@
 
 ## Next: the rest of the core
 Not started. One small PR each, in this order (reordered by Randall, 2026-12-26). Each course gets one build sitting and one tuning sitting:
-- [ ] `CourseData`, splits, medals, the end screen and a plain title. The fade between courses shows how far ahead of or behind your best you are
+- [ ] `CourseData`, splits, medals, the end screen and a plain title. The fade between courses shows how far ahead of or behind your best you are. Started 2026-12-26, in small pieces:
+  - [x] `CourseData` for Ledge, and the medal you earned next to your time at the finish. **Pass, 2026-12-26.** Starting medal times: gold 9.10 (a clean run with the light), silver 9.50, bronze 9.90 (the hook with no mistakes). By the Brief's rule, gold becomes Randall's best clean run on controller
+  - [ ] The rest: bests that save, splits, the end screen, the title, and the fade between courses
 - [ ] A rough Fork in plain blocks: the top route, the big gap with its three ways across, and a middle tier to land on. Done when Randall has played Ledge into the Fork and can say whether the choice at the gap is real
 - [ ] Course 2, Low Roof. Build its new skip in the piece gym first
   - **The half-press:** a 6-tile gap, far side 1 tile lower, under a roof 4 tiles above the near side that ends 2 tiles past the gap. The hook goes underneath, with its floor 5 tiles below the far side
@@ -66,6 +68,7 @@ Not started. One small PR each, in this order (reordered by Randall, 2026-12-26)
 ## For later sittings
 - Try the game on a real iPhone before the student playtest
 - Prototype 4 starts after the student playtest. Students play v0.5
+- Ask at the v0.5 playtest: do the medal times feel fair?
 - Tune and juice: more punch for the bridge opening, landing the long jump and a new best
 - Once courses are linked, playtest builds count restarts and which course they happen in. If people keep restarting at the Fork, the choices are a cheaper miss, or a restart that goes back to the current course (that one changes the Brief)
 

@@ -91,8 +91,10 @@ func _check_lit() -> void:
 	_check("Every note plays in order, with the final chord", _notes() == [1, 2, 3, 4, 5] and "whole_tune" in _heard)
 	_check("The bridge's chord plays once", _heard.count("skip") == 1)
 	_check("Stepping down off the bridge doesn't sound like a fall", not "drop" in _heard)
+	_check("A clean lit run earns gold", _course.medal == CourseData.Medal.GOLD)
 	await _restart()
 	_check("A restart takes your light and the bridge away", _player.light == 0 and not _bridge.is_open)
+	_check("A restart takes the medal away", _course.medal == CourseData.Medal.NONE)
 
 
 ## The easier way to light the third lantern: turn back for it.
