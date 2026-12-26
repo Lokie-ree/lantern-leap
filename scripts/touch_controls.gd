@@ -73,7 +73,10 @@ func _input(event: InputEvent) -> void:
 
 
 func _finger_down(finger: int, at: Vector2) -> void:
-	if at.distance_to(_restart_at()) < restart_touch_radius:
+	if _tap_anywhere():
+		Input.action_press("confirm")
+		Input.action_release("confirm")
+	elif at.distance_to(_restart_at()) < restart_touch_radius:
 		Input.action_press("restart")
 		Input.action_release("restart")
 	elif _has_dark_switch() and at.distance_to(lights_inset) < restart_touch_radius:
@@ -127,6 +130,11 @@ func _set_pressed(action: String, pressed: bool) -> void:
 		Input.action_release(action)
 
 
+## True on the title screen, where the whole screen is one button and there's nothing to restart.
+func _tap_anywhere() -> bool:
+	return get_tree().get_first_node_in_group("tap_anywhere") != null
+
+
 func _has_dark_switch() -> bool:
 	return get_tree().get_first_node_in_group("dark_switch") != null
 
@@ -145,7 +153,7 @@ func _draw_controls() -> void:
 	if _is_upright():
 		_draw_turn_phone()
 		return
-	if not DisplayServer.is_touchscreen_available():
+	if not DisplayServer.is_touchscreen_available() or _tap_anywhere():
 		return
 	var at: Vector2 = _restart_at()
 	_canvas.draw_arc(at, restart_radius, 0.6, TAU - 0.3, 24, ink, 1.5, true)
