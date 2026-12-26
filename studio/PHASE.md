@@ -52,7 +52,12 @@
 Not started. One small PR each, in this order (reordered by Randall, 2026-12-26). Each course gets one build sitting and one tuning sitting:
 - [ ] `CourseData`, splits, medals, the end screen and a plain title. The fade between courses shows how far ahead of or behind your best you are
 - [ ] A rough Fork in plain blocks: the top route, the big gap with its three ways across, and a middle tier to land on. Done when Randall has played Ledge into the Fork and can say whether the choice at the gap is real
-- [ ] Course 2, Low Roof. It needs a new skip first: on paper, a plain tap hop clears the old one, so it saves nothing
+- [ ] Course 2, Low Roof. Build its new skip in the piece gym first
+  - **The half-press:** a 6-tile gap, far side 1 tile lower, under a roof 4 tiles above the near side that ends 2 tiles past the gap. The hook goes underneath, with its floor 5 tiles below the far side
+  - Tried 2026-12-26 with the real player in a throwaway scene: 3.56 s against 4.44 s through the hook, so it saves 0.88 s. Holding jump 10 to 11 steps (about 0.17 s) works best. A tap always falls short. A full press works only from the last 3 take-off steps
+  - Simulated shaky timing, take-off and hold both: it lands 95% of the time at 20 ms off, 70% at 35 ms and 50% at 50 ms. Rough numbers, not people
+  - If it's too easy, make the far side level: a full press never works, and it lands 39% at 35 ms
+  - Question for the playtest: does the hold feel like a skill or a guess?
 - [ ] The switchback and the crumble, built and timed as pieces
 - [ ] Course 3, Bridge. Its old skip saves no time either, so it needs a new one, tested as a piece
 - [ ] Course 4, the finished Fork. Its big gap uses Ledge's shape, with a tier at stake
