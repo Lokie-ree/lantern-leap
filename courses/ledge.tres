@@ -7,6 +7,7 @@ script = ExtResource("1")
 title = "Ledge"
 scene = "res://scenes/courses/ledge.tscn"
 trick = "Running jump"
+version = 1
 gold = 9.1
 silver = 9.5
 bronze = 9.9

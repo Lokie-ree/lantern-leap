@@ -38,6 +38,10 @@ var _heard: Array[String] = []
 
 
 func _ready() -> void:
+	# The scripted runner's times must never become your saved bests. Each route runs in its own file,
+	# so several can go at once.
+	Run.save_path = "user://course_check_%d.json" % OS.get_process_id()
+	Run.read_save()
 	_course = LEDGE.instantiate() as Course
 	add_child(_course)
 	_player = _course.get_node("Player") as Player
@@ -67,6 +71,8 @@ func _ready() -> void:
 		var early: float = await _best_hook([DARK[0], DARK[1], 38.6])
 		print("Fall at the first gap, then the pit and the hook: %.2f s" % early)
 		_check("Falling at the first gap still finishes", early < INF)
+	if FileAccess.file_exists(Run.save_path):
+		DirAccess.remove_absolute(Run.save_path)
 	print("COURSE CHECK ", "FAILED" if _failed else "PASSED")
 	get_tree().quit(1 if _failed else 0)
 

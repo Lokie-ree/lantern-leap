@@ -2,7 +2,7 @@ class_name Course
 extends Node2D
 ## One course: a clock from your first move to the finish post. Restart puts you back at the start.
 ##
-## Splits and saved bests come later. For now the best lasts until you close the game.
+## Your best is saved by the Run autoload the moment you finish. Splits come later.
 
 const TILE: float = 16.0
 
@@ -30,8 +30,6 @@ var running: bool = false
 var finished: bool = false
 ## What this run earned. NONE until you reach the finish post.
 var medal: CourseData.Medal = CourseData.Medal.NONE
-## Lit and dark bests are kept apart, so you can compare them.
-var _bests: Dictionary[bool, float] = {}
 ## True if the dark switch was flipped mid-run. Such a run sets no best.
 var _mixed: bool = false
 var _was_dark: bool = false
@@ -89,13 +87,10 @@ func _write_tune() -> void:
 
 func _finish() -> void:
 	medal = data.medal_for(seconds())
-	# Your first time isn't a new best: there's nothing to beat yet.
-	var beaten: bool = not _mixed and _bests.has(_dark.on) and seconds() < _bests[_dark.on]
+	var beaten: bool = not _mixed and Run.finish_course(data, _dark.on, steps)
 	Sfx.play("new_best" if beaten else "finish")
 	if not _tune.is_empty() and _tune.all(func(lantern: Lantern) -> bool: return lantern.lit):
 		Sfx.play("whole_tune")
-	if not _mixed:
-		_bests[_dark.on] = minf(_bests.get(_dark.on, INF), seconds())
 
 
 ## You landed the skip if you left the floor on one side of its gap and came down on the far side.
@@ -117,7 +112,11 @@ func _set_light(light: int) -> void:
 
 
 func seconds() -> float:
-	return steps / float(Engine.physics_ticks_per_second)
+	return _in_seconds(steps)
+
+
+func _in_seconds(count: int) -> float:
+	return count / float(Engine.physics_ticks_per_second)
 
 
 func _restart() -> void:
@@ -142,8 +141,9 @@ func _show() -> void:
 		text += "   " + CourseData.medal_name(medal)
 	if _dark.on:
 		text += "   dark"
-	if _bests.has(_dark.on):
-		text += "   best %.2f" % _bests[_dark.on]
+	var best: int = Run.best(data, _dark.on)
+	if best != -1:
+		text += "   best %.2f" % _in_seconds(best)
 	_label.text = text
 
 

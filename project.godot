@@ -16,6 +16,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 
 [autoload]
 
+Run="*res://scripts/run.gd"
 Sfx="*res://scripts/sfx.gd"
 Touch="*res://scripts/touch_controls.gd"
 
