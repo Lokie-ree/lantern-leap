@@ -53,8 +53,10 @@ Not started. One small PR each, in this order (reordered by Randall, 2026-12-26)
 - [ ] `CourseData`, splits, medals, the end screen and a plain title. The fade between courses shows how far ahead of or behind your best you are. Started 2026-12-26, in small pieces:
   - [x] `CourseData` for Ledge, and the medal you earned next to your time at the finish. **Pass, 2026-12-26.** Starting medal times: gold 9.10 (a clean run with the light), silver 9.50, bronze 9.90 (the hook with no mistakes). By the Brief's rule, gold becomes Randall's best clean run on controller
   - [x] The clock waits for your first move when the game first loads. It used to start as the runner settled onto the floor. **Pass, 2026-12-26**
-  - [ ] Bests that save: finish Ledge, close the game, and your best is still there. Built 2026-12-26, waiting for Randall's playtest
-  - [ ] The rest: splits, the end screen, the title, and the fade between courses
+  - [x] Bests that save: finish Ledge, close the game, and your best is still there. **Pass, 2026-12-26**
+  - [ ] The end screen, first half: your time, `NEW BEST` or how far off, your medal, and go again after a one-second guard. Built 2026-12-26, waiting for Randall's playtest
+  - [ ] The end screen, second half: run number and input used
+  - [ ] The rest: the title, then the fade between courses with ahead or behind. Those splits need a second course, so the rough Fork may come first
 - [ ] A rough Fork in plain blocks: the top route, the big gap with its three ways across, and a middle tier to land on. Done when Randall has played Ledge into the Fork and can say whether the choice at the gap is real
 - [ ] Course 2, Low Roof. Build its new skip in the piece gym first
   - **The half-press:** a 6-tile gap, far side 1 tile lower, under a roof 4 tiles above the near side that ends 2 tiles past the gap. The hook goes underneath, with its floor 5 tiles below the far side

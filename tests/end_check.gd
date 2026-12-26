@@ -1,0 +1,136 @@
+extends Node
+## Finishes Ledge a few times and checks the end screen: what it says, its one-second guard, and going
+## again on a keyboard, a controller and a touch screen. Run it after changing the end screen or input:
+## "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/end_check.tscn
+##
+## Without --headless, add "-- C:/some/folder" to save a picture of each end screen there.
+
+const TILE: float = 16.0
+const LEDGE: PackedScene = preload("res://scenes/courses/ledge.tscn")
+
+var _course: Course
+var _player: Player
+var _end: EndScreen
+var _failed: bool = false
+
+
+func _ready() -> void:
+	Run.save_path = "user://end_check_%d.json" % OS.get_process_id()
+	Run.read_save()
+	_course = LEDGE.instantiate() as Course
+	add_child(_course)
+	_player = _course.get_node("Player") as Player
+	_end = _course.get_node("EndScreen") as EndScreen
+	await _wait(10)
+
+	await _finish(620)
+	_check("A first finish says so", "first time" in _verdict())
+	_check("No medal, no disc", not _end.get_node("%Medal").visible)
+	await _go_again("Enter", _key(KEY_ENTER))
+	await _finish(540)
+	_check("A faster run is a NEW BEST", "NEW BEST" in _verdict() and "1.33 faster" in _verdict())
+	_check("The medal shows", "bronze" in _split() and _end.get_node("%Medal").visible)
+	await _go_again("Space", _key(KEY_SPACE))
+	await _finish(540)
+	_check("The same time matches your best", "matched" in _verdict())
+	await _go_again("Up", _key(KEY_UP))
+	await _finish(555)
+	_check("A slower run says how far off", "0.25 off your best" in _verdict())
+	await _go_again("Controller A", _button(JOY_BUTTON_A))
+	await _finish(520)
+	await _go_again("A tap on the right half", _tap(0.75))
+
+	DirAccess.remove_absolute(Run.save_path)
+	print("END CHECK ", "FAILED" if _failed else "PASSED")
+	get_tree().quit(1 if _failed else 0)
+
+
+## Starts near the finish with this much on the clock, and jumps across the line.
+func _finish(clock: int) -> void:
+	_player.place(Vector2(76.0 * TILE, _player.position.y))
+	Input.action_press("move_right")
+	await _wait(2)
+	_course.steps = clock
+	Input.action_press("jump")
+	for i: int in 200:
+		await _wait(1)
+		if _course.finished:
+			break
+	Input.action_release("jump")
+	Input.action_release("move_right")
+	_check("The end screen shows, and the clock on top hides", _end.visible and not _course.get_node("Hud").visible)
+	await _take_picture(clock)
+
+
+## The same press twice: inside the first second it does nothing, and after it a new run is ready.
+func _go_again(label: String, events: Array[InputEvent]) -> void:
+	await _press(events)
+	_check("%s in the first second does nothing" % label, _end.visible and _course.finished)
+	await _wait(_end.guard_steps)
+	await _press(events)
+	_check("%s goes again, without jumping or starting the clock" % label, not _end.visible and _course.steps == 0 and not _course.running and _player.is_on_floor())
+
+
+func _press(events: Array[InputEvent]) -> void:
+	for event: InputEvent in events:
+		Input.parse_input_event(event)
+		await _wait(8)
+
+
+func _key(code: Key) -> Array[InputEvent]:
+	var events: Array[InputEvent] = []
+	for down: bool in [true, false]:
+		var event := InputEventKey.new()
+		event.physical_keycode = code
+		event.pressed = down
+		events.append(event)
+	return events
+
+
+func _button(index: JoyButton) -> Array[InputEvent]:
+	var events: Array[InputEvent] = []
+	for down: bool in [true, false]:
+		var event := InputEventJoypadButton.new()
+		event.button_index = index
+		event.pressed = down
+		events.append(event)
+	return events
+
+
+## "across" is how far over the screen the finger lands, from 0 to 1.
+func _tap(across: float) -> Array[InputEvent]:
+	var events: Array[InputEvent] = []
+	for down: bool in [true, false]:
+		var event := InputEventScreenTouch.new()
+		event.position = Vector2(get_window().size) * Vector2(across, 0.6)
+		event.pressed = down
+		events.append(event)
+	return events
+
+
+func _take_picture(clock: int) -> void:
+	var folder: PackedStringArray = OS.get_cmdline_user_args()
+	if folder.is_empty():
+		return
+	await _wait(_end.guard_steps + 2)
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("%s/end_%d.png" % [folder[0], clock])
+	_end._steps = 0
+
+
+func _wait(count: int) -> void:
+	for i: int in count:
+		await get_tree().physics_frame
+
+
+func _verdict() -> String:
+	return (_end.get_node("%Verdict") as Label).text
+
+
+func _split() -> String:
+	return (_end.get_node("%Split") as Label).text
+
+
+func _check(label: String, ok: bool) -> void:
+	_failed = _failed or not ok
+	print("%s %s" % ["ok  " if ok else "FAIL", label])

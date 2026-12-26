@@ -2,7 +2,7 @@ class_name Course
 extends Node2D
 ## One course: a clock from your first move to the finish post. Restart puts you back at the start.
 ##
-## Your best is saved by the Run autoload the moment you finish. Splits come later.
+## When you finish, the Run autoload saves your best and the end screen shows how you did.
 
 const TILE: float = 16.0
 
@@ -39,7 +39,9 @@ var _tune: Array[Lantern] = []
 @onready var _player: Player = $Player
 @onready var _camera: FollowCamera = $Camera
 @onready var _dark: Dark = $Dark
+@onready var _hud: CanvasLayer = $Hud
 @onready var _label: Label = $Hud/Time
+@onready var _end: EndScreen = $EndScreen
 ## Only courses with a bridge of light have one.
 @onready var _bridge: LightBridge = get_node_or_null("Bridge") as LightBridge
 @onready var _start: Vector2 = _player.position
@@ -51,6 +53,7 @@ func _ready() -> void:
 	_player.lantern_lit.connect(func(_note: int) -> void: _set_light(_player.light + 1))
 	if _bridge != null:
 		_bridge.opened.connect(Sfx.play.bind("skip"))
+	_end.go_again.connect(_restart)
 	_write_tune()
 	_show()
 
@@ -87,6 +90,10 @@ func _write_tune() -> void:
 
 func _finish() -> void:
 	medal = data.medal_for(seconds())
+	var before: int = Run.best(data, _dark.on)
+	_player.hands_off = true
+	_hud.hide()
+	_end.show_run(data.title, seconds(), _in_seconds(before) if before != -1 else -1.0, not _mixed, medal)
 	var beaten: bool = not _mixed and Run.finish_course(data, _dark.on, steps)
 	Sfx.play("new_best" if beaten else "finish")
 	if not _tune.is_empty() and _tune.all(func(lantern: Lantern) -> bool: return lantern.lit):
@@ -125,6 +132,9 @@ func _restart() -> void:
 	finished = false
 	medal = CourseData.Medal.NONE
 	_mixed = false
+	_end.hide()
+	_hud.show()
+	_player.hands_off = false
 	_player.place(_start)
 	_camera.snap()
 	_dark.reset()
@@ -137,8 +147,6 @@ func _restart() -> void:
 
 func _show() -> void:
 	var text: String = "%s   %.2f" % [data.title, seconds()]
-	if medal != CourseData.Medal.NONE:
-		text += "   " + CourseData.medal_name(medal)
 	if _dark.on:
 		text += "   dark"
 	var best: int = Run.best(data, _dark.on)

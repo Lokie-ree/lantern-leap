@@ -81,6 +81,12 @@ After changing a course file in `courses/`, check it. It must end with `MEDAL CH
 "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --path . res://tests/medal_check.tscn
 ```
 
+After changing the end screen or any input, check going again on all three. It must end with `END CHECK PASSED`:
+
+```
+"C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/end_check.tscn
+```
+
 After changing `scripts/run.gd`, check that saving still works. It must end with `SAVE CHECK PASSED`:
 
 ```
