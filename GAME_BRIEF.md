@@ -108,7 +108,7 @@ Every sound tells the player something, so a good run *sounds* different from a 
 ## Title screen and end screen
 Plain versions in this prototype. Prototype 4 polishes them.
 - **Between courses** (Randall, 2026-12-26): the short fade shows how far ahead of or behind your best run you are, such as "0.4 ahead". It's what makes the light a real choice later in a run: protect a lead, or jump to catch up.
-- **Title:** the dark, *Lantern Leap*, your best total, and "tap to begin". That first tap turns on full screen and sound.
+- **Title:** the dark, *Lantern Leap*, your best total, and "tap to begin". On a touch screen, a first tap lights a lantern and turns on full screen and sound, and a second one begins (Randall, 2026-12-26).
 - **End screen,** in this order of size: total time (biggest), then `NEW BEST` or how far off your best you were, then the Fork route (Safe, Middle, Tried the top, or Fast; see the rule below), then each course's split with a small medal, then run number and input used. Rivals and your own best drove replay in Echo, and early feedback on this Brief agreed, so medals stay small. Ignores input for its first second so jumping across the finish line never skips it. "Go again" skips the title.
 
 ## Win and lose

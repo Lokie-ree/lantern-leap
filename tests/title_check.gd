@@ -32,8 +32,16 @@ func _ready() -> void:
 	await _open_title()
 	await _begin("Controller A", _button(JOY_BUTTON_A))
 	for across: float in [0.05, 0.25, 0.75, 0.97]:
-		await _open_title()
-		await _begin("A tap %d%% across" % roundi(across * 100.0), _tap(across))
+		var label: String = "A tap %d%% across" % roundi(across * 100.0)
+		title = await _open_title()
+		title.asleep = true  # as it is on a phone
+		await _take_picture("title_asleep")
+		await _press(_tap(across))
+		await _press(_tap(across))
+		await _wait(60)
+		_check("%s only lights the lantern, and a quick double tap does no more" % label, get_tree().current_scene == title and not title.asleep)
+		await _take_picture("title_awake")
+		await _begin(label, _tap(across))
 
 	if FileAccess.file_exists(Run.save_path):
 		DirAccess.remove_absolute(Run.save_path)
@@ -47,10 +55,14 @@ func _open_title() -> Title:
 	return get_tree().current_scene as Title
 
 
-func _begin(label: String, events: Array[InputEvent]) -> void:
+func _press(events: Array[InputEvent]) -> void:
 	for event: InputEvent in events:
 		Input.parse_input_event(event)
-		await _wait(8)
+		await _wait(5)
+
+
+func _begin(label: String, events: Array[InputEvent]) -> void:
+	await _press(events)
 	if label == "Space":
 		await _wait(8)
 		await _take_picture("title_lighting")
