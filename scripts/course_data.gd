@@ -14,10 +14,17 @@ enum Medal { NONE, BRONZE, SILVER, GOLD }
 @export_file("*.tscn") var scene: String = ""
 ## The one trick this course teaches.
 @export var trick: String = ""
+## Raise this by 1 whenever the course gets easier or harder. Bests from other versions stop counting.
+@export var version: int = 1
 @export_group("Medal times (seconds, this or faster)")
 @export var gold: float = 0.0
 @export var silver: float = 0.0
 @export var bronze: float = 0.0
+
+
+## The name this course is saved under: its scene's file name, such as "ledge".
+func key() -> String:
+	return scene.get_file().get_basename()
 
 
 func medal_for(seconds: float) -> Medal:

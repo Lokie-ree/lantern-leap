@@ -32,8 +32,9 @@ Small 2D Godot run-and-jump racer, the last of the Lantern trilogy (Drift, Echo,
 
 ## Project conventions
 - Scripts live in `scripts/`, scenes in `scenes/`. The game starts in `scenes/courses/ledge.tscn`. Each obstacle is its own scene in `scenes/pieces/`, playable in `scenes/piece_gym.tscn` (open it in the editor and press F6). Courses in `scenes/courses/` get painted from the ones that pass, on a `TileMapLayer` that uses `art/cave_tiles.tres`.
-- Each course has one `CourseData` file in `courses/`: its name, scene, trick and medal times. Change medal times there, in the Inspector.
-- Autoloads: `Touch` (fingers into named actions) and `Sfx` (every sound, by name, made in code by `scripts/tone.gd`). Planned, reused from Lantern Echo: `Run` (clock, splits, bests).
+- Each course has one `CourseData` file in `courses/`: its name, scene, trick, version and medal times. Change medal times there, in the Inspector. When a course gets easier or harder, raise its `version`, so bests from the old one stop counting.
+- Autoloads: `Touch` (fingers into named actions), `Sfx` (every sound, by name, made in code by `scripts/tone.gd`) and `Run` (each course's best, and the save file). `Run` gets the splits and the whole-run clock next.
+- Tests that finish a course point `Run.save_path` at a file of their own, so they never touch real bests.
 - The player only sends signals (`landed`, `dropped`, `lantern_lit`...). `scripts/feel.gd` listens and does the sounds, dust and squash, so feel work never touches the jump.
 - One tile is 16 px. Every course edge sits on the tile grid. Sizes and times in the Brief are in tiles and seconds.
 - Clock and physics count fixed steps, never screen frames.
@@ -78,6 +79,12 @@ After changing a course file in `courses/`, check it. It must end with `MEDAL CH
 
 ```
 "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --path . res://tests/medal_check.tscn
+```
+
+After changing `scripts/run.gd`, check that saving still works. It must end with `SAVE CHECK PASSED`:
+
+```
+"C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --path . res://tests/save_check.tscn
 ```
 
 ## Studio rules (how we work)
