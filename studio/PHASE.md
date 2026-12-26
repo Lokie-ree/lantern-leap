@@ -49,20 +49,23 @@
   - On paper, going for the jump at that rate averages about 9.66 s, against 9.10 s for a clean run with the light. So the light may be the smarter pick inside a longer run, where a miss can't be restarted for free. Not tested yet
 
 ## Next: the rest of the core
-Not started. From the break plan, one small PR each, in this order:
-- [ ] `CourseData`, splits, medals, the end screen and a plain title
-- [ ] Course 2, Low Roof
+Not started. One small PR each, in this order (reordered by Randall, 2026-12-26). Each course gets one build sitting and one tuning sitting:
+- [ ] `CourseData`, splits, medals, the end screen and a plain title. The fade between courses shows how far ahead of or behind your best you are
+- [ ] A rough Fork in plain blocks: the top route, the big gap with its three ways across, and a middle tier to land on. Done when Randall has played Ledge into the Fork and can say whether the choice at the gap is real
+- [ ] Course 2, Low Roof. It needs a new skip first: on paper, a plain tap hop clears the old one, so it saves nothing
 - [ ] The switchback and the crumble, built and timed as pieces
-- [ ] Course 3, Bridge
-- [ ] Course 4, the Fork. Its big gap uses Ledge's shape, with a tier at stake
+- [ ] Course 3, Bridge. Its old skip saves no time either, so it needs a new one, tested as a piece
+- [ ] Course 4, the finished Fork. Its big gap uses Ledge's shape, with a tier at stake
 - [ ] With the courses joined into one run: does anyone pick the light? Then Randall picks the twist
 
 ## For later sittings
+- Try the game on a real iPhone before the student playtest
+- Prototype 4 starts after the student playtest. Students play v0.5
 - Tune and juice: more punch for the bridge opening, landing the long jump and a new best
 - Once courses are linked, playtest builds count restarts and which course they happen in. If people keep restarting at the Fork, the choices are a cheaper miss, or a restart that goes back to the current course (that one changes the Brief)
 
 ## Piece gym results
-A skip passes if it saves at least 0.5 s and its take-off window tightens course by course. A tier passes if it lands within 1 s of its target.
+A skip passes if it saves at least 0.5 s against the way around it. A tier passes if it lands within 1 s of its target.
 
 | Piece | Time | Pass? |
 | --- | --- | --- |
