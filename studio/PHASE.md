@@ -41,7 +41,10 @@
   - Timed by a scripted runner: landing the long jump, 9.03 s, from 4 take-off steps (about 0.07 s, where the Brief asks for about 0.14 s on this course). Lit, 9.10 s. The hook, 9.87 s. Lit by turning back, 10.05 s. Falling at the first gap, 10.28 s
   - Simulated shaky timing: the long jump lands 87% of the time at 20 ms off, 62% at 35 ms and 46% at 50 ms. Rough numbers, not people
   - Questions for the playtest: are the jump and the light both worth picking, or does one always win? Does the long jump feel hard but learnable?
-  - Playtest 2026-12-25: the long jump is "very learnable" and took a handful of tries. Much closer, but not done yet. Not passed. What's missing isn't named yet, and neither is whether the jump or the light always wins
+  - Playtest 2026-12-25: the long jump is "very learnable" and took a handful of tries. Much closer, but not done yet. Not passed. The main concerns are that the jump always wins now and that the stretch before the gap is plain. Running and jumping feel great. The big moments need more punch
+  - Last round built 2026-12-25, **a second rock**: 2 tiles tall at tile 45, so you land off it right at the gap's edge and have to jump again at once. Every route's time is unchanged
+  - Simulated shaky timing, with the rock against without it: the long jump lands 84% against 86% at 20 ms off, 51% against 61% at 35 ms, and 30% against 46% at 50 ms. The same rock at tile 44 or earlier changed nothing. Rough numbers, not people, and they leave out how much harder it is to react with no flat ground to line up on
+  - It passes if, over about 10 runs, the long jump lands on some but not most, and the light is sometimes the better pick. Pass or not, the next courses come next
 
 ## For later sittings
 - Once courses are linked, playtest builds count restarts and which course they happen in. If people keep restarting at the Fork, the choices are a cheaper miss, or a restart that goes back to the current course (that one changes the Brief)
@@ -61,7 +64,7 @@ A skip passes if it saves at least 0.5 s and its take-off window tightens course
 | Target | Rounds used | Status |
 | --- | --- | --- |
 | Screen fill | 1 | **Keep**, 2026-12-22 |
-| Ledge's wide gap | 1 | Waiting on the playtest |
+| Ledge's wide gap | 2 | Waiting on the playtest, then keep, cut or park |
 
 ## Passed gates
 - **Phase 1, Brief:** approved by Randall 2026-12-18, reopened the same day to add course depth, and re-approved 2026-12-21
