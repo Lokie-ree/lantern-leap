@@ -23,6 +23,8 @@ const TEXTURE_SIZE: int = 256
 @export var reach_slow: float = 3.5
 ## How far you see once your light is full.
 @export var reach_fast: float = 17.0
+## How much further you see for each lantern you've lit, however slow you go.
+@export var reach_per_note: float = 1.2
 ## Seconds of running flat out to fill your light. Longer than getting back to top speed, so a stop
 ## costs you more than the speed itself does.
 @export var fill_time: float = 1.2
@@ -61,7 +63,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		fill = maxf(fill - delta / drain_time, 0.0)
 	position = _target.position
-	_light.texture_scale = lerpf(reach_slow, reach_fast, smoothstep(0.0, 1.0, fill)) * TILE * 2.0 / TEXTURE_SIZE
+	var slow: float = minf(reach_slow + reach_per_note * _target.light, reach_fast)
+	_light.texture_scale = lerpf(slow, reach_fast, smoothstep(0.0, 1.0, fill)) * TILE * 2.0 / TEXTURE_SIZE
 
 
 func _exit_tree() -> void:

@@ -67,7 +67,7 @@ After any change to the player or a piece, time the pieces too. It must end with
 "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/piece_check.tscn
 ```
 
-After any change to the player or a course, time every route through it. It must end with `COURSE CHECK PASSED`. Add `-- fast`, `-- tune`, `-- skip`, `-- hook` or `-- early` to time just one:
+After any change to the player or a course, time every route through it. It must end with `COURSE CHECK PASSED`. Add `-- lit`, `-- careful`, `-- jump`, `-- dark` or `-- early` to time just one:
 
 ```
 "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/course_check.tscn
@@ -83,7 +83,7 @@ Randall is the **Director** and makes every creative call. Claude works in three
 1. **Brief:** Question, learning goal, pillars, Features (7 or fewer), Out of scope. Gate: Randall approves the brief. The Features list is then locked.
 2. **Core slice:** the smallest playable loop with a way to win and a way to lose. Gate: it runs, and Randall can say whether the core is fun.
 3. **Tune and juice:** numbers and feel only, no new features. Gate: tuning budget spent, or Randall says "good enough".
-4. **One twist:** only the twist Randall picks at the core slice gate. Gate: Randall's own playtest (no student playtests over the break).
+4. **One twist:** only the twist Randall picks. For Lantern Leap, that happens once the courses are joined into one run. Gate: Randall's own playtest (no student playtests over the break).
 5. **Finish:** title, end screen, Play Again, and a "what I learned" note. Gate: the done checklist in `studio/PHASE.md`.
 A gate passes only when Randall plays it and says "pass". Never start the next phase before that. (Phase 1 has nothing to play, so its gate is Randall approving the brief.)
 

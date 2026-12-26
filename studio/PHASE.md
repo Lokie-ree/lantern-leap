@@ -1,26 +1,26 @@
 # Lantern Leap: current phase
 
-**Phase:** 2 of 5, Core slice. Started 2026-12-21
-**Sittings used:** 5 of 5 (3 planned, plus 2 added 2026-12-22, see the decision log). Decide by Saturday, 2026-12-26
-**Gate to pass:** Randall plays Course 1 and says "pass". He also picks the twist at this gate.
+**Phase:** 2 of 5, Core slice. Started 2026-12-21, **passed 2026-12-25**. The rest of the core gets built next (see "Next" below)
+**Sittings used:** 6 of 6 (3 planned, 2 added 2026-12-22 and 1 added 2026-12-25, see the decision log)
+**Gate:** Randall plays Course 1 and says "pass". The twist was due at this gate too, and now waits until the courses are joined into one run.
 **Rule:** only what's on this list. New ideas go to the parking lot in `GAME_BRIEF.md`.
 
 ## This phase's list
 - [x] **Sitting 1, the player in one test room:** run, jump, hold to jump higher, coyote time, jump buffer. Check on a phone that pixels stay crisp and the camera moves smoothly. Done when jumping feels good on controller and touch
   - Built 2026-12-21. The real player measured against the Brief's jump numbers (`tests/jump_check.tscn`): all pass
   - Playtest 2026-12-22: run and jump feel the same on touch, keyboard and controller, and the camera follows smoothly. Black borders had to go. The full-screen picture then passed on an Android phone. **Pass, 2026-12-22.** Not tried on a real iPhone yet
-- [ ] **Sitting 2, piece gym 1:** lock the hitbox and air acceleration, then build and time the gap, the lip, the skip and the hook. Done when each piece passes the time rules or is cut
+- [x] **Sitting 2, piece gym 1:** lock the hitbox and air acceleration, then build and time the gap, the lip, the skip and the hook. Done when each piece passes the time rules or is cut
   - Built 2026-12-22, and timed by a scripted runner (`tests/piece_check.tscn`): all pass. The hitbox stays 12 x 24 px and air acceleration stays 15, the values that passed the test room
   - Playtest 2026-12-22: the lip seems fair. The 7-tile skip is very difficult to hit, as it should be. That is one player's view, so it doesn't say how hard students will find it. The hook doesn't feel like a chore. The gap wasn't mentioned, so it's still open. Pieces are hard to judge on their own, so the rest of the feel calls wait for the painted course
-- [ ] **Trial, the dark switch** (added 2026-12-22, see the decision log): your light reaches 3.5 tiles standing still and 17 after 1.2 s of running flat out, and shrinks in 0.35 s when you slow down. Unlit lanterns stay visible as markers. Question for the playtest: does the dark make you think, or only annoy you?
-- [ ] **Sitting 3, piece gym 2:** the recessed pit, the switchback and the crumble. Course 1 painted with tiles, with the camera following
+- [x] **Trial, the dark switch** (added 2026-12-22, see the decision log): your light reaches 3.5 tiles standing still and 17 after 1.2 s of running flat out, and shrinks in 0.35 s when you slow down. Unlit lanterns stay visible as markers. Question for the playtest: does the dark make you think, or only annoy you?
+- [x] **Sitting 3, piece gym 2** (the switchback and the crumble moved to the next list)**:** the recessed pit, the switchback and the crumble. Course 1 painted with tiles, with the camera following
   - Built 2026-12-22: the pit, and Ledge (80 tiles) painted from it and the gym's pieces, with the dark switch in it. The switchback and the crumble aren't in Ledge, so they aren't built yet
   - Ledge timed by a scripted runner (`tests/course_check.tscn`): 9.03 s landing every jump, 10.07 s missing the skip, 10.72 s falling at the first gap. The skip is 6 tiles as a placeholder, with a take-off window of about 0.22 s. The Brief asks for about 0.14 s on this course
   - Playtest 2026-12-22: the dark adds ambiance and isn't annoying. The fast path never felt risky, and the course was a little easy. Then **9.03 s on five runs in a row**, exactly the scripted runner's time, so there was nothing left to find: "definitely too shallow". It also feels too rigid. Not passed
-- [ ] **Sitting 4, sound and effects in Ledge** (added 2026-12-22): the Brief's sounds that Ledge can use, plus landing and lantern effects
+- [x] **Sitting 4, sound and effects in Ledge** (added 2026-12-22): the Brief's sounds that Ledge can use, plus landing and lantern effects
   - Built 2026-12-22. Every time on the course is unchanged. The crumble's sound waits for the crumble. Question for the playtest: does it still feel rigid, and can you hear a good run?
   - Playtest 2026-12-22: "10 times more playable", and one run was spent just setting off sounds. No sound is annoying so far. Still a little too rigid
-- [ ] **Sitting 5, depth in Ledge** (added 2026-12-22): a best line should stay worth chasing after five runs
+- [x] **Sitting 5, depth in Ledge** (added 2026-12-22): a best line should stay worth chasing after five runs
   - Trial built 2026-12-22, **play the tune**: the fast lanterns hang at different heights and you have to reach them. Each has its own note, so one you skip leaves a hole. Lighting all eight adds a deep chord at the finish. No counter on screen
   - Timed by a scripted runner: only jumping the gaps, 9.03 s with 3 notes. Seven notes, 9.03 s with more risk. All eight, 10.20 s, because the high lantern before the skip can't be reached in the same run-up as the skip
   - Missing a note costs a first-timer nothing: the route and the gaps haven't changed
@@ -29,8 +29,36 @@
   - Fixed 2026-12-22: the lantern on the hook's shelf played its note on its own as you climbed out from below, which sounded odd. It now lights only if you drop in from above
   - Still open: is chasing the time fun for someone else, and does anyone go back for a note? A couple of people play Ledge before Saturday, with nothing explained. Watch whether they start another run unasked, what they talk about, and whether they go back for a missed lantern
   - Only if that works: each note grows your light in the dark, and a miss shrinks it. It should make the next jump tenser, never end the run
+  - Playtest by someone else, logged 2026-12-25: fun, but it needs more levels. Whether they started another run unasked isn't known yet
+- [x] **Sitting 6, a bridge of light in Ledge** (added 2026-12-25, see the decision log): light has to pay back in time, or players learn the course and ignore it
+  - Trial built 2026-12-25. Each lantern grows your light, and landing on the lower route costs two notes of it. The gap at 48 is now 10 tiles, too wide to jump, with a bridge over it you can always see. Light the five lanterns before it and it turns solid. Five lamps under the bridge show how close you are
+  - Lantern 3 now hangs behind a new rock, 3 tiles tall. A normal jump sails over it, so you brake in the air or turn back
+  - Timed by a scripted runner: ignoring the light, 9.87 s through the hook. Lit, braking behind the rock, 9.10 s. Lit, turning back for it, 10.05 s. So the best lit run saves 0.77 s, detour included
+  - Nothing can beat about 9.03 s on 80 tiles: that's the whole course at top speed. So the check is lit against dark on this course, not lit against the old 9.03 s
+  - Simulated shaky timing: going for the light beats ignoring it 57% of the time at 35 ms off, and 41% at 50 ms off. Rough numbers from a copy of the physics, not from people
+  - Playtest 2026-12-25: about 10 runs. The rock is a fair challenge, the bridge is "a really cool idea", and the first five lanterns are essential to a good run. Someone else played it several times too. But the lanterns after the bridge had no use, and it wasn't clear the light fits the later courses
+  - Reshaped 2026-12-25, **three ways across**: the wide gap is now 8 tiles with the far side 1 tile lower, so it can be jumped again. The three lanterns after the bridge are gone, so the tune ends as the bridge opens. The Fork's big gap would use the same shape, with a tier at stake
+  - Timed by a scripted runner: landing the long jump, 9.03 s, from 4 take-off steps (about 0.07 s, where the Brief asks for about 0.14 s on this course). Lit, 9.10 s. The hook, 9.87 s. Lit by turning back, 10.05 s. Falling at the first gap, 10.28 s
+  - Simulated shaky timing: the long jump lands 87% of the time at 20 ms off, 62% at 35 ms and 46% at 50 ms. Rough numbers, not people
+  - Questions for the playtest: are the jump and the light both worth picking, or does one always win? Does the long jump feel hard but learnable?
+  - Playtest 2026-12-25: the long jump is "very learnable" and took a handful of tries. Much closer, but not done yet. Not passed. The main concerns are that the jump always wins now and that the stretch before the gap is plain. Running and jumping feel great. The big moments need more punch
+  - Last round built 2026-12-25, **a second rock**: 2 tiles tall at tile 45, so you land off it right at the gap's edge and have to jump again at once. Every route's time is unchanged
+  - Simulated shaky timing, with the rock against without it: the long jump lands 84% against 86% at 20 ms off, 51% against 61% at 35 ms, and 30% against 46% at 50 ms. The same rock at tile 44 or earlier changed nothing. Rough numbers, not people, and they leave out how much harder it is to react with no flat ground to line up on
+  - It passes if, over about 10 runs, the long jump lands on some but not most, and the light is sometimes the better pick. Pass or not, the next courses come next
+  - Playtest 2026-12-25: the long jump landed 3 times in about 12. The light wasn't tried, because the jump gives the best time and the new rock was what was being tested. **Pass, 2026-12-25**
+  - On paper, going for the jump at that rate averages about 9.66 s, against 9.10 s for a clean run with the light. So the light may be the smarter pick inside a longer run, where a miss can't be restarted for free. Not tested yet
+
+## Next: the rest of the core
+Not started. From the break plan, one small PR each, in this order:
+- [ ] `CourseData`, splits, medals, the end screen and a plain title
+- [ ] Course 2, Low Roof
+- [ ] The switchback and the crumble, built and timed as pieces
+- [ ] Course 3, Bridge
+- [ ] Course 4, the Fork. Its big gap uses Ledge's shape, with a tier at stake
+- [ ] With the courses joined into one run: does anyone pick the light? Then Randall picks the twist
 
 ## For later sittings
+- Tune and juice: more punch for the bridge opening, landing the long jump and a new best
 - Once courses are linked, playtest builds count restarts and which course they happen in. If people keep restarting at the Fork, the choices are a cheaper miss, or a restart that goes back to the current course (that one changes the Brief)
 
 ## Piece gym results
@@ -38,18 +66,20 @@ A skip passes if it saves at least 0.5 s and its take-off window tightens course
 
 | Piece | Time | Pass? |
 | --- | --- | --- |
-| The gap (5 tiles) | Costs nothing. Take-off window 0.35 s | Yes, waiting on Randall |
+| The gap (5 tiles) | Costs nothing. Take-off window 0.35 s | Yes, passed as part of Ledge |
 | The lip (2 tiles up, 1 tile after a 5-tile gap) | Clean costs nothing, clipping it costs 0.27 s. Clean take-off window about 0.14 s | Yes, but it's as tight as the skip. One tile further back, a full jump from the edge clears it and it teaches nothing. Randall: fair |
 | The skip (7 tiles), then a 5-tile gap | Saves 0.98 s against the best hook found. Take-off window 0.13 s | Yes. Randall: very difficult, as it should be |
 | The hook (under the skip) | 4.53 s at best, against 3.56 s for the skip | Yes. Randall: not a chore |
-| The pit (5 wide, 3 deep, under a low roof) | Dropping through costs 0.33 s at best. Jumping clean over it has a 0.11 s window. 4 wide is too easy to clear, and 6 wide costs nothing | Yes, waiting on Randall |
+| The pit (5 wide, 3 deep, under a low roof) | Dropping through costs 0.33 s at best. Jumping clean over it has a 0.11 s window. 4 wide is too easy to clear, and 6 wide costs nothing | Yes, passed as part of Ledge |
 
 ## Tune rounds (2 per target, then keep / cut / park)
 | Target | Rounds used | Status |
 | --- | --- | --- |
 | Screen fill | 1 | **Keep**, 2026-12-22 |
+| Ledge's wide gap | 2 | **Keep**, 2026-12-25 |
 
 ## Passed gates
+- **Phase 2, Core slice:** Ledge passed by Randall 2026-12-25, with the twist pick moved later
 - **Phase 1, Brief:** approved by Randall 2026-12-18, reopened the same day to add course depth, and re-approved 2026-12-21
 
 ## Done checklist (prototype 3, checked in Finish)

@@ -14,7 +14,14 @@ const TILE: float = 16.0
 		queue_redraw()
 ## The skip's gap, from edge to edge in tiles. Landing it plays its own chord.
 @export var skip: Vector2 = Vector2.ZERO
+## How many tiles lower the skip's far side may be.
+@export var skip_drop: float = 1.0
 @export var post_color: Color = Color(0.32, 0.39, 0.5)
+@export_group("Light (trial)")
+## How many notes of light a miss costs you. Your light never drops below your own lantern.
+@export var miss_cost: int = 2
+## Land this many tiles below the top route and it's a miss. Stepping off a rock or onto the shelf isn't.
+@export var miss_depth: float = 3.0
 
 ## Fixed steps since your first move.
 var steps: int = 0
@@ -32,12 +39,17 @@ var _tune: Array[Lantern] = []
 @onready var _camera: FollowCamera = $Camera
 @onready var _dark: Dark = $Dark
 @onready var _label: Label = $Hud/Time
+## Only courses with a bridge of light have one.
+@onready var _bridge: LightBridge = get_node_or_null("Bridge") as LightBridge
 @onready var _start: Vector2 = _player.position
 
 
 func _ready() -> void:
 	process_physics_priority = 5  # after the player has moved
 	_player.landed.connect(_on_landed)
+	_player.lantern_lit.connect(func(_note: int) -> void: _set_light(_player.light + 1))
+	if _bridge != null:
+		_bridge.opened.connect(Sfx.play.bind("skip"))
 	_write_tune()
 	_show()
 
@@ -80,11 +92,22 @@ func _finish() -> void:
 		_bests[_dark.on] = minf(_bests.get(_dark.on, INF), seconds())
 
 
-## You landed the skip if you left the floor on one side of its gap and came down on the other, no lower.
+## You landed the skip if you left the floor on one side of its gap and came down on the far side.
 func _on_landed(from: Vector2) -> void:
+	if from.y < miss_depth * TILE and _player.position.y > miss_depth * TILE:
+		_set_light(_player.light - miss_cost)
+	if _bridge != null and _bridge.is_open:
+		return  # the bridge would have caught you, so it wasn't a gamble
 	var middle: float = (skip.x + skip.y) / 2.0 * TILE
-	if skip.y > skip.x and from.x < middle and _player.position.x > middle and _player.position.y <= from.y + 1.0:
+	if skip.y > skip.x and from.x < middle and _player.position.x > middle and _player.position.y <= from.y + skip_drop * TILE + 1.0:
 		Sfx.play("skip")
+
+
+## Each note grows your light and a miss shrinks it. Enough of it turns the bridge solid.
+func _set_light(light: int) -> void:
+	_player.light = maxi(light, 0)
+	if _bridge != null:
+		_bridge.feed(_player.light)
 
 
 func seconds() -> float:
@@ -100,6 +123,9 @@ func _restart() -> void:
 	_camera.snap()
 	_dark.reset()
 	get_tree().call_group("lanterns", "put_out")
+	_player.light = 0
+	if _bridge != null:
+		_bridge.close()
 	_show()
 
 

@@ -34,7 +34,7 @@ Run and jump through a dark cave. Every course teaches one trick, and its shortc
 ## Courses (designed backward from the Fork)
 | Course | Trick it teaches | Shortcut it hides |
 | --- | --- | --- |
-| 1. Ledge | Running jump: a wide gap you only clear at full speed | A wider gap near the end (running jump) |
+| 1. Ledge | Running jump: a wide gap you only clear at full speed | A wider gap near the end: jump it, light a bridge over it (trial), or take the hook underneath |
 | 2. Low Roof | Short hop: a rock ceiling with a hanging entrance lip over a gap. Hold jump too long and you clip the lip, kill your momentum, and drop to the slow floor below. No spikes, no new hazard | A running jump straight into a low tunnel of short hops |
 | 3. Bridge *(cuttable)* | Crumbling tiles: keep moving | A crumbling bridge you enter with a running jump, with a low rock mid-bridge to short-hop under |
 | 4. The Fork | All three, back to back | The whole top route (if Bridge is cut, its crumbling segment swaps cleanly for a plain gap) |
@@ -61,7 +61,7 @@ Everything in tiles (16 px) and seconds. Tuning can change these, but course siz
 **The numbers every layout uses (60-step sim, 2026-12-20).** These replace every older 3.5 / 6.5 figure:
 - Full jump: peaks at **3.35** tiles, carries **6.6** at full speed, 0.73 s in the air. Tap hop: peaks 0.8, carries 3.3.
 - **Widest clearable gap = travel + hitbox width (+ up to 0.9 with coyote time).** At full speed: 7.35 from the edge, 8.25 with all of coyote time.
-- **Take-off window for a gap G at full speed ≈ (8.25 − G) tiles**, ÷ 9 for seconds. A 5-tile gap gives 0.36 s (easy); 7 gives 0.14 s; 8 gives 0.03 s (frame-tight).
+- **Take-off window for a gap G at full speed ≈ (8.25 − G) tiles**, ÷ 9 for seconds. A 5-tile gap gives 0.36 s (easy); 7 gives 0.14 s; 8 gives 0.03 s (frame-tight). A far side 1 tile lower makes 8 tiles about 0.07 s, measured in Ledge (2026-12-25).
 - **Fall carry:** dropping 4 tiles carries you 3.1 tiles forward, 5 tiles carries 3.5, 8 carries 4.4.
 - **Crumble:** you fall only when the tile under your front foot falls, so you're safe while speed > 1 tile ÷ countdown (0.35 s → 2.9 tiles/s; 0.2 s → 5 tiles/s).
 - **Whole tiles only.** Every edge sits on the 16 px grid; difficulty is tuned with the jump, hitbox and coyote time, not half tiles.
@@ -69,7 +69,7 @@ Everything in tiles (16 px) and seconds. Tuning can change these, but course siz
 | Thing | Size | Why |
 | --- | --- | --- |
 | Running-jump gap | 5 tiles | Needs about 64% of top speed; a standing jump fails |
-| Visible skip | Sized by take-off window, ~7 to 8 tiles | Tighter on each course (Ledge ~0.14 s window → the Fork ~0.05 s). It only counts as a skip if it cuts out distance or a stop |
+| Visible skip | Sized by take-off window, ~7 to 8 tiles | Tighter on each course (Ledge ~0.07 s window as built, 2026-12-25 → the Fork ~0.05 s). It only counts as a skip if it cuts out distance or a stop |
 | Low tunnel | 3 tiles tall | A short hop fits; a full jump bonks |
 | Gap between tiers | 4 tiles | Higher than a full jump, so a miss is a one-way drop. All three Fork tiers fit on screen |
 | Course length | ~70 to 100 tiles; Fork top ~120 | From the 8 to 12 s courses and the ~14 s fast Fork |
@@ -154,7 +154,7 @@ Plain versions in this prototype. Prototype 4 polishes them.
 4. A `Camera2D` that follows you, looks ahead, keeps you in the lower third so the fast route shows, and stops at course edges
 5. Four courses built backward from the Fork, where a miss drops you to the safe route
 6. Title screen, one clock for the whole run, whole-run restart, and an end screen (with a 1-second input guard) showing splits, medals, best, run number, input used, and the Fork route (Safe, Middle, Tried the top, or Fast); bests saved
-7. **The twist (Phase 4): open, decided after the core slice gate** (Randall, 2026-12-21). The ghost from Echo isn't a new twist, so it's no longer the default; it's one candidate in the Parking lot. The twist gets picked once the core loop is playable, from what the core shows, and it must fit the scope fence (no new moves, nothing from prototype 4's list)
+7. **The twist (Phase 4): open, decided once the courses are joined into one run** (Randall, 2026-12-25; it was going to be the core slice gate). The ghost from Echo isn't a new twist, so it's no longer the default; it's one candidate in the Parking lot. The twist gets picked once the core loop is playable, from what the core shows, and it must fit the scope fence (no new moves, nothing from prototype 4's list)
 
 That's all seven. Anything new goes to the parking lot.
 
@@ -176,7 +176,7 @@ That's all seven. Anything new goes to the parking lot.
 - **Clock:** one continuous clock for the whole run (single-course practice waits for prototype 4).
 - **Question test:** replay after a "Tried the top" finish, counted by hand (Randall, 2026-12-18).
 - **Course depth (logged decision, 2026-12-18):** all three layers: flow, one visible skip per course, and three tiers on the Fork. Reason: Echo's lesson that the obvious move must not be the best one, and players enjoy hunting for a faster way through. Features unchanged; the cut order grew.
-- **The twist is open (logged decision, Randall 2026-12-21).** The ghost is a reuse from Echo, not a new twist, so Feature 7 now gets decided after the core slice gate, once the core loop can be played. The Features list stays at 7.
+- **The twist is open (logged decision, Randall 2026-12-21).** The ghost is a reuse from Echo, not a new twist, so Feature 7 now gets decided after the core slice gate, once the core loop can be played. Moved again 2026-12-25: it waits until the courses are joined into one run. The Features list stays at 7.
 - **Slow spots and skips get tested as pieces in Godot first (logged decision, Randall 2026-12-21).** The outside review and the box sim showed the paper stones and skips save no time. The step 2 test room becomes a piece gym: it locks the hitbox, jump, coyote time and air acceleration, then builds each slow spot (switchback, hook, recessed pit) and each skip once and times it against the time rules. The courses get painted from tested pieces. The beat sheets keep what each beat teaches; their coordinates are replaced by the tested pieces.
 
 ## Open to tune inside Godot (not locked by this Brief)
@@ -204,6 +204,7 @@ Empty until things get built and Randall loves them.
 - 2026-12-18 (early feedback on this Brief): beating a friend's time is a stronger reason to go again than medals. This raises the shared-device leaderboard for prototype 4's Brief.
 - 2026-12-18 (early feedback on this Brief): the "light to light" look, adopted the same day (see The look).
 - 2026-12-21: twist candidate, the Echo ghost per course (position plus animation, showing your best run's route). Was Feature 7's default until the twist was reopened.
+- 2026-12-25: twist candidate, your light opens the way. Each lantern grows your light, and enough of it turns a bridge solid. On trial in Ledge.
 
 Carried over from Echo:
 - 2026-12-15: build the web export in GitHub Actions and deploy to Vercel on merge

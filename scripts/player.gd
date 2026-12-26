@@ -62,8 +62,12 @@ const TILE: float = 16.0
 ## Glow size in pixels, standing still and at top speed.
 @export var glow_slow: float = 9.0
 @export var glow_fast: float = 20.0
+## How many pixels wider the glow gets for each lantern you've lit.
+@export var glow_per_note: float = 3.0
 
 var state: State = State.IDLE
+## How many notes of light you carry. The course counts it, and it never changes how you move.
+var light: int = 0
 var _coyote_left: int = 0
 var _buffer_left: int = 0
 ## Where you last stood.
@@ -204,6 +208,6 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	var share: float = pow(speed_share(), 3.0)
 	var hand := Vector2(-5.0 if _sprite.flip_h else 5.0, 1.0)
-	var glow: float = lerpf(glow_slow, glow_fast, share)
+	var glow: float = lerpf(glow_slow, glow_fast, share) + glow_per_note * light
 	for ring: int in 4:
 		draw_circle(hand, glow * (1.0 - ring * 0.22), Color(lantern_color, lerpf(0.06, 0.14, share)))
