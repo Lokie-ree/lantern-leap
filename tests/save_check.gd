@@ -37,6 +37,12 @@ func _ready() -> void:
 	Run.read_save()
 	_check("Its new best replaces the old ones", Run.best(changed, false) == 800 and Run.best(changed, true) == -1)
 
+	_check("No runs counted yet", Run.count == 0)
+	Run.begin()
+	Run.begin()
+	Run.read_save()
+	_check("Runs are counted and saved, and bests stay", Run.count == 2 and Run.best(changed, false) == 800)
+
 	for damage: String in ["", "{\"courses\": {\"led", "[1, 2]", "{\"courses\": 5}", "{\"courses\": {\"ledge\": 5}}", "{\"courses\": {\"ledge\": {\"version\": 1, \"lit\": \"fast\"}}}", "{\"courses\": {\"ledge\": {\"version\": 1, \"lit\": -3}}}"]:
 		var file: FileAccess = FileAccess.open(Run.save_path, FileAccess.WRITE)
 		file.store_string(damage)

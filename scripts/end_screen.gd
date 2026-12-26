@@ -26,6 +26,7 @@ var _steps: int = 0
 @onready var _verdict: Label = %Verdict
 @onready var _medal: Panel = %Medal
 @onready var _split: Label = %Split
+@onready var _run: Label = %RunLine
 @onready var _again: Label = %Again
 
 
@@ -48,6 +49,7 @@ func show_run(course: String, seconds: float, before: float, counts: bool, medal
 	if _medal.visible:
 		_split.text += "   " + CourseData.medal_name(medal)
 		_medal.self_modulate = {CourseData.Medal.GOLD: gold, CourseData.Medal.SILVER: silver, CourseData.Medal.BRONZE: bronze}[medal]
+	_run.text = "run %d   %s" % [Run.count, Run.inputs_label()]
 	_again.modulate.a = 0.0
 	show()
 

@@ -23,12 +23,21 @@ func _ready() -> void:
 	_end = _course.get_node("EndScreen") as EndScreen
 	await _wait(10)
 
+	# These finishes press actions, not real keys, so only the events sent here count as input. They're
+	# ones the game doesn't use, so they change nothing else.
+	await _press(_key(KEY_T))
 	await _finish(620)
 	_check("A first finish says so", "first time" in _verdict())
+	_check("It's run 1, on keyboard", _run_line() == "run 1   keyboard")
 	_check("No medal, no disc", not _end.get_node("%Medal").visible)
 	await _go_again("Enter", _key(KEY_ENTER))
+	await _press(_button(JOY_BUTTON_X))
+	var drag := InputEventScreenDrag.new()
+	drag.index = 9
+	await _press([drag])
 	await _finish(540)
 	_check("A faster run is a NEW BEST", "NEW BEST" in _verdict() and "1.33 faster" in _verdict())
+	_check("Run 2 lists its own inputs, not the last run's", _run_line() == "run 2   controller + touch")
 	_check("The medal shows", "bronze" in _split() and _end.get_node("%Medal").visible)
 	await _go_again("Space", _key(KEY_SPACE))
 	await _finish(540)
@@ -125,6 +134,10 @@ func _wait(count: int) -> void:
 
 func _verdict() -> String:
 	return (_end.get_node("%Verdict") as Label).text
+
+
+func _run_line() -> String:
+	return (_end.get_node("%RunLine") as Label).text
 
 
 func _split() -> String:

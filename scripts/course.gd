@@ -69,6 +69,7 @@ func _physics_process(_delta: float) -> void:
 	var moved: bool = not is_zero_approx(_player.velocity.x) or _player.velocity.y < 0.0
 	if not running and not finished and moved:
 		running = true
+		Run.begin()
 	if running:
 		steps += 1
 		if _player.position.x >= finish * TILE:
@@ -132,6 +133,7 @@ func _restart() -> void:
 	finished = false
 	medal = CourseData.Medal.NONE
 	_mixed = false
+	Run.reset()
 	_end.hide()
 	_hud.show()
 	_player.hands_off = false
