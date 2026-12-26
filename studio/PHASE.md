@@ -1,7 +1,7 @@
 # Lantern Leap: current phase
 
 **Phase:** 2 of 5, Core slice. Started 2026-12-21
-**Sittings used:** 5 of 5 (3 planned, plus 2 added 2026-12-22, see the decision log). Decide by Saturday, 2026-12-26
+**Sittings used:** 6 of 6 (3 planned, 2 added 2026-12-22 and 1 added 2026-12-25, see the decision log). Decide by Saturday, 2026-12-26
 **Gate to pass:** Randall plays Course 1 and says "pass". He also picks the twist at this gate.
 **Rule:** only what's on this list. New ideas go to the parking lot in `GAME_BRIEF.md`.
 
@@ -29,6 +29,15 @@
   - Fixed 2026-12-22: the lantern on the hook's shelf played its note on its own as you climbed out from below, which sounded odd. It now lights only if you drop in from above
   - Still open: is chasing the time fun for someone else, and does anyone go back for a note? A couple of people play Ledge before Saturday, with nothing explained. Watch whether they start another run unasked, what they talk about, and whether they go back for a missed lantern
   - Only if that works: each note grows your light in the dark, and a miss shrinks it. It should make the next jump tenser, never end the run
+  - Playtest by someone else, logged 2026-12-25: fun, but it needs more levels. Whether they started another run unasked isn't known yet
+- [ ] **Sitting 6, a bridge of light in Ledge** (added 2026-12-25, see the decision log): light has to pay back in time, or players learn the course and ignore it
+  - Trial built 2026-12-25. Each lantern grows your light, and landing on the lower route costs two notes of it. The gap at 48 is now 10 tiles, too wide to jump, with a bridge over it you can always see. Light the five lanterns before it and it turns solid. Five lamps under the bridge show how close you are
+  - Lantern 3 now hangs behind a new rock, 3 tiles tall. A normal jump sails over it, so you brake in the air or turn back
+  - Timed by a scripted runner: ignoring the light, 9.87 s through the hook. Lit, braking behind the rock, 9.10 s. Lit, turning back for it, 10.05 s. So the best lit run saves 0.77 s, detour included
+  - Nothing can beat about 9.03 s on 80 tiles: that's the whole course at top speed. So the check is lit against dark on this course, not lit against the old 9.03 s
+  - Simulated shaky timing: going for the light beats ignoring it 57% of the time at 35 ms off, and 41% at 50 ms off. Rough numbers from a copy of the physics, not from people
+  - The bridge replaces Ledge's skip during the trial, so this course has no long jump to land
+  - Questions for the playtest: do you decide to go for the light, or does one way always win? Is the rock fair for a first-timer? Do you notice the bridge before you need it?
 
 ## For later sittings
 - Once courses are linked, playtest builds count restarts and which course they happen in. If people keep restarting at the Fork, the choices are a cheaper miss, or a restart that goes back to the current course (that one changes the Brief)

@@ -4,6 +4,7 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-25 | One more sitting, on Ledge only: notes grow your light, and enough light opens a faster line you can always see. It has to save about 0.5 s after the detour, and going dark or lighting it should be a real trade, not a new single best line. A trial, not the twist | Once players know a course they'll ignore the light unless it pays back in time | Randall |
 | 2026-12-22 | Ledge's gate stays open and the twist stays unnamed until Saturday, 2026-12-26. First a couple of people play Ledge with nothing explained | Players may care about the time and very little about the tune, and one player's runs can't settle that | Randall |
 | 2026-12-22 | Try "play the tune" in Ledge as the depth trial: lanterns at different heights, each with its own note, and at least one that rules out the skip. The broken scale is the only feedback, with no counter. Notes that grow your light come later, and only if the heights work: fuel, not a checklist. A trial, not the twist | One line made every run the same. Jumping doesn't slow you down, so a lantern only forces a choice if it changes your next jump | Randall |
 | 2026-12-22 | Core slice gets 2 more sittings instead of a cut review: one for sound and effects, one for depth. Decide by Saturday, 2026-12-26 | Ledge is too shallow (the same 9.03 s five runs in a row) and feels rigid and silent. The two-week plan has two sittings to spare | Randall |

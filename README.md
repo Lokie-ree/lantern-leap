@@ -4,7 +4,7 @@ A 2D run-and-jump racer being made in **Godot 4.7.2**. It's the last of the Lant
 
 Run and jump through a dark cave. Every course teaches one trick, and its shortcut asks for that trick chained with the ones before it. The last course, the Fork, asks for all of them.
 
-**Status:** early. Running and jumping feel right, and now each obstacle is being built and timed on its own before any course is made from them.
+**Status:** early. Running and jumping feel right, and the first course, Ledge, is playable. It's being tried out before the other three get built.
 
 | File | What's in it |
 | --- | --- |
