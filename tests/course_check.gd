@@ -1,27 +1,35 @@
 extends Node2D
 ## A scripted runner takes every route through a course and times it. Run it after changing a course:
 ## "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/course_check.tscn
-## To time one route, add "-- fast", "-- tune", "-- skip", "-- hook" or "-- early" to the end.
+## To time one route, add "-- lit", "-- careful", "-- wide", "-- dark" or "-- early" to the end.
 
 const TILE: float = 16.0
-const STEPS_PER_SECOND: float = 60.0
 const LEDGE: PackedScene = preload("res://scenes/courses/ledge.tscn")
-## Take off a little before each edge, in tiles: the 2-tile gap, the 5-tile gap, the skip, the gap after it.
-const EDGES: Array[float] = [12.0, 26.0, 48.0, 61.0]
+## Take off this many tiles before each spot in a list of jumps.
 const EARLY: float = 0.35
+## Jumps for the dark line, in tiles: the 2-tile gap, the rock, the 5-tile gap. Then it drops in the wide
+## gap. It leaves early for the first one, or it lands too close to the rock to clear it.
+const DARK: Array[float] = [10.5, 18.2, 26.0]
 ## Steps after turning back in the hook before a try counts as stuck.
 const GIVE_UP: int = 300
-## Cues for the tune, as [tile, way, jump]: once you pass that tile, go that way (1 right, -1 left)
-## and hold or let go of jump. The first three jumps and the last two are the same in both lines.
-const TUNE_START: Array[Array] = [[9.8, 1, true], [13.0, 1, false], [25.0, 1, true], [28.4, 1, false], [34.2, 1, true], [37.6, 1, false]]
-const TUNE_END: Array[Array] = [[55.5, 1, true], [58.5, 1, false], [62.7, 1, true], [66.0, 1, false], [69.8, 1, true], [73.0, 1, false]]
-## Straight over the skip, past the high lantern before it.
-const PASS_IT: Array[Array] = [[47.7, 1, true], [51.0, 1, false]]
-## Jump for the high lantern, turn back in the air, then run up to the skip again.
-const GO_BACK: Array[Array] = [[42.7, 1, true], [45.95, -1, true], [46.1, 1, false], [48.2, 1, true], [51.2, 1, false]]
+## What the light has to win back, detour included.
+const WORTH_IT: float = 0.5
+## Cues, as [tile, way, jump]: once you pass that tile, go that way (1 right, -1 left, 0 let go) and
+## hold or let go of jump.
+const OPENING: Array[Array] = [[9.8, 1, true], [13.0, 1, false]]
+## Brake in the air, so you drop just behind the rock.
+const BRAKE: Array[Array] = [[17.8, 1, true], [21.2, -1, true], [22.7, 1, false]]
+## Clear the rock, land, and turn back for the lantern.
+const TURN_BACK: Array[Array] = [[17.8, 1, true], [21.0, 1, false], [23.8, -1, false], [23.1, 1, false]]
+## Drop in the wide gap, turn back, climb onto the shelf and jump out.
+const HOOK: Array[Array] = [[63.0, -1, false], [63.7, -1, true], [63.5, 1, false], [63.6, 1, true], [66.0, 1, false]]
+const FIRST_GAP: Array[Array] = [[25.3, 1, true], [28.7, 1, false], [34.2, 1, true], [37.6, 1, false]]
+## Over the bridge, then the last three notes.
+const BRIDGE: Array[Array] = [[55.5, 1, true], [58.5, 1, false], [62.7, 1, true], [66.0, 1, false], [69.8, 1, true], [73.0, 1, false]]
 
 var _course: Course
 var _player: Player
+var _bridge: LightBridge
 var _failed: bool = false
 ## Every sound since the last restart, except footsteps.
 var _heard: Array[String] = []
@@ -33,28 +41,29 @@ func _ready() -> void:
 	_course = LEDGE.instantiate() as Course
 	add_child(_course)
 	_player = _course.get_node("Player") as Player
+	_bridge = _course.get_node("Bridge") as LightBridge
 	_player.placed.connect(func() -> void: _heard.clear())
 	Sfx.played.connect(_on_sound)
 	var only: PackedStringArray = OS.get_cmdline_user_args()
-	if only.is_empty() or "fast" in only:
-		var fast: float = await _run(EDGES, -1.0)
-		print("Every jump landed: %.2f s" % fast)
-		_check("The fast line is 8 to 12 s", fast >= 8.0 and fast <= 12.0)
-		print("Heard: ", ", ".join(_heard))
-		_check("A clean run plays the skip's chord once", _heard.count("skip") == 1)
-		_check("A clean run has no miss in it", not ("drop" in _heard or "thud" in _heard or "bonk" in _heard))
-		_check("Only jumping the gaps leaves holes in the tune", _notes().size() < 6)
-	if only.is_empty() or "tune" in only:
-		await _check_tune()
-	if only.is_empty() or "skip" in only:
-		await _check_skip()
-	if only.is_empty() or "hook" in only:
-		var hook: float = await _best_hook([12.0, 26.0])
-		print("Drop at the skip, then the hook: %.2f s" % hook)
-		_check("Missing the skip still finishes", hook < INF)
-		_check("Missing the skip whooshes and plays no chord", "drop" in _heard and not "skip" in _heard)
+	if only.is_empty() or "lit" in only:
+		await _check_lit()
+	if only.is_empty() or "careful" in only:
+		await _check_careful()
+	if only.is_empty() or "wide" in only:
+		await _check_wide()
+	if only.is_empty() or "dark" in only:
+		var dark: float = await _best_dark()
+		print("Dark, straight to the hook: %.2f s" % dark)
+		_check("The dark line is 8 to 12 s", dark >= 8.0 and dark <= 12.0)
+		_check("Without the light, the bridge stays open air", not _bridge.is_open)
+		await _run(DARK, -1.0, 55.0)
+		var caught: int = _notes().size()
+		_check("A miss shrinks your light", caught > 0 and _player.light == maxi(caught - _course.miss_cost, 0))
+		var lit: float = await _best_lit()
+		print("Lit saves %.2f s, detour included" % (dark - lit))
+		_check("Lighting the bridge wins back at least half a second", dark - lit >= WORTH_IT)
 	if only.is_empty() or "early" in only:
-		var early: float = await _best_hook([38.6])
+		var early: float = await _best_hook([DARK[0], DARK[1], 38.6])
 		print("Fall at the first gap, then the pit and the hook: %.2f s" % early)
 		_check("Falling at the first gap still finishes", early < INF)
 	print("COURSE CHECK ", "FAILED" if _failed else "PASSED")
@@ -75,39 +84,115 @@ func _notes() -> Array[int]:
 	return notes
 
 
-## Seven notes cost no time. The one before the skip does, so the clock and the tune pull apart.
-func _check_tune() -> void:
-	var seven: float = await _play(TUNE_START + PASS_IT + TUNE_END)
-	print("Seven notes at full speed: %.2f s, notes %s" % [seven, _notes()])
-	_check("All but the high lantern fit in the fastest time", _notes() == [1, 2, 3, 4, 6, 7, 8] and seven <= 9.05)
-	_check("A hole in the tune gets no final chord", not "whole_tune" in _heard)
-	var whole: float = await _play(TUNE_START + GO_BACK + TUNE_END)
-	print("The whole tune: %.2f s, notes %s" % [whole, _notes()])
-	_check("The whole tune plays in order, with its final chord", _notes() == [1, 2, 3, 4, 5, 6, 7, 8] and "whole_tune" in _heard)
-	_check("The whole tune costs at least half a second", whole - seven >= 0.5)
+func _check_lit() -> void:
+	var lit: float = await _best_lit()
+	print("Lit, braking behind the rock: %.2f s, notes %s" % [lit, _notes()])
+	print("Heard: ", ", ".join(_heard))
+	_check("Every note plays in order, with the final chord", _notes() == [1, 2, 3, 4, 5, 6, 7, 8] and "whole_tune" in _heard)
+	_check("The bridge's chord plays once", _heard.count("skip") == 1)
+	await _restart()
+	_check("A restart takes your light and the bridge away", _player.light == 0 and not _bridge.is_open)
 
 
-## Follows a list of cues to the finish.
-func _play(cues: Array[Array]) -> float:
+## The easier way to light the third lantern: turn back for it.
+func _check_careful() -> void:
+	var best: float = INF
+	var ways: int = 0
+	for turn: float in [22.6, 23.2, 23.8, 24.4]:
+		for back: float in [22.3, 22.7, 23.0, 23.3]:
+			var way: Array[Array] = TURN_BACK.duplicate(true)
+			way[2][0] = turn
+			way[3][0] = back
+			var time: float = await _play(OPENING + way + FIRST_GAP + BRIDGE)
+			if _bridge.is_open and time < INF:
+				ways += 1
+				best = minf(best, time)
+	print("Lit, turning back behind the rock: %.2f s, %d of 16 ways work" % [best, ways])
+	_check("Turning back also lights the bridge", best < INF)
+
+
+## The best time over a few ways to brake. Replays it, so the sounds are from that run.
+func _best_lit() -> float:
+	var best: float = INF
+	var best_way: Array[Array] = BRAKE
+	var ways: int = 0
+	for jump: float in [17.0, 17.4, 17.8, 18.2]:
+		for brake: float in [20.3, 20.7, 21.1, 21.5]:
+			for go: float in [22.4, 22.7, 23.0]:
+				var way: Array[Array] = BRAKE.duplicate(true)
+				way[0][0] = jump
+				way[1][0] = brake
+				way[2][0] = go
+				var time: float = await _play(OPENING + way + FIRST_GAP + BRIDGE, 660)
+				if _bridge.is_open and time < INF:
+					ways += 1
+					if time < best and _notes().size() == 8:
+						best = time
+						best_way = way
+	print("%d of 48 ways to brake light the bridge" % ways)
+	return await _play(OPENING + best_way + FIRST_GAP + BRIDGE)
+
+
+## The best dark time: clear every jump at full speed, drop, then try many timings on the hook.
+func _best_dark() -> float:
+	var way: Array[Array] = []
+	for spot: float in DARK:
+		way.append_array([[spot - EARLY, 1, true], [spot + 2.8, 1, false]])
+	var best: float = await _best_hook(DARK)
+	for turn: float in [62.6, 62.8, 63.0, 63.2]:
+		for jump: float in [63.5, 63.7, 63.9]:
+			for back: float in [62.7, 63.1, 63.4]:
+				for out: float in [63.0, 63.3, 63.6, 64.0]:
+					var hook: Array[Array] = HOOK.duplicate(true)
+					hook[0][0] = turn
+					hook[1][0] = jump
+					hook[2][0] = back
+					hook[3][0] = out
+					best = minf(best, await _play(way + hook, 660, 9.0))
+	return best
+
+
+## Nobody should clear the wide gap without the bridge, however late they jump.
+func _check_wide() -> void:
+	var cleared: int = 0
+	for late: int in range(-6, 12):
+		var jumps: Array[float] = DARK.duplicate()
+		jumps.append(48.0 + late * 0.15)
+		if await _run(jumps, -1.0, 59.0) < INF:
+			cleared += 1
+	_check("The wide gap can't be jumped", cleared == 0)
+
+
+## Follows a list of cues to the finish. Falling more than "low" tiles ends the try.
+func _play(cues: Array[Array], limit: int = 1200, low: float = 2.5) -> float:
 	await _restart()
 	Input.action_press("move_right")
 	var next: int = 0
-	for step: int in 1200:
+	for step: int in limit:
 		var x: float = _player.position.x / TILE
 		if next < cues.size():
-			var going_left: bool = next > 0 and cues[next - 1][1] < 0
 			var at: float = cues[next][0]
-			if (x <= at) if going_left else (x >= at):
-				Input.action_release("move_left" if cues[next][1] > 0 else "move_right")
-				Input.action_press("move_right" if cues[next][1] > 0 else "move_left")
-				if not (going_left or cues[next][1] < 0) or not cues[next][2]:
+			# After a cue to go left, a tile further back means "once you've come back this far". A tile
+			# further on means you're only braking, and stopping short of it counts too.
+			var left: bool = next > 0 and cues[next - 1][1] < 0
+			var back: bool = left and at < cues[next - 1][0]
+			if (x <= at) if back else (x >= at or (left and _player.velocity.x <= 0.0)):
+				var way: int = cues[next][1]
+				Input.action_release("move_left")
+				Input.action_release("move_right")
+				if way != 0:
+					Input.action_press("move_right" if way > 0 else "move_left")
+				var held: bool = next > 0 and cues[next - 1][2]
+				if not cues[next][2]:
 					Input.action_release("jump")
-				if cues[next][2]:
+				elif not held:
 					Input.action_press("jump")
 				next += 1
 		await get_tree().physics_frame
 		if _course.finished:
 			return _course.seconds()
+		if _player.position.y > low * TILE:
+			return INF
 	return INF
 
 
@@ -121,24 +206,12 @@ func _restart() -> void:
 		await get_tree().physics_frame
 
 
-## How many seconds of take-off land the skip.
-func _check_skip() -> void:
-	var worked: int = 0
-	for late: int in range(-20, 9):
-		var jumps: Array[float] = EDGES.duplicate()
-		jumps[2] += late * 0.15
-		if await _run(jumps, -1.0, 56.0) < INF:
-			worked += 1
-	print("Skip: take-off window about %.2f s" % (worked / STEPS_PER_SECOND))
-	_check("The skip can be landed", worked > 0)
-
-
-## The same timings the piece check tries on the hook.
+## The same timings the piece check tries on the hook. Ends on the best one's light and bridge.
 func _best_hook(jumps: Array[float]) -> float:
 	var best: float = INF
 	var ways: int = 0
-	for turn: float in [62.0, 62.5, 63.0, 63.5, 64.0, 64.5]:
-		for wait: int in [0, 3, 6, 9, 12, 15]:
+	for turn: float in [62.5, 62.75, 63.0, 63.25, 63.5, 64.0, 64.5]:
+		for wait: int in [0, 2, 4, 6, 8, 10, 12, 15]:
 			for pause: int in [0, 3, 6]:
 				var time: float = await _run(jumps, turn, 0.0, wait, pause)
 				# A runner who gets up top and falls back in did come from above, so only count clean climbs.
