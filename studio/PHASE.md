@@ -54,8 +54,8 @@ Not started. One small PR each, in this order (reordered by Randall, 2026-12-26)
   - [x] `CourseData` for Ledge, and the medal you earned next to your time at the finish. **Pass, 2026-12-26.** Starting medal times: gold 9.10 (a clean run with the light), silver 9.50, bronze 9.90 (the hook with no mistakes). By the Brief's rule, gold becomes Randall's best clean run on controller
   - [x] The clock waits for your first move when the game first loads. It used to start as the runner settled onto the floor. **Pass, 2026-12-26**
   - [x] Bests that save: finish Ledge, close the game, and your best is still there. **Pass, 2026-12-26**
-  - [ ] The end screen, first half: your time, `NEW BEST` or how far off, your medal, and go again after a one-second guard. Built 2026-12-26, waiting for Randall's playtest
-  - [ ] The end screen, second half: run number and input used
+  - [x] The end screen, first half: your time, `NEW BEST` or how far off, your medal, and go again after a one-second guard. **Pass, 2026-12-26.** It works but looks very plain, so it's on the polish list
+  - [ ] The end screen, second half: run number and input used. Every run you start counts, finished or not. Built 2026-12-26, waiting for Randall's playtest
   - [ ] The rest: the title, then the fade between courses with ahead or behind. Those splits need a second course, so the rough Fork may come first
 - [ ] A rough Fork in plain blocks: the top route, the big gap with its three ways across, and a middle tier to land on. Done when Randall has played Ledge into the Fork and can say whether the choice at the gap is real
 - [ ] Course 2, Low Roof. Build its new skip in the piece gym first
@@ -74,6 +74,7 @@ Not started. One small PR each, in this order (reordered by Randall, 2026-12-26)
 - Prototype 4 starts after the student playtest. Students play v0.5
 - Ask at the v0.5 playtest: do the medal times feel fair?
 - Tune and juice: more punch for the bridge opening, landing the long jump and a new best
+- Tune and juice, if time permits: the end screen looks very plain (Randall, 2026-12-26)
 - Once courses are linked, playtest builds count restarts and which course they happen in. If people keep restarting at the Fork, the choices are a cheaper miss, or a restart that goes back to the current course (that one changes the Brief)
 
 ## Piece gym results
