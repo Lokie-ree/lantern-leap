@@ -2,11 +2,12 @@ class_name Course
 extends Node2D
 ## One course: a clock from your first move to the finish post. Restart puts you back at the start.
 ##
-## Splits, medals and saved bests come later. For now the best lasts until you close the game.
+## Splits and saved bests come later. For now the best lasts until you close the game.
 
 const TILE: float = 16.0
 
-@export var title: String = "Course"
+## This course's name, trick and medal times, from courses/.
+@export var data: CourseData
 ## The finish post, in tiles.
 @export var finish: int = 80:
 	set(value):
@@ -27,6 +28,8 @@ const TILE: float = 16.0
 var steps: int = 0
 var running: bool = false
 var finished: bool = false
+## What this run earned. NONE until you reach the finish post.
+var medal: CourseData.Medal = CourseData.Medal.NONE
 ## Lit and dark bests are kept apart, so you can compare them.
 var _bests: Dictionary[bool, float] = {}
 ## True if the dark switch was flipped mid-run. Such a run sets no best.
@@ -83,6 +86,7 @@ func _write_tune() -> void:
 
 
 func _finish() -> void:
+	medal = data.medal_for(seconds())
 	# Your first time isn't a new best: there's nothing to beat yet.
 	var beaten: bool = not _mixed and _bests.has(_dark.on) and seconds() < _bests[_dark.on]
 	Sfx.play("new_best" if beaten else "finish")
@@ -118,6 +122,7 @@ func _restart() -> void:
 	steps = 0
 	running = false
 	finished = false
+	medal = CourseData.Medal.NONE
 	_mixed = false
 	_player.place(_start)
 	_camera.snap()
@@ -130,7 +135,9 @@ func _restart() -> void:
 
 
 func _show() -> void:
-	var text: String = "%s   %.2f" % [title, seconds()]
+	var text: String = "%s   %.2f" % [data.title, seconds()]
+	if medal != CourseData.Medal.NONE:
+		text += "   " + CourseData.medal_name(medal)
 	if _dark.on:
 		text += "   dark"
 	if _bests.has(_dark.on):

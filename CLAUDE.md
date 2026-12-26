@@ -32,6 +32,7 @@ Small 2D Godot run-and-jump racer, the last of the Lantern trilogy (Drift, Echo,
 
 ## Project conventions
 - Scripts live in `scripts/`, scenes in `scenes/`. The game starts in `scenes/courses/ledge.tscn`. Each obstacle is its own scene in `scenes/pieces/`, playable in `scenes/piece_gym.tscn` (open it in the editor and press F6). Courses in `scenes/courses/` get painted from the ones that pass, on a `TileMapLayer` that uses `art/cave_tiles.tres`.
+- Each course has one `CourseData` file in `courses/`: its name, scene, trick and medal times. Change medal times there, in the Inspector.
 - Autoloads: `Touch` (fingers into named actions) and `Sfx` (every sound, by name, made in code by `scripts/tone.gd`). Planned, reused from Lantern Echo: `Run` (clock, splits, bests).
 - The player only sends signals (`landed`, `dropped`, `lantern_lit`...). `scripts/feel.gd` listens and does the sounds, dust and squash, so feel work never touches the jump.
 - One tile is 16 px. Every course edge sits on the tile grid. Sizes and times in the Brief are in tiles and seconds.
@@ -71,6 +72,12 @@ After any change to the player or a course, time every route through it. It must
 
 ```
 "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/course_check.tscn
+```
+
+After changing a course file in `courses/`, check it. It must end with `MEDAL CHECK PASSED`:
+
+```
+"C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --path . res://tests/medal_check.tscn
 ```
 
 ## Studio rules (how we work)
