@@ -44,6 +44,7 @@ func _ready() -> void:
 	_bridge = _course.get_node("Bridge") as LightBridge
 	_player.placed.connect(func() -> void: _heard.clear())
 	Sfx.played.connect(_on_sound)
+	await _check_clock()
 	var only: PackedStringArray = OS.get_cmdline_user_args()
 	if only.is_empty() or "lit" in only:
 		await _check_lit()
@@ -82,6 +83,20 @@ func _notes() -> Array[int]:
 		if sound.begins_with("lantern_"):
 			notes.append(int(sound.trim_prefix("lantern_")))
 	return notes
+
+
+## Runs first, before any restart, because a freshly loaded course settles onto its floor.
+func _check_clock() -> void:
+	for i: int in 60:
+		await get_tree().physics_frame
+	_check("A fresh course waits for your first move", _course.steps == 0 and not _course.running)
+	for action: String in ["jump", "move_left", "move_right"]:
+		await _restart()
+		Input.action_press(action)
+		for i: int in 5:
+			await get_tree().physics_frame
+		_check("%s starts the clock" % action, _course.running)
+	await _restart()
 
 
 func _check_lit() -> void:

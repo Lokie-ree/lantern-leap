@@ -64,7 +64,9 @@ func _physics_process(_delta: float) -> void:
 	if _dark.on != _was_dark:
 		_was_dark = _dark.on
 		_mixed = running
-	if not running and not finished and not _player.velocity.is_equal_approx(Vector2.ZERO):
+	# Only a run or a jump is a move. Settling onto the floor when the course loads isn't.
+	var moved: bool = not is_zero_approx(_player.velocity.x) or _player.velocity.y < 0.0
+	if not running and not finished and moved:
 		running = true
 	if running:
 		steps += 1
