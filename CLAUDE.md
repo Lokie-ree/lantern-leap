@@ -18,7 +18,7 @@ Small 2D Godot run-and-jump racer, the last of the Lantern trilogy (Drift, Echo,
 | --- | --- | --- | --- |
 | `move_left`, `move_right` | Drag on the left half | A/D, arrow keys | Left stick, D-pad |
 | `jump` (hold for higher) | Touch and hold the right half | Space, W, Up | A / Cross |
-| `confirm` (begin, go again) | Tap the right half | Enter, Space | A / Cross |
+| `confirm` (begin, go again) | Tap the right half (anywhere on the title) | Enter, Space | A / Cross |
 | `restart` | Small target in a top corner | R | Start / Options |
 | `lights` (trial: the dark switch) | Small target in the top left corner | L | Y / Triangle |
 
@@ -31,7 +31,7 @@ Small 2D Godot run-and-jump racer, the last of the Lantern trilogy (Drift, Echo,
 - Change values in the scene or the Inspector. Change script defaults only when the new value should apply everywhere.
 
 ## Project conventions
-- Scripts live in `scripts/`, scenes in `scenes/`. The game starts in `scenes/courses/ledge.tscn`. Each obstacle is its own scene in `scenes/pieces/`, playable in `scenes/piece_gym.tscn` (open it in the editor and press F6). Courses in `scenes/courses/` get painted from the ones that pass, on a `TileMapLayer` that uses `art/cave_tiles.tres`.
+- Scripts live in `scripts/`, scenes in `scenes/`. The game starts in `scenes/title.tscn`, which opens the first course. Each obstacle is its own scene in `scenes/pieces/`, playable in `scenes/piece_gym.tscn` (open it in the editor and press F6). Courses in `scenes/courses/` get painted from the ones that pass, on a `TileMapLayer` that uses `art/cave_tiles.tres`.
 - Each course has one `CourseData` file in `courses/`: its name, scene, trick, version and medal times. Change medal times there, in the Inspector. When a course gets easier or harder, raise its `version`, so bests from the old one stop counting.
 - Autoloads: `Touch` (fingers into named actions), `Sfx` (every sound, by name, made in code by `scripts/tone.gd`) and `Run` (each course's best, the run count, the input used, and the save file). `Run` gets the splits and the whole-run clock next.
 - Tests that finish a course point `Run.save_path` at a file of their own, so they never touch real bests.
@@ -52,7 +52,7 @@ Run from the project folder (adjust the Godot path if needed):
 For a runtime smoke test that runs about 2 seconds of gameplay logic:
 
 ```
-"C:\Tools\Godot\Godot_v4.7.2-stable_win64.exe" --headless --path . --quit-after 120
+"C:\Tools\Godot\Godot_v4.7.2-stable_win64.exe" --headless --path . --quit-after 120 res://scenes/courses/ledge.tscn
 ```
 
 A change counts as done only when the output has **no** `SCRIPT ERROR`, `Parse Error`, or `ERROR:` lines. If any appear, fix them and run again before reporting back.
@@ -81,9 +81,10 @@ After changing a course file in `courses/`, check it. It must end with `MEDAL CH
 "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --path . res://tests/medal_check.tscn
 ```
 
-After changing the end screen or any input, check going again on all three. It must end with `END CHECK PASSED`:
+After changing the title, the end screen or any input, check beginning and going again on all three. They must end with `TITLE CHECK PASSED` and `END CHECK PASSED`:
 
 ```
+"C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/title_check.tscn
 "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/end_check.tscn
 ```
 

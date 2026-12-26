@@ -49,15 +49,17 @@
   - On paper, going for the jump at that rate averages about 9.66 s, against 9.10 s for a clean run with the light. So the light may be the smarter pick inside a longer run, where a miss can't be restarted for free. Not tested yet
 
 ## Next: the rest of the core
-Not started. One small PR each, in this order (reordered by Randall, 2026-12-26). Each course gets one build sitting and one tuning sitting:
-- [ ] `CourseData`, splits, medals, the end screen and a plain title. The fade between courses shows how far ahead of or behind your best you are. Started 2026-12-26, in small pieces:
+Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026-12-26). Each course gets one build sitting and one tuning sitting:
+- [x] `CourseData`, medals, saved bests, the end screen and a plain title, in small pieces. **Pass, 2026-12-26.** The splits and the fade moved to the rough Fork (Randall, 2026-12-26):
   - [x] `CourseData` for Ledge, and the medal you earned next to your time at the finish. **Pass, 2026-12-26.** Starting medal times: gold 9.10 (a clean run with the light), silver 9.50, bronze 9.90 (the hook with no mistakes). By the Brief's rule, gold becomes Randall's best clean run on controller
   - [x] The clock waits for your first move when the game first loads. It used to start as the runner settled onto the floor. **Pass, 2026-12-26**
   - [x] Bests that save: finish Ledge, close the game, and your best is still there. **Pass, 2026-12-26**
   - [x] The end screen, first half: your time, `NEW BEST` or how far off, your medal, and go again after a one-second guard. **Pass, 2026-12-26.** It works but looks very plain, so it's on the polish list
-  - [ ] The end screen, second half: run number and input used. Every run you start counts, finished or not. Built 2026-12-26, waiting for Randall's playtest
-  - [ ] The rest: the title, then the fade between courses with ahead or behind. Those splits need a second course, so the rough Fork may come first
+  - [x] The end screen, second half: run number and input used. Every run you start counts, finished or not. **Pass, 2026-12-26**
+  - [x] A plain title: the dark, the name, your best, and an unlit lantern that lights as you begin. Going again skips it. Built 2026-12-26
+    - Playtest 2026-12-26: it works but looks very plain. On a phone, one tap turned on sound and full screen and also started the level, which felt wrong. Now the first tap only wakes the game and lights the lantern, and the second begins. **Pass on a phone, 2026-12-26**
 - [ ] A rough Fork in plain blocks: the top route, the big gap with its three ways across, and a middle tier to land on. Done when Randall has played Ledge into the Fork and can say whether the choice at the gap is real
+  - [ ] Splits, and the fade between courses that shows how far ahead of or behind your best you are. Moved here because it needs a second course
 - [ ] Course 2, Low Roof. Build its new skip in the piece gym first
   - **The half-press:** a 6-tile gap, far side 1 tile lower, under a roof 4 tiles above the near side that ends 2 tiles past the gap. The hook goes underneath, with its floor 5 tiles below the far side
   - Tried 2026-12-26 with the real player in a throwaway scene: 3.56 s against 4.44 s through the hook, so it saves 0.88 s. Holding jump 10 to 11 steps (about 0.17 s) works best. A tap always falls short. A full press works only from the last 3 take-off steps
@@ -74,7 +76,7 @@ Not started. One small PR each, in this order (reordered by Randall, 2026-12-26)
 - Prototype 4 starts after the student playtest. Students play v0.5
 - Ask at the v0.5 playtest: do the medal times feel fair?
 - Tune and juice: more punch for the bridge opening, landing the long jump and a new best
-- Tune and juice, if time permits: the end screen looks very plain (Randall, 2026-12-26)
+- Tune and juice, if time permits: the title and end screens look very plain (Randall, 2026-12-26)
 - Once courses are linked, playtest builds count restarts and which course they happen in. If people keep restarting at the Fork, the choices are a cheaper miss, or a restart that goes back to the current course (that one changes the Brief)
 
 ## Piece gym results

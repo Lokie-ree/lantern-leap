@@ -4,6 +4,9 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-26 | The title passes on a phone, and the fade with ahead or behind moves to the rough Fork's list | The fade needs a second course to go to | Randall |
+| 2026-12-26 | On a touch screen, the first tap on the title only turns on sound and full screen. Starting the level takes its own tap | One tap doing all three at once felt wrong on a phone | Randall |
+| 2026-12-26 | The plain title and end screens stay for now, and get polish later | They work, but look very plain | Randall |
 | 2026-12-26 | Ledge's medal passes. The medal times stay as starting numbers, and whether they feel fair gets asked at the v0.5 playtest | The medal works and was part of the plan. Fairness is a better question for the people playtesting v0.5 | Randall |
 | 2026-12-26 | Low Roof's skip is the half-press, tried first in the piece gym: hold jump about 0.17 s to clear a gap under a low roof. A window in a wall and a jump onto the roof were the other two options | Ledge tests where you jump, and this tests how long you hold, which is Low Roof's own trick taken further. The roof jump looked too easy, and missing the window is a dead stop with no lower route | Randall, after a Designer, Producer and Builder meeting |
 | 2026-12-26 | A rough Fork gets built second, right after the run and end screen, and before Low Roof | Ledge can't show whether the light is worth picking: the long jump is only 0.07 s faster, and restarting that early costs almost nothing. On the Fork, a miss should cost about 3 s. It's also the course everything else is designed backward from | Randall, after a Designer, Producer and Builder meeting |
