@@ -36,8 +36,11 @@
   - Timed by a scripted runner: ignoring the light, 9.87 s through the hook. Lit, braking behind the rock, 9.10 s. Lit, turning back for it, 10.05 s. So the best lit run saves 0.77 s, detour included
   - Nothing can beat about 9.03 s on 80 tiles: that's the whole course at top speed. So the check is lit against dark on this course, not lit against the old 9.03 s
   - Simulated shaky timing: going for the light beats ignoring it 57% of the time at 35 ms off, and 41% at 50 ms off. Rough numbers from a copy of the physics, not from people
-  - The bridge replaces Ledge's skip during the trial, so this course has no long jump to land
-  - Questions for the playtest: do you decide to go for the light, or does one way always win? Is the rock fair for a first-timer? Do you notice the bridge before you need it?
+  - Playtest 2026-12-25: about 10 runs. The rock is a fair challenge, the bridge is "a really cool idea", and the first five lanterns are essential to a good run. Someone else played it several times too. But the lanterns after the bridge had no use, and it wasn't clear the light fits the later courses
+  - Reshaped 2026-12-25, **three ways across**: the wide gap is now 8 tiles with the far side 1 tile lower, so it can be jumped again. The three lanterns after the bridge are gone, so the tune ends as the bridge opens. The Fork's big gap would use the same shape, with a tier at stake
+  - Timed by a scripted runner: landing the long jump, 9.03 s, from 4 take-off steps (about 0.07 s, where the Brief asks for about 0.14 s on this course). Lit, 9.10 s. The hook, 9.87 s. Lit by turning back, 10.05 s. Falling at the first gap, 10.28 s
+  - Simulated shaky timing: the long jump lands 87% of the time at 20 ms off, 62% at 35 ms and 46% at 50 ms. Rough numbers, not people
+  - Questions for the playtest: are the jump and the light both worth picking, or does one always win? Does the long jump feel hard but learnable?
 
 ## For later sittings
 - Once courses are linked, playtest builds count restarts and which course they happen in. If people keep restarting at the Fork, the choices are a cheaper miss, or a restart that goes back to the current course (that one changes the Brief)
@@ -57,6 +60,7 @@ A skip passes if it saves at least 0.5 s and its take-off window tightens course
 | Target | Rounds used | Status |
 | --- | --- | --- |
 | Screen fill | 1 | **Keep**, 2026-12-22 |
+| Ledge's wide gap | 1 | Waiting on the playtest |
 
 ## Passed gates
 - **Phase 1, Brief:** approved by Randall 2026-12-18, reopened the same day to add course depth, and re-approved 2026-12-21

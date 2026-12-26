@@ -67,7 +67,7 @@ After any change to the player or a piece, time the pieces too. It must end with
 "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/piece_check.tscn
 ```
 
-After any change to the player or a course, time every route through it. It must end with `COURSE CHECK PASSED`. Add `-- lit`, `-- careful`, `-- wide`, `-- dark` or `-- early` to time just one:
+After any change to the player or a course, time every route through it. It must end with `COURSE CHECK PASSED`. Add `-- lit`, `-- careful`, `-- jump`, `-- dark` or `-- early` to time just one:
 
 ```
 "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/course_check.tscn
