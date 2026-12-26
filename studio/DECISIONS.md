@@ -4,6 +4,7 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-26 | The title passes on a phone, and the fade with ahead or behind moves to the rough Fork's list | The fade needs a second course to go to | Randall |
 | 2026-12-26 | On a touch screen, the first tap on the title only turns on sound and full screen. Starting the level takes its own tap | One tap doing all three at once felt wrong on a phone | Randall |
 | 2026-12-26 | The plain title and end screens stay for now, and get polish later | They work, but look very plain | Randall |
 | 2026-12-26 | Ledge's medal passes. The medal times stay as starting numbers, and whether they feel fair gets asked at the v0.5 playtest | The medal works and was part of the plan. Fairness is a better question for the people playtesting v0.5 | Randall |
