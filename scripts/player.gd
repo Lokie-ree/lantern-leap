@@ -68,6 +68,8 @@ const TILE: float = 16.0
 var state: State = State.IDLE
 ## How many notes of light you carry. The course counts it, and it never changes how you move.
 var light: int = 0
+## True once you've finished: the runner stops listening to you and slows down by itself.
+var hands_off: bool = false
 var _coyote_left: int = 0
 var _buffer_left: int = 0
 ## Where you last stood.
@@ -135,7 +137,7 @@ func speed_share() -> float:
 func _run(delta: float) -> void:
 	# sign() turns a half-pushed stick into a full push. The deadzone in the Input Map
 	# has already thrown away tiny nudges.
-	var direction: float = signf(Input.get_axis("move_left", "move_right"))
+	var direction: float = 0.0 if hands_off else signf(Input.get_axis("move_left", "move_right"))
 	var target: float = direction * top_speed * TILE
 	var rate: float = air_acceleration
 	if is_on_floor():
@@ -151,7 +153,8 @@ func _jump(delta: float) -> void:
 	if is_on_floor():
 		_floor_at = position
 	_coyote_left = coyote_steps if is_on_floor() else maxi(_coyote_left - 1, -1)
-	_buffer_left = buffer_steps if Input.is_action_just_pressed("jump") else maxi(_buffer_left - 1, -1)
+	var pressed: bool = Input.is_action_just_pressed("jump") and not hands_off
+	_buffer_left = buffer_steps if pressed else maxi(_buffer_left - 1, -1)
 
 	# Jump math: pick a height and a time, and gravity and take-off speed follow from them.
 	var gravity: float = 2.0 * jump_height * TILE / (jump_time * jump_time)

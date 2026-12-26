@@ -83,6 +83,9 @@ func _finger_down(finger: int, at: Vector2) -> void:
 		# A second thumb takes over from the first, so quick two-thumb taps all count.
 		Input.action_release("jump")
 		Input.action_press("jump")
+		# Only menus listen for this one.
+		Input.action_press("confirm")
+		Input.action_release("confirm")
 		_jump_finger = finger
 	elif _stick_finger == -1:
 		_stick_finger = finger

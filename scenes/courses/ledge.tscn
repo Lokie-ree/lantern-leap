@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://scripts/follow_camera.gd" id="6_uwmmj"]
 [ext_resource type="Script" path="res://scripts/dark.gd" id="7_caa4s"]
 [ext_resource type="Resource" path="res://courses/ledge.tres" id="8_ledge"]
+[ext_resource type="PackedScene" path="res://scenes/end_screen.tscn" id="9_end"]
 
 [sub_resource type="CanvasItemMaterial" id="glow"]
 light_mode = 1
@@ -105,6 +106,8 @@ target_path = NodePath("../Player")
 [node name="Dark" type="Node2D" parent="." unique_id=642174648]
 script = ExtResource("7_caa4s")
 target_path = NodePath("../Player")
+
+[node name="EndScreen" parent="." instance=ExtResource("9_end")]
 
 [node name="Hud" type="CanvasLayer" parent="." unique_id=1843734650]
 
