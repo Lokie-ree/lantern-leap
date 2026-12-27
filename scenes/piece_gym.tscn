@@ -12,10 +12,11 @@
 [ext_resource type="PackedScene" path="res://scenes/pieces/half_press.tscn" id="10"]
 [ext_resource type="PackedScene" path="res://scenes/pieces/switchback.tscn" id="11"]
 [ext_resource type="PackedScene" path="res://scenes/pieces/crumble.tscn" id="12"]
+[ext_resource type="PackedScene" path="res://scenes/pieces/trapdoor.tscn" id="13"]
 
 [node name="PieceGym" type="Node2D"]
 script = ExtResource("1")
-first = 6
+first = 7
 
 [node name="LeftWall" type="StaticBody2D" parent="."]
 position = Vector2(-224, -640)
@@ -42,10 +43,13 @@ position = Vector2(2304, 16)
 [node name="Crumble" parent="Pieces" instance=ExtResource("12")]
 position = Vector2(3040, 16)
 
+[node name="Trapdoor" parent="Pieces" instance=ExtResource("13")]
+position = Vector2(3648, 16)
+
 [node name="RunOut" type="StaticBody2D" parent="."]
-position = Vector2(3488, 16)
+position = Vector2(4400, 160)
 script = ExtResource("2")
-tiles = Vector2i(40, 16)
+tiles = Vector2i(40, 7)
 
 [node name="Player" parent="." instance=ExtResource("3")]
 position = Vector2(-144, -12)
@@ -54,10 +58,11 @@ position = Vector2(-144, -12)
 process_callback = 0
 limit_left = -192
 limit_top = -640
-limit_right = 4064
+limit_right = 4976
 limit_bottom = 240
 script = ExtResource("4")
 target_path = NodePath("../Player")
+feet_below_middle = -1.0
 
 [node name="Lanterns" type="Node2D" parent="."]
 
@@ -156,6 +161,65 @@ script = ExtResource("9")
 [node name="CrumbleLast" type="Area2D" parent="Lanterns"]
 position = Vector2(3376, -25.6)
 script = ExtResource("9")
+
+[node name="TrapdoorFar" type="Area2D" parent="Lanterns"]
+position = Vector2(4016, -25.6)
+script = ExtResource("9")
+
+[node name="TrapdoorTop" type="Area2D" parent="Lanterns"]
+position = Vector2(4176, -25.6)
+script = ExtResource("9")
+pass_size = Vector2(1, 5)
+
+[node name="TrapdoorBack1" type="Area2D" parent="Lanterns"]
+position = Vector2(3952, 86.4)
+script = ExtResource("9")
+steady = true
+
+[node name="TrapdoorBack2" type="Area2D" parent="Lanterns"]
+position = Vector2(4128, 92.8)
+script = ExtResource("9")
+steady = true
+
+[node name="TrapdoorBack3" type="Area2D" parent="Lanterns"]
+position = Vector2(4200, 78.4)
+script = ExtResource("9")
+steady = true
+
+[node name="TrapdoorBack4" type="Area2D" parent="Lanterns"]
+position = Vector2(4144, 44.8)
+script = ExtResource("9")
+steady = true
+
+[node name="TrapdoorBack5" type="Area2D" parent="Lanterns"]
+position = Vector2(4104, 30.4)
+script = ExtResource("9")
+steady = true
+
+[node name="Tunnel1" type="Area2D" parent="Lanterns"]
+position = Vector2(3800, 128)
+script = ExtResource("9")
+steady = true
+
+[node name="Tunnel2" type="Area2D" parent="Lanterns"]
+position = Vector2(3912, 140.8)
+script = ExtResource("9")
+steady = true
+
+[node name="Tunnel3" type="Area2D" parent="Lanterns"]
+position = Vector2(4024, 140.8)
+script = ExtResource("9")
+steady = true
+
+[node name="Tunnel4" type="Area2D" parent="Lanterns"]
+position = Vector2(4136, 140.8)
+script = ExtResource("9")
+steady = true
+
+[node name="Tunnel5" type="Area2D" parent="Lanterns"]
+position = Vector2(4248, 134.4)
+script = ExtResource("9")
+steady = true
 
 [node name="Dark" type="Node2D" parent="."]
 script = ExtResource("8")

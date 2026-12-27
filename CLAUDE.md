@@ -64,7 +64,7 @@ After any change to the player, also measure the jump. It must end with `JUMP CH
 "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/jump_check.tscn
 ```
 
-After any change to the player or a piece, time the pieces too. It must end with `PIECE CHECK PASSED`. Add `-- gap`, `-- lip`, `-- hook`, `-- half`, `-- back`, `-- crumble` or `-- pit` to time just one:
+After any change to the player or a piece, time the pieces too. It must end with `PIECE CHECK PASSED`. Add `-- gap`, `-- lip`, `-- hook`, `-- half`, `-- back`, `-- crumble`, `-- trap` or `-- pit` to time just one:
 
 ```
 "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/piece_check.tscn

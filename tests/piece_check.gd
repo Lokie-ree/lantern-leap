@@ -3,7 +3,7 @@ extends Node2D
 ## or the player:
 ## "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/piece_check.tscn
 ## It loads the same piece scenes you play, so what gets timed is what gets played.
-## To time one piece, add "-- gap", "-- lip", "-- hook", "-- half", "-- back", "-- crumble" or "-- pit" to the end.
+## To time one piece, add "-- gap", "-- lip", "-- hook", "-- half", "-- back", "-- crumble", "-- trap" or "-- pit" to the end.
 
 const TILE: float = 16.0
 const STEPS_PER_SECOND: float = 60.0
@@ -48,6 +48,8 @@ func _ready() -> void:
 		await _check_switchback()
 	if only.is_empty() or "crumble" in only:
 		await _check_crumble()
+	if only.is_empty() or "trap" in only:
+		await _check_trapdoor()
 	if only.is_empty() or "pit" in only:
 		await _check_pit()
 	print("PIECE CHECK ", "FAILED" if _failed else "PASSED")
@@ -174,6 +176,43 @@ func _check_crumble() -> void:
 	_check("Crumble: a fresh run gets the whole floor back", floor_tiles.get_used_cells().size() == whole)
 
 
+## Three ways on: jump the gap, stop and let the floor drop you into the tunnel, or miss and climb out.
+## Stopping has to cost something, and missing has to cost more, or there's nothing to choose.
+func _check_trapdoor() -> void:
+	_load_piece("trapdoor")
+	_give_up = 600
+	var good: Array[Try] = []
+	var window: float = await _window(func(late: int, nudge: float) -> Try: return await _edge_jumps([14.0, 27.0], [late, -3], FULL_HOLD, nudge), -14, good, true)
+	var over: float = _fastest(good)
+	var drops: Array[float] = []
+	var stops: int = 0
+	for stop: float in [6.5, 7.5, 8.5, 9.5, 10.5, 11.5]:
+		var one: Try = await _let_it_drop(stop)
+		stops += 1
+		if one.made_it():
+			drops.append(one.seconds)
+	var ways: Array[float] = []
+	for turn: float in [34.0, 34.6, 35.2]:
+		for wait: int in [6, 10, 14]:
+			for back: float in [28.4, 29.2, 30.0]:
+				ways.append((await _switchback(turn, wait, back, 6)).seconds)
+	var missed: float = ways.min()
+	_check("Trapdoor: stop anywhere on it and you still get through", drops.size() == stops)
+	_check("Trapdoor: there's a way out of a miss", missed < INF)
+	if drops.is_empty() or missed == INF:
+		return
+	var drop: float = drops.min()
+	print("Trapdoor: jump %.2f s, flat ground %.2f s, take-off window %.2f s" % [over, _flat(), window])
+	print("Trapdoor: let it drop you %.2f to %.2f s, miss the jump %.2f s at best" % [drop, drops.max(), missed])
+	# Jumping wins on average once p x over + (1 - p) x missed is less than drop.
+	print("Trapdoor: the jump is the better bet if you land it more than %.0f%% of the time" % (100.0 * (missed - drop) / (missed - over)))
+	_check("Trapdoor: the jump costs no time", over - _flat() < 0.05)
+	_check("Trapdoor: the jump is as hard as a skip", absf(window - 0.14) <= 0.03)
+	_check("Trapdoor: letting it drop you costs 0.5 s or more", drop - over >= 0.5)
+	_check("Trapdoor: a miss costs at least 1 s more than that", missed - drop >= 1.0)
+	_give_up = 360
+
+
 func _check_pit() -> void:
 	_load_piece("pit")
 	var over: Array[Try] = []
@@ -279,6 +318,15 @@ func _switchback(turn: float, wait: int, back: float, pause: int) -> Try:
 		Input.action_press("move_left" if going_left else "move_right")
 		if going_left and since[0] == wait or since[1] == pause + 1:
 			Input.action_press("jump"))
+
+
+## Lets go of the stick at "stop", waits for the floor to fall, then runs on. Never jumps.
+func _let_it_drop(stop: float) -> Try:
+	return await _play(0.0, func() -> void:
+		if _x() < stop or _player.position.y > 0.0:
+			Input.action_press("move_right")
+		else:
+			Input.action_release("move_right"))
 
 
 ## Jumps onto the crumble, lets go of the stick at tile 11 for some steps, then runs and hops the hole.

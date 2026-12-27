@@ -4,6 +4,7 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-27 | The trapdoor passes as it is, and becomes Bridge's skip | It's high risk and high reward. It gets easy as a piece on its own, so the real test is a course, where you reach it once per run | Randall |
 | 2026-12-27 | The crumbling tiles pass. They're a definite go for Bridge | They make you hurry, and they'd spice up any level they're in | Randall |
 | 2026-12-27 | The switchback passes for now. It gets its real verdict once it's in a course | It seems fair, but a piece on its own doesn't show what a miss costs you in a whole run | Randall |
 | 2026-12-27 | Low Roof passes for now, as it is. It may get another look once all the courses are in | It has no choice of route, but chasing all five lanterns in one run made it worth many tries. The full run will show more than one course can | Randall |
