@@ -4,6 +4,7 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-27 | Low Roof passes for now, as it is. It may get another look once all the courses are in | It has no choice of route, but chasing all five lanterns in one run made it worth many tries. The full run will show more than one course can | Randall |
 | 2026-12-27 | Each new piece gets a private preview link, so Randall can try it on a phone before it goes into a course | It worked well for the half-press, and it means a playtest doesn't have to wait for the PC | Randall |
 | 2026-12-27 | **Keep the rough Fork as it is, merge it, and move on.** Low Roof comes next, then Bridge, then making it all look and sound good. No more redesigns before students play after January 5, unless something is broken. Randall keeps playtesting until then. This isn't a playtest pass: "crossing a bridge spends your light" stays a trial, and the twist stays open | It's plain blocks, so it can still change. A finished game that students find fun matters more than a perfect design, and their play will say more than another round on paper | Randall |
 | 2026-12-27 | Park "your light is your speed" for a future game, and skip the test on Ledge | It would mean redoing every gap, medal time and check, and the courses need finishing first | Randall |
