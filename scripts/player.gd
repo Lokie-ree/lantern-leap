@@ -110,6 +110,10 @@ func place(at: Vector2) -> void:
 	_floor_at = at
 	_has_dropped = false
 	_settling = true
+	# A jump pressed just before this belongs to the run you left.
+	_coyote_left = -1
+	_buffer_left = -1
+	_can_cut = false
 	placed.emit()
 
 

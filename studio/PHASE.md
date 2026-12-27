@@ -103,6 +103,7 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
     - Timed by a scripted runner (`tests/piece_check.tscn -- crumble`): 3.11 s across, the same as flat ground. The hop has a window of 0.16 s with a short press and 0.07 s with a full one. Let go of the stick for more than about 0.23 s and you fall
     - Question for the playtest: does the floor make you hurry, or does it feel like decoration?
     - Playtest 2026-12-27: the tiles definitely make you hurry, and should spice up any level they're in. **Pass, 2026-12-27**
+- [x] Fixed 2026-12-27: a jump pressed just before a restart carried into the new run as a hop. It cost the scripted runner 0.14 s on Low Roof. `tests/jump_check.tscn` now checks for it
 - [ ] **Next up:** Course 3, Bridge. Its old skip saves no time either, so it needs a new one, tested as a piece
 - [ ] Course 4, the finished Fork. Its big gap uses Ledge's shape, with a tier at stake
 - [ ] Splits, and the fade between courses that shows how far ahead of or behind your best you are. Not started. It was part of the rough Fork's item, and now has to be in before the courses are joined into one run
