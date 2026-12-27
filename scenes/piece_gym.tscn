@@ -11,10 +11,11 @@
 [ext_resource type="Script" path="res://scripts/lantern.gd" id="9"]
 [ext_resource type="PackedScene" path="res://scenes/pieces/half_press.tscn" id="10"]
 [ext_resource type="PackedScene" path="res://scenes/pieces/switchback.tscn" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/pieces/crumble.tscn" id="12"]
 
 [node name="PieceGym" type="Node2D"]
 script = ExtResource("1")
-first = 5
+first = 6
 
 [node name="LeftWall" type="StaticBody2D" parent="."]
 position = Vector2(-224, -640)
@@ -38,8 +39,11 @@ position = Vector2(1632, 0)
 [node name="Switchback" parent="Pieces" instance=ExtResource("11")]
 position = Vector2(2304, 16)
 
+[node name="Crumble" parent="Pieces" instance=ExtResource("12")]
+position = Vector2(3040, 16)
+
 [node name="RunOut" type="StaticBody2D" parent="."]
-position = Vector2(2880, 16)
+position = Vector2(3488, 16)
 script = ExtResource("2")
 tiles = Vector2i(40, 16)
 
@@ -50,7 +54,7 @@ position = Vector2(-144, -12)
 process_callback = 0
 limit_left = -192
 limit_top = -640
-limit_right = 3456
+limit_right = 4064
 limit_bottom = 240
 script = ExtResource("4")
 target_path = NodePath("../Player")
@@ -144,6 +148,14 @@ steady = true
 position = Vector2(2600, 30.4)
 script = ExtResource("9")
 steady = true
+
+[node name="CrumbleFar" type="Area2D" parent="Lanterns"]
+position = Vector2(3216, -25.6)
+script = ExtResource("9")
+
+[node name="CrumbleLast" type="Area2D" parent="Lanterns"]
+position = Vector2(3376, -25.6)
+script = ExtResource("9")
 
 [node name="Dark" type="Node2D" parent="."]
 script = ExtResource("8")

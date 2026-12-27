@@ -86,6 +86,7 @@ func _go_to(index: int) -> void:
 	_camera.snap()
 	_dark.reset()
 	get_tree().call_group("lanterns", "put_out")
+	get_tree().call_group(Crumble.GROUP, "regrow")
 	_show("")
 
 
