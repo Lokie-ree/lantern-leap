@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/piece.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/block.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/crumble.gd" id="3"]
+[ext_resource type="TileSet" path="res://art/cave_tiles.tres" id="4"]
+
+[node name="Trapdoor" type="Node2D"]
+script = ExtResource("1")
+title = "The trapdoor"
+length = 47
+miss_depth = 14
+
+[node name="Near" type="StaticBody2D" parent="."]
+position = Vector2(-160, 0)
+script = ExtResource("2")
+tiles = Vector2i(16, 16)
+
+[node name="Floor" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAGAAAAAQAAAAAAAAAHAAAAAQAAAAAAAAAIAAAAAQAAAAAAAAAJAAAAAQAAAAAAAAAKAAAAAQAAAAAAAAALAAAAAQAAAAAAAAAMAAAAAQAAAAAAAAANAAAAAQAAAAAAAAA=")
+tile_set = ExtResource("4")
+script = ExtResource("3")
+
+[node name="TunnelFloor" type="StaticBody2D" parent="."]
+position = Vector2(96, 144)
+script = ExtResource("2")
+tiles = Vector2i(41, 7)
+
+[node name="Post" type="StaticBody2D" parent="."]
+position = Vector2(208, 16)
+script = ExtResource("2")
+tiles = Vector2i(1, 5)
+
+[node name="TunnelRoof" type="StaticBody2D" parent="."]
+position = Vector2(208, 96)
+script = ExtResource("2")
+tiles = Vector2i(24, 1)
+
+[node name="FarSide" type="StaticBody2D" parent="."]
+position = Vector2(336, 0)
+script = ExtResource("2")
+tiles = Vector2i(6, 3)
+
+[node name="Shelf" type="StaticBody2D" parent="."]
+position = Vector2(432, 48)
+script = ExtResource("2")
+tiles = Vector2i(6, 1)
+
+[node name="Top" type="StaticBody2D" parent="."]
+position = Vector2(480, 0)
+script = ExtResource("2")
+tiles = Vector2i(7, 1)
+
+[node name="Wall" type="StaticBody2D" parent="."]
+position = Vector2(576, 16)
+script = ExtResource("2")
+tiles = Vector2i(1, 5)
