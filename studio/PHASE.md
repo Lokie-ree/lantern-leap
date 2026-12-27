@@ -64,6 +64,7 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
   - Straight out of the pocket, the long jump still lands from 4 take-off steps, so there's room to get back to top speed
   - Temporary: the middle's dip stands in for a drop to the bottom tier, and the crumbling bridge is plain floor
   - Questions for the playtest, on controller and touch: miss each gap once at full speed. Do you know where you landed, which tier you're on and what it cost? Do the nook and the pocket feel fair with thumbs? Does the drop with no hook feel unfair after Ledge? Is it clear how many lanterns the bridge needs?
+  - Playtest 2026-12-26, on touch, 23 runs: **not passed.** The light is worth the most to a newer player, and took the best time from 16.28 to 14.73 s. The long jump then landed for 13.70 s, exactly the scripted runner's best, so nothing was left to improve. The second half is a lot of running with few decisions. Open: what makes the Fork worth replaying once the jump lands?
   - [ ] Splits, and the fade between courses that shows how far ahead of or behind your best you are. Moved here because it needs a second course
 - [ ] Course 2, Low Roof. Build its new skip in the piece gym first
   - **The half-press:** a 6-tile gap, far side 1 tile lower, under a roof 4 tiles above the near side that ends 2 tiles past the gap. The hook goes underneath, with its floor 5 tiles below the far side
