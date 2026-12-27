@@ -25,6 +25,8 @@ enum Route { NONE, MIDDLE, TRIED_THE_TOP, FAST }
 @export var skip: Vector2 = Vector2.ZERO
 ## How many tiles lower the skip's far side may be.
 @export var skip_drop: float = 1.0
+## Past this tile, dropping is the way down to the finish, so it doesn't count as a miss. 0 if there isn't one.
+@export var way_down: float = 0.0
 @export var post_color: Color = Color(0.32, 0.39, 0.5)
 @export_group("Light (trial)")
 ## How many notes of light a miss costs you. Your light never drops below your own lantern.
@@ -95,6 +97,8 @@ func _physics_process(_delta: float) -> void:
 	if running:
 		steps += 1
 		_follow_route()
+		# No falling whoosh on the way down to the finish: you haven't lost anything.
+		_player.miss_drop = INF if _past_the_top() or _going_down() else _miss_drop
 		_pay_for_bridge()
 		if _player.position.x >= finish * TILE:
 			running = false
@@ -108,8 +112,6 @@ func _follow_route() -> void:
 		return
 	if not _lost_top and _player.position.x >= tunnel_in * TILE and _player.position.y < miss_depth * TILE:
 		_past_tunnel = true
-	# No falling whoosh on the way down to the finish: you haven't lost anything.
-	_player.miss_drop = INF if _past_the_top() else _miss_drop
 
 
 ## Walking across a bridge that spends light puts yours out, and the last bridge goes dark with it. It asks
@@ -131,6 +133,10 @@ func _feet() -> Vector2:
 
 func _past_the_top() -> bool:
 	return top_ends > 0.0 and not _lost_top and _player.position.x >= top_ends * TILE
+
+
+func _going_down() -> bool:
+	return way_down > 0.0 and _player.position.x >= way_down * TILE
 
 
 ## Your route so far. Checked in the Brief's order, so having tried the top beats the middle.
@@ -170,7 +176,7 @@ func _finish() -> void:
 
 ## You landed the skip if you left the floor on one side of its gap and came down on the far side.
 func _on_landed(from: Vector2) -> void:
-	if from.y < miss_depth * TILE and _player.position.y > miss_depth * TILE and not _past_the_top():
+	if from.y < miss_depth * TILE and _player.position.y > miss_depth * TILE and not _past_the_top() and not _going_down():
 		_lost_top = true
 		_set_light(_player.light - miss_cost)
 	if _bridge != null and _bridge.is_open and (not _bridge.spends_light or _bridge.spent or _bridge.holds(_feet())):
@@ -213,6 +219,7 @@ func _restart() -> void:
 	_camera.snap()
 	_dark.reset()
 	get_tree().call_group("lanterns", "put_out")
+	get_tree().call_group(Crumble.GROUP, "regrow")
 	_player.light = 0
 	for bridge: LightBridge in [_bridge, _last_bridge]:
 		if bridge != null:
