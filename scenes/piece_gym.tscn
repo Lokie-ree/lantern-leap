@@ -118,6 +118,7 @@ script = ExtResource("9")
 [node name="SwitchbackTop" type="Area2D" parent="Lanterns"]
 position = Vector2(2672, -25.6)
 script = ExtResource("9")
+pass_size = Vector2(1, 5)
 
 [node name="Switchback1" type="Area2D" parent="Lanterns"]
 position = Vector2(2448, 86.4)

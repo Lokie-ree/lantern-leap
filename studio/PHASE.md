@@ -95,6 +95,8 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
     - Timed by a scripted runner (`tests/piece_check.tscn -- back`): 4.00 s over the gap, 6.04 s around it at best, so a miss costs about 2 s. That's twice the hook. Each of the two jumps out has a window of about 0.33 s, nearly as easy as a 5-tile gap
     - The shelf is 6 tiles. Each extra tile should add about 0.22 s, because you run it twice, so the Fork's bottom tier can use a longer one. That's worked out, not timed
     - Question for the playtest: does the way back feel like a fair price, or a chore?
+    - Playtest 2026-12-27: it seems fair, but it needs a whole course around it for an honest verdict. So ask again once it's in Bridge
+    - Fixed 2026-12-27: the second lantern lit through the ceiling while you were still climbing out. It now lights only once you're on top
   - [ ] **The crumble.** Next, once the switchback passes
 - [ ] Course 3, Bridge. Its old skip saves no time either, so it needs a new one, tested as a piece
 - [ ] Course 4, the finished Fork. Its big gap uses Ledge's shape, with a tier at stake
@@ -124,7 +126,7 @@ A skip passes if it saves at least 0.5 s against the way around it. A tier passe
 | The hook (under the skip) | 4.53 s at best, against 3.56 s for the skip | Yes. Randall: not a chore |
 | The pit (5 wide, 3 deep, under a low roof) | Dropping through costs 0.33 s at best. Jumping clean over it has a 0.11 s window. 4 wide is too easy to clear, and 6 wide costs nothing | Yes, passed as part of Ledge |
 | The half-press (6 tiles, 1 down, under a roof 4 up), then a 5-tile gap | Saves 0.97 s against the best way out underneath. Take-off window 0.12 s with the right hold, 0.05 s with a full press | Yes on time. Randall: more a skill than a guess |
-| The switchback (under a 7-tile gap, shelf 6 tiles long) | 6.04 s at best, against 4.00 s for the gap | Yes on time. Not playtested yet |
+| The switchback (under a 7-tile gap, shelf 6 tiles long) | 6.04 s at best, against 4.00 s for the gap | Yes on time. Randall: seems fair, but judge it in a course |
 
 ## Tune rounds (2 per target, then keep / cut / park)
 | Target | Rounds used | Status |
