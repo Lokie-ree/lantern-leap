@@ -120,9 +120,9 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
     - Stopping on the first crumbling tiles costs 0.93 s, and running into the dip costs 0.41 s
     - Starting medal times: gold 11.40 (clean), silver 12.20 (one drop, or one small mistake), bronze 13.00 (a fall off the bridge, then the drop)
     - Questions for the playtest: at the trapdoor, do you ever choose to drop now that you reach it once per run? Does the switchback feel like a fair price? Do the first crumbling tiles teach "keep moving" with no text?
-- [ ] Course 4, the finished Fork. Its big gap uses Ledge's shape, with a tier at stake
-- [ ] Splits, and the fade between courses that shows how far ahead of or behind your best you are. Not started. It was part of the rough Fork's item, and now has to be in before the courses are joined into one run
+- [ ] All four courses joined into one run, with the rough Fork as it is (moved ahead of the finished Fork by Randall, 2026-12-27). It needs the splits, and the fade between courses that shows how far ahead of or behind your best you are. Not started. It starts once Bridge passes
 - [ ] With the courses joined into one run: does anyone pick the light? Then Randall picks the twist
+- [ ] Course 4, the finished Fork. Its big gap uses Ledge's shape, with a tier at stake
 
 ## For later sittings
 - Try the game on a real iPhone before the student playtest
