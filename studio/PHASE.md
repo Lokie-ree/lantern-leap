@@ -87,6 +87,7 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
   - Starting medal times: gold 9.60 (clean), silver 10.50 (one miss, at the half-press), bronze 11.00 (a fall at the lip with no other mistakes)
   - Weak spot: trying the half-press always beats dropping on purpose, because both cost the same if you miss. So the skill is in the holds, with no choice of route
   - Questions for the playtest: do the two dips teach the short hop with no text? Do you want another run after a clean one?
+  - Playtest 2026-12-27, on touch: 9.48 s and gold on run 27, which was 0.80 s better than the best before it and ties the scripted runner's clean run. It took quite a few attempts, and trying to light every lantern in one run is what kept it going. There are no choices to make: it's mostly timing and focus, building to a perfect run. Whether it passes is still open, and so are both questions above
 - [ ] The switchback and the crumble, built and timed as pieces
 - [ ] Course 3, Bridge. Its old skip saves no time either, so it needs a new one, tested as a piece
 - [ ] Course 4, the finished Fork. Its big gap uses Ledge's shape, with a tier at stake
