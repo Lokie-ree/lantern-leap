@@ -105,12 +105,14 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
     - Playtest 2026-12-27: the tiles definitely make you hurry, and should spice up any level they're in. **Pass, 2026-12-27**
 - [x] Fixed 2026-12-27: a jump pressed just before a restart carried into the new run as a hop. It cost the scripted runner 0.14 s on Low Roof. `tests/jump_check.tscn` now checks for it
 - [ ] **Next up:** Course 3, Bridge. Its old skip saves no time either, so it needs a new one, tested as a piece
-  - [ ] **The trapdoor**, the candidate for that skip. Built in the piece gym 2026-12-27, as piece 7. The gym now opens on it. Not played yet
+  - [x] **The trapdoor**, Bridge's new skip. Built in the piece gym 2026-12-27, as piece 7. The gym now opens on it
     - Eight crumbling tiles, then a 7-tile gap with the switchback under it. Jump the gap, or stop and the floor drops you into a tunnel that runs under everything
     - Timed by a scripted runner (`tests/piece_check.tscn -- trap`): 5.22 s jumping, 5.93 s letting it drop you, 7.28 s missing. So the jump is the better bet if you land it more than about two times in three. The jump's window is 0.13 s
     - Also tried, in a throwaway copy: a 3-tile climb off the last crumbling tiles, and a crumbling island in the middle of a wide gap. Each saves about 2 s over missing, but trying it is always right, so there's no choice to make
     - The gym's camera now shows 10 tiles below you, so the tunnel is in view. Bridge needs the same
     - Questions for the playtest: do you ever choose to stop? Can you tell what the tunnel is before you fall in? Does the switchback feel like a fair price here?
+    - Playtest 2026-12-27: it feels good, but only after enough attempts. Dropping was the better pick at first, and once the jump landed it was the only pick. High risk and high reward, but easy as a piece on its own. **Pass, 2026-12-27**
+    - Still open, for Bridge: is the jump still an easy pick when you reach it once per run? If it is, make a miss cost more before making the jump tighter
 - [ ] Course 4, the finished Fork. Its big gap uses Ledge's shape, with a tier at stake
 - [ ] Splits, and the fade between courses that shows how far ahead of or behind your best you are. Not started. It was part of the rough Fork's item, and now has to be in before the courses are joined into one run
 - [ ] With the courses joined into one run: does anyone pick the light? Then Randall picks the twist
@@ -140,7 +142,7 @@ A skip passes if it saves at least 0.5 s against the way around it. A tier passe
 | The half-press (6 tiles, 1 down, under a roof 4 up), then a 5-tile gap | Saves 0.97 s against the best way out underneath. Take-off window 0.12 s with the right hold, 0.05 s with a full press | Yes on time. Randall: more a skill than a guess |
 | The switchback (under a 7-tile gap, shelf 6 tiles long) | 6.04 s at best, against 4.00 s for the gap | Yes on time. Randall: seems fair, but judge it in a course |
 | The crumble (5-tile gap, 5 tiles, 4-tile hole under a rock 3 up, 5 tiles) | Costs nothing if you keep running. Hop window 0.16 s with a short press, 0.07 s with a full one | Yes. Randall: definitely makes you hurry |
-| The trapdoor (8 crumbling tiles over a tunnel, then a 7-tile gap over the switchback) | 5.22 s jumping, 5.93 s letting it drop you, 7.28 s missing. Take-off window 0.13 s | Yes on time. Not played yet |
+| The trapdoor (8 crumbling tiles over a tunnel, then a 7-tile gap over the switchback) | 5.22 s jumping, 5.93 s letting it drop you, 7.28 s missing. Take-off window 0.13 s | Yes. Randall: high risk, high reward, but easy on its own |
 
 ## Tune rounds (2 per target, then keep / cut / park)
 | Target | Rounds used | Status |
