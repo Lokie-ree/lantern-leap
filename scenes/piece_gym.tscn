@@ -10,10 +10,11 @@
 [ext_resource type="Script" path="res://scripts/dark.gd" id="8"]
 [ext_resource type="Script" path="res://scripts/lantern.gd" id="9"]
 [ext_resource type="PackedScene" path="res://scenes/pieces/half_press.tscn" id="10"]
+[ext_resource type="PackedScene" path="res://scenes/pieces/switchback.tscn" id="11"]
 
 [node name="PieceGym" type="Node2D"]
 script = ExtResource("1")
-first = 4
+first = 5
 
 [node name="LeftWall" type="StaticBody2D" parent="."]
 position = Vector2(-224, -640)
@@ -34,8 +35,11 @@ position = Vector2(960, 0)
 [node name="HalfPress" parent="Pieces" instance=ExtResource("10")]
 position = Vector2(1632, 0)
 
+[node name="Switchback" parent="Pieces" instance=ExtResource("11")]
+position = Vector2(2304, 16)
+
 [node name="RunOut" type="StaticBody2D" parent="."]
-position = Vector2(2144, 16)
+position = Vector2(2880, 16)
 script = ExtResource("2")
 tiles = Vector2i(40, 16)
 
@@ -46,7 +50,7 @@ position = Vector2(-144, -12)
 process_callback = 0
 limit_left = -192
 limit_top = -640
-limit_right = 2720
+limit_right = 3456
 limit_bottom = 240
 script = ExtResource("4")
 target_path = NodePath("../Player")
@@ -104,6 +108,40 @@ steady = true
 
 [node name="HalfPressHook3" type="Area2D" parent="Lanterns"]
 position = Vector2(1976, 62.4)
+script = ExtResource("9")
+steady = true
+
+[node name="SwitchbackFar" type="Area2D" parent="Lanterns"]
+position = Vector2(2512, -25.6)
+script = ExtResource("9")
+
+[node name="SwitchbackTop" type="Area2D" parent="Lanterns"]
+position = Vector2(2672, -25.6)
+script = ExtResource("9")
+pass_size = Vector2(1, 5)
+
+[node name="Switchback1" type="Area2D" parent="Lanterns"]
+position = Vector2(2448, 86.4)
+script = ExtResource("9")
+steady = true
+
+[node name="Switchback2" type="Area2D" parent="Lanterns"]
+position = Vector2(2624, 92.8)
+script = ExtResource("9")
+steady = true
+
+[node name="Switchback3" type="Area2D" parent="Lanterns"]
+position = Vector2(2696, 78.4)
+script = ExtResource("9")
+steady = true
+
+[node name="Switchback4" type="Area2D" parent="Lanterns"]
+position = Vector2(2640, 44.8)
+script = ExtResource("9")
+steady = true
+
+[node name="Switchback5" type="Area2D" parent="Lanterns"]
+position = Vector2(2600, 30.4)
 script = ExtResource("9")
 steady = true
 

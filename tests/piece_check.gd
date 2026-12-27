@@ -3,7 +3,7 @@ extends Node2D
 ## or the player:
 ## "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/piece_check.tscn
 ## It loads the same piece scenes you play, so what gets timed is what gets played.
-## To time one piece, add "-- gap", "-- lip", "-- hook", "-- half" or "-- pit" to the end.
+## To time one piece, add "-- gap", "-- lip", "-- hook", "-- half", "-- back" or "-- pit" to the end.
 
 const TILE: float = 16.0
 const STEPS_PER_SECOND: float = 60.0
@@ -16,6 +16,8 @@ const NUDGES: Array[float] = [0.0, 0.25, 0.5, 0.75]
 var _player: Player
 var _piece: Piece
 var _failed: bool = false
+## Steps before a try counts as stuck. The switchback is long, so it gets more.
+var _give_up: int = 360
 
 
 ## What happened on one try.
@@ -42,6 +44,8 @@ func _ready() -> void:
 		await _check_skip_and_hook()
 	if only.is_empty() or "half" in only:
 		await _check_half_press()
+	if only.is_empty() or "back" in only:
+		await _check_switchback()
 	if only.is_empty() or "pit" in only:
 		await _check_pit()
 	print("PIECE CHECK ", "FAILED" if _failed else "PASSED")
@@ -107,6 +111,39 @@ func _check_half_press() -> void:
 	_check("Half-press: a tap falls short", windows[1] == 0.0)
 	_check("Half-press: half a press beats a full one", windows[10] >= 2.0 * windows[FULL_HOLD])
 	_check("Half-press: saves 0.5 s or more", hooks[0] - skip >= 0.5)
+
+
+## Miss the gap and the way out runs right, back left, then right again.
+func _check_switchback() -> void:
+	_load_piece("switchback")
+	_give_up = 600
+	var good: Array[Try] = []
+	var window: float = await _window(func(late: int, nudge: float) -> Try: return await _edge_jumps([4.0, 17.0], [late, -3], FULL_HOLD, nudge), -20, good, true)
+	var over: float = _fastest(good)
+	var mashed: Try = await _mash()
+	_check("Switchback: holding right and mashing jump doesn't get you out", not mashed.made_it())
+	# Each jump on its own: how many steps can you wait after turning around, and still make it?
+	var ways: Array[float] = []
+	var first: int = 0
+	var second: int = 0
+	for wait: int in range(0, 40, 2):
+		var one: Try = await _switchback(24.6, wait, 18.4, 8)
+		first += 2 if one.made_it() else 0
+		ways.append(one.seconds)
+		one = await _switchback(24.6, 16, 18.4, wait)
+		second += 2 if one.made_it() else 0
+		ways.append(one.seconds)
+	for turn: float in [24.0, 24.6, 25.2]:
+		for wait: int in [6, 10, 14]:
+			for back: float in [18.4, 19.2, 20.0]:
+				ways.append((await _switchback(turn, wait, back, 6)).seconds)
+	var around: float = ways.min()
+	print("Switchback: over the gap %.2f s, flat ground %.2f s, take-off window %.2f s" % [over, _flat(), window])
+	print("Switchback: around it %.2f s at best, first jump window %.2f s, second %.2f s" % [around, first / STEPS_PER_SECOND, second / STEPS_PER_SECOND])
+	_check("Switchback: there's a way out", around < INF)
+	_check("Switchback: missing costs 0.5 s or more", around - over >= 0.5)
+	_check("Switchback: both jumps on the way out are easy (0.3 s or more)", mini(first, second) / STEPS_PER_SECOND >= 0.3)
+	_give_up = 360
 
 
 func _check_pit() -> void:
@@ -194,6 +231,28 @@ func _hook(turn: float, wait: int, run: int) -> Try:
 			Input.action_press("jump"))
 
 
+## Drops in, turns back left at "turn", jumps to the shelf, runs left to "back", then jumps out to the right.
+func _switchback(turn: float, wait: int, back: float, pause: int) -> Try:
+	var since: Array[int] = [-1, -1]  # steps since the first turn, steps since the second
+	return await _play(0.0, func() -> void:
+		var going_left: bool = since[0] >= 0 and since[1] < 0
+		if since[0] < 0 and _x() >= turn:
+			since[0] = 0
+			going_left = true
+		elif going_left:
+			since[0] += 1
+			if _player.is_on_floor() and _player.position.y < 3.0 * TILE and _x() <= back:
+				since[1] = 0
+				going_left = false
+				Input.action_release("jump")
+		elif since[1] >= 0:
+			since[1] += 1
+		Input.action_release("move_right" if going_left else "move_left")
+		Input.action_press("move_left" if going_left else "move_right")
+		if going_left and since[0] == wait or since[1] == pause + 1:
+			Input.action_press("jump"))
+
+
 # --- Plumbing --------------------------------------------------------------------------------
 
 func _load_piece(file: String) -> void:
@@ -218,7 +277,7 @@ func _play(nudge: float, choose: Callable) -> Try:
 	var result := Try.new()
 	var before: float = _x()
 	var started: float = 0.0
-	for step: int in 360:
+	for step: int in _give_up:
 		choose.call()
 		await get_tree().physics_frame
 		var now: float = _x()
