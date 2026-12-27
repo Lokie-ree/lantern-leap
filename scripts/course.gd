@@ -36,7 +36,8 @@ enum Route { NONE, MIDDLE, TRIED_THE_TOP, FAST }
 ## Get this far along the top and you've tried the top, whatever happens next. It's a spot on the course,
 ## not a lantern, so moving lanterns around never changes what the label means.
 @export var tunnel_in: float = 0.0
-## Where the top tier ends. The drop to the finish after it is part of the route, not a fall.
+## Where the middle tier stops running underneath. Any drop from the top after this is still the top route:
+## the hook under the last bridge, and the way down to the finish.
 @export var top_ends: float = 0.0
 
 ## Fixed steps since your first move.
@@ -60,10 +61,12 @@ var _tune: Array[Lantern] = []
 @onready var _hud: CanvasLayer = $Hud
 @onready var _label: Label = $Hud/Time
 @onready var _end: EndScreen = $EndScreen
-## Only courses with a bridge of light have one.
+## Only courses with a bridge of light have one. The Fork has a second, near the finish.
 @onready var _bridge: LightBridge = get_node_or_null("Bridge") as LightBridge
+@onready var _last_bridge: LightBridge = get_node_or_null("LastBridge") as LightBridge
 @onready var _start: Vector2 = _player.position
 @onready var _miss_drop: float = _player.miss_drop
+@onready var _half_height: float = (_player.get_node("Shape") as CollisionShape2D).shape.get_rect().size.y / 2.0
 
 
 func _ready() -> void:
@@ -92,6 +95,7 @@ func _physics_process(_delta: float) -> void:
 	if running:
 		steps += 1
 		_follow_route()
+		_pay_for_bridge()
 		if _player.position.x >= finish * TILE:
 			running = false
 			finished = true
@@ -106,6 +110,23 @@ func _follow_route() -> void:
 		_past_tunnel = true
 	# No falling whoosh on the way down to the finish: you haven't lost anything.
 	_player.miss_drop = INF if _past_the_top() else _miss_drop
+
+
+## Walking across a bridge that spends light puts yours out, and the last bridge goes dark with it. It asks
+## where your feet are standing, so jumping over the bridge always keeps your light.
+func _pay_for_bridge() -> void:
+	if _bridge == null or not _bridge.spends_light or _bridge.spent:
+		return
+	if _player.is_on_floor() and _bridge.holds(_feet()):
+		_bridge.spend()
+		_player.light = 0
+		if _last_bridge != null:
+			_last_bridge.close()
+		Sfx.play("spent")
+
+
+func _feet() -> Vector2:
+	return _player.position + Vector2(0.0, _half_height)
 
 
 func _past_the_top() -> bool:
@@ -152,8 +173,8 @@ func _on_landed(from: Vector2) -> void:
 	if from.y < miss_depth * TILE and _player.position.y > miss_depth * TILE and not _past_the_top():
 		_lost_top = true
 		_set_light(_player.light - miss_cost)
-	if _bridge != null and _bridge.is_open:
-		return  # the bridge would have caught you, so it wasn't a gamble
+	if _bridge != null and _bridge.is_open and (not _bridge.spends_light or _bridge.spent or _bridge.holds(_feet())):
+		return  # the bridge caught you, or would have for free, so it wasn't a gamble
 	var middle: float = (skip.x + skip.y) / 2.0 * TILE
 	if skip.y > skip.x and from.x < middle and _player.position.x > middle and _player.position.y <= from.y + skip_drop * TILE + 1.0:
 		Sfx.play("skip")
@@ -162,8 +183,9 @@ func _on_landed(from: Vector2) -> void:
 ## Each note grows your light and a miss shrinks it. Enough of it turns the bridge solid.
 func _set_light(light: int) -> void:
 	_player.light = maxi(light, 0)
-	if _bridge != null:
-		_bridge.feed(_player.light)
+	for bridge: LightBridge in [_bridge, _last_bridge]:
+		if bridge != null and not bridge.spent:
+			bridge.feed(_player.light)
 
 
 func seconds() -> float:
@@ -192,8 +214,9 @@ func _restart() -> void:
 	_dark.reset()
 	get_tree().call_group("lanterns", "put_out")
 	_player.light = 0
-	if _bridge != null:
-		_bridge.close()
+	for bridge: LightBridge in [_bridge, _last_bridge]:
+		if bridge != null:
+			bridge.close()
 	_show()
 
 

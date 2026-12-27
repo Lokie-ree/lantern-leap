@@ -21,6 +21,8 @@ signal played(sound: String)
 @export var drop_db: float = -12.0
 @export var lantern_db: float = -12.0
 @export var skip_db: float = -7.0
+## Your light going out as you cross a bridge that spends it.
+@export var spent_db: float = -9.0
 @export var finish_db: float = -9.0
 @export var whole_tune_db: float = -5.0
 ## The new-best tune, which plays instead of the finish tune.
@@ -52,6 +54,8 @@ func _ready() -> void:
 	for i: int in SCALE.size():
 		_add("lantern_%d" % (i + 1), chime, lantern_db, pow(2.0, SCALE[i] / 12.0))
 	_add("skip", Tone.chord([392.0, 523.0, 659.0, 784.0, 1047.0] as Array[float], 1.0, 0.025), skip_db)
+	# The lantern chime sliding down and dying: the opposite of lighting one.
+	_add("spent", Tone.echo(784.0, 196.0, 0.5, 2, 0.14, 0.35), spent_db)
 	# Echo's finish and new-best tunes.
 	_add("finish", Tone.tune([523.0, 659.0, 784.0, 1047.0] as Array[float], 0.5, 0.11), finish_db)
 	_add("new_best", Tone.sparkle([1047.0, 1319.0, 1568.0, 2093.0, 2637.0, 3136.0] as Array[float], 0.6, 0.06, 2, 0.18, 0.45), new_best_db)

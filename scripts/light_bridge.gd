@@ -24,6 +24,13 @@ signal opened
 	set(value):
 		need = value
 		queue_redraw()
+## Crossing it takes all your light, so there's none left for the next bridge. A trial on the Fork.
+@export var spends_light: bool = false
+## How far onto the near end you can step before it counts as crossing, in tiles. It leaves room for a
+## late jump off the edge.
+@export var grace_near: float = 1.25
+## The same at the far end, for a jump that only just clips it.
+@export var grace_far: float = 1.0
 @export_group("Look")
 @export var warm: Color = Color(1.0, 0.72, 0.3)
 @export var unlit: Color = Color(0.23, 0.26, 0.35)
@@ -32,6 +39,8 @@ signal opened
 @export var reach: float = 7.0
 
 var is_open: bool = false
+## True once you've crossed it and paid with your light.
+var spent: bool = false
 var _light: int = 0
 var _dark: bool = false
 var _glow: PointLight2D
@@ -74,9 +83,23 @@ func feed(light: int) -> void:
 	_refresh()
 
 
-## For a fresh run.
+## True if a runner whose feet are here has gone far enough onto the bridge to be crossing it.
+func holds(feet: Vector2) -> bool:
+	var along: float = (feet.x - global_position.x) / TILE
+	return is_open and absf(feet.y - global_position.y) < 2.0 and along > grace_near and along < length - grace_far
+
+
+## It keeps holding you, but its lamps go out and it fades to an ember.
+func spend() -> void:
+	spent = true
+	_light = 0
+	_refresh()
+
+
+## For a fresh run, or once your light is gone.
 func close() -> void:
 	is_open = false
+	spent = false
 	_light = 0
 	if _flaring != null:
 		_flaring.kill()
@@ -93,6 +116,7 @@ func _refresh() -> void:
 	# Physics may be busy when a lantern lights, so the shape changes at the end of the step.
 	_shape.set_deferred("disabled", not is_open)
 	_glow.enabled = _dark and is_open
+	_glow.energy = 0.25 if spent else 0.8
 	queue_redraw()
 
 
@@ -103,7 +127,9 @@ func _set_flare(value: float) -> void:
 
 func _draw() -> void:
 	var deck := Rect2(0.0, 0.0, length * TILE, thickness * TILE)
-	if is_open:
+	if spent:
+		draw_rect(deck, warm.lerp(unlit, 0.65))
+	elif is_open:
 		draw_rect(deck.grow(3.0), Color(warm, 0.12 + 0.3 * _flare))
 		draw_rect(deck, warm.lerp(Color.WHITE, _flare))
 	else:
@@ -111,7 +137,7 @@ func _draw() -> void:
 		draw_rect(deck.grow(-0.5), unlit, false, 1.0)
 	for i: int in need:
 		var at := Vector2((i + 0.5) * length * TILE / need, deck.size.y + 6.0)
-		var glows: bool = is_open or i < _light
+		var glows: bool = not spent and (is_open or i < _light)
 		if glows:
 			draw_circle(at, 7.0, Color(warm, 0.15))
 		draw_rect(Rect2(at - Vector2(2.0, 2.5), Vector2(4.0, 5.0)), warm if glows else unlit)
