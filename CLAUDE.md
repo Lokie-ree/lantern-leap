@@ -125,6 +125,7 @@ A gate passes only when Randall plays it and says "pass". Never start the next p
 
 ### Working rhythm
 - One change per branch and PR. Propose → Randall signs off → build → verify headless → Randall playtests.
+- Each new piece gets a phone check before it goes into a course: set the gym's `first` to it, rebuild the web version, push the branch, and send Randall the pull request's Vercel preview link with `#gym` on the end. The preview asks for a Vercel sign-in, which can drop the `#gym`, so the link may need opening twice.
 - Every call Randall makes goes in `studio/DECISIONS.md` the same day (date, decision, why). Don't re-open a logged decision unless Randall asks.
 - Update `studio/PHASE.md` at the end of each sitting.
 - Players can read this repo. Before logging a playtest, paraphrase anything that judges or singles out a person. No names, initials, or relatives. The same goes for the Brief and every other file here.
