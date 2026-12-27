@@ -75,7 +75,7 @@ After any change to the player or a course, time every route through it. It must
 "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/course_check.tscn
 ```
 
-The Fork has its own check. It must end with `FORK CHECK PASSED`. Add `-- top`, `-- light` or `-- falls` to run one part:
+The Fork has its own check. It must end with `FORK CHECK PASSED`. Add `-- top`, `-- light`, `-- safe`, `-- falls` or `-- roof` to run one part:
 
 ```
 "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/fork_check.tscn

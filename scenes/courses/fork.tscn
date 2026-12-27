@@ -273,6 +273,11 @@ position = Vector2(1680, 192)
 script = ExtResource("4")
 steady = true
 
+[node name="Safe12" type="Area2D" parent="Lanterns"]
+position = Vector2(1580, 80)
+script = ExtResource("4")
+steady = true
+
 [node name="Player" parent="." instance=ExtResource("5")]
 material = SubResource("glow")
 position = Vector2(0, -12)
