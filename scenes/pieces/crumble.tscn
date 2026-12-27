@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/piece.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/block.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/crumble.gd" id="3"]
+[ext_resource type="TileSet" path="res://art/cave_tiles.tres" id="4"]
+
+[node name="Crumble" type="Node2D"]
+script = ExtResource("1")
+title = "The crumble"
+length = 28
+miss_depth = 7
+
+[node name="Near" type="StaticBody2D" parent="."]
+position = Vector2(-160, 0)
+script = ExtResource("2")
+tiles = Vector2i(14, 16)
+
+[node name="Floor" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAJAAAAAQAAAAAAAAAKAAAAAQAAAAAAAAALAAAAAQAAAAAAAAAMAAAAAQAAAAAAAAANAAAAAQAAAAAAAAASAAAAAQAAAAAAAAATAAAAAQAAAAAAAAAUAAAAAQAAAAAAAAAVAAAAAQAAAAAAAAAWAAAAAQAAAAAAAAA=")
+tile_set = ExtResource("4")
+script = ExtResource("3")
+
+[node name="LowRock" type="StaticBody2D" parent="."]
+position = Vector2(208, -400)
+script = ExtResource("2")
+tiles = Vector2i(6, 22)
+
+[node name="FarSide" type="StaticBody2D" parent="."]
+position = Vector2(368, 0)
+script = ExtResource("2")
+tiles = Vector2i(5, 16)

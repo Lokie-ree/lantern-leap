@@ -22,6 +22,8 @@ signal lantern_lit(note: int)
 signal placed
 
 const TILE: float = 16.0
+## How crumbling floors find the runner.
+const GROUP: String = "player"
 
 @export_group("Running (tiles, seconds)")
 ## Fastest you can run.
@@ -86,6 +88,7 @@ var _settling: bool = true
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	_floor_at = position
 
 
@@ -108,6 +111,13 @@ func place(at: Vector2) -> void:
 	_has_dropped = false
 	_settling = true
 	placed.emit()
+
+
+## The bottom edge of the hitbox, in the world: what you're standing on is right under it.
+func feet() -> Rect2:
+	var shape := $Shape as CollisionShape2D
+	var size: Vector2 = (shape.shape as RectangleShape2D).size
+	return Rect2(shape.global_position + Vector2(-size.x, size.y) / 2.0, Vector2(size.x, 0.0))
 
 
 ## Says what just happened. Nothing here changes how you move.

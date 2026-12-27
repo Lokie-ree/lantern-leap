@@ -3,7 +3,7 @@ extends Node2D
 ## or the player:
 ## "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/piece_check.tscn
 ## It loads the same piece scenes you play, so what gets timed is what gets played.
-## To time one piece, add "-- gap", "-- lip", "-- hook", "-- half", "-- back" or "-- pit" to the end.
+## To time one piece, add "-- gap", "-- lip", "-- hook", "-- half", "-- back", "-- crumble" or "-- pit" to the end.
 
 const TILE: float = 16.0
 const STEPS_PER_SECOND: float = 60.0
@@ -46,6 +46,8 @@ func _ready() -> void:
 		await _check_half_press()
 	if only.is_empty() or "back" in only:
 		await _check_switchback()
+	if only.is_empty() or "crumble" in only:
+		await _check_crumble()
 	if only.is_empty() or "pit" in only:
 		await _check_pit()
 	print("PIECE CHECK ", "FAILED" if _failed else "PASSED")
@@ -144,6 +146,32 @@ func _check_switchback() -> void:
 	_check("Switchback: missing costs 0.5 s or more", around - over >= 0.5)
 	_check("Switchback: both jumps on the way out are easy (0.3 s or more)", mini(first, second) / STEPS_PER_SECOND >= 0.3)
 	_give_up = 360
+
+
+## Jump onto a floor that falls away, then hop its hole under the low rock without stopping to line up.
+func _check_crumble() -> void:
+	_load_piece("crumble")
+	var floor_tiles := _piece.get_node("Floor") as Crumble
+	var whole: int = floor_tiles.get_used_cells().size()
+	var good: Array[Try] = []
+	var windows: Dictionary[int, float] = {}
+	for hold: int in [1, 3, 5, FULL_HOLD]:
+		windows[hold] = await _window(func(late: int, nudge: float) -> Try: return await _edge_jumps([4.0, 14.0], [-3, late], FULL_HOLD, nudge, hold), -20, good)
+		print("Crumble: hold the hop %s, take-off window %.2f s" % ["all the way" if hold == FULL_HOLD else "%.2f s" % (hold / STEPS_PER_SECOND), windows[hold]])
+	_check("Crumble: running through never costs speed", good.all(func(one: Try) -> bool: return one.kept_speed))
+	_check("Crumble: a short hop is easier than a full press", windows[3] >= 0.14 and windows[FULL_HOLD] < windows[3])
+	var fallen: int = whole - floor_tiles.get_used_cells().size()
+	_check("Crumble: the floor falls behind you", fallen > 0)
+	# Land, let go of the stick for a moment, then carry on.
+	var longest: int = -1
+	for pause: int in range(0, 40, 2):
+		var one: Try = await _hesitate(pause)
+		if one.made_it():
+			longest = pause
+	print("Crumble: %.2f s across, flat ground %.2f s. Longest you can let go and still get across: %s" % [_fastest(good), _flat(), "none" if longest < 0 else "%.2f s" % (longest / STEPS_PER_SECOND)])
+	_check("Crumble: stopping drops you", longest / STEPS_PER_SECOND < floor_tiles.countdown)
+	floor_tiles.regrow()
+	_check("Crumble: a fresh run gets the whole floor back", floor_tiles.get_used_cells().size() == whole)
 
 
 func _check_pit() -> void:
@@ -253,6 +281,25 @@ func _switchback(turn: float, wait: int, back: float, pause: int) -> Try:
 			Input.action_press("jump"))
 
 
+## Jumps onto the crumble, lets go of the stick at tile 11 for some steps, then runs and hops the hole.
+func _hesitate(pause: int) -> Try:
+	var waited: Array[int] = [0]
+	var jumps: Array[int] = [0]
+	return await _play(0.0, func() -> void:
+		var stopping: bool = _x() >= 11.0 and _player.is_on_floor() and waited[0] < pause
+		if stopping:
+			waited[0] += 1
+			Input.action_release("move_right")
+		else:
+			Input.action_press("move_right")
+		if jumps[0] == 0 and _x() >= 3.9 or jumps[0] == 1 and _x() >= 13.9:
+			Input.action_release("jump")
+			Input.action_press("jump")
+			jumps[0] += 1
+		elif jumps[0] == 2 and _x() >= 14.3:
+			Input.action_release("jump"))
+
+
 # --- Plumbing --------------------------------------------------------------------------------
 
 func _load_piece(file: String) -> void:
@@ -270,6 +317,7 @@ func _x() -> float:
 func _play(nudge: float, choose: Callable) -> Try:
 	for action: String in ["move_left", "move_right", "jump"]:
 		Input.action_release(action)
+	get_tree().call_group(Crumble.GROUP, "regrow")
 	_player.position = _piece.start_position() + Vector2(nudge * _player.top_speed * TILE / STEPS_PER_SECOND, 0.0)
 	_player.velocity = Vector2.ZERO
 	for i: int in 3:

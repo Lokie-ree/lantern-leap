@@ -21,6 +21,9 @@ signal played(sound: String)
 @export var drop_db: float = -12.0
 @export var lantern_db: float = -12.0
 @export var skip_db: float = -7.0
+## A crumbling tile cracking as you touch it, then letting go.
+@export var crackle_db: float = -16.0
+@export var crumble_db: float = -12.0
 ## Your light going out as you cross a bridge that spends it.
 @export var spent_db: float = -9.0
 @export var finish_db: float = -9.0
@@ -49,6 +52,9 @@ func _ready() -> void:
 	_add("thud", Tone.thud(100.0, 40.0, 0.32, 500.0, 0.5), thud_db)
 	_add("bonk", Tone.thud(330.0, 180.0, 0.16, 2500.0, 0.25), bonk_db)
 	_add("drop", Tone.whoosh(3500.0, 300.0, 0.45), drop_db)
+	# Dry and high as it cracks, low and heavy as it goes. Running flat out, they chase each other.
+	_add("crackle", Tone.thud(420.0, 260.0, 0.07, 5000.0, 0.85), crackle_db)
+	_add("crumble", Tone.thud(110.0, 45.0, 0.24, 1100.0, 0.75), crumble_db)
 	# One chime, played higher and higher: speeding a sound up raises its pitch.
 	var chime: AudioStreamWAV = Tone.echo(523.0, 523.0, 0.55, 2, 0.17, 0.3)
 	for i: int in SCALE.size():
