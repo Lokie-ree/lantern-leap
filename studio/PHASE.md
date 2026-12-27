@@ -58,9 +58,22 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
   - [x] The end screen, second half: run number and input used. Every run you start counts, finished or not. **Pass, 2026-12-26**
   - [x] A plain title: the dark, the name, your best, and an unlit lantern that lights as you begin. Going again skips it. Built 2026-12-26
     - Playtest 2026-12-26: it works but looks very plain. On a phone, one tap turned on sound and full screen and also started the level, which felt wrong. Now the first tap only wakes the game and lights the lantern, and the second begins. **Pass on a phone, 2026-12-26**
-- [ ] A rough Fork in plain blocks: the top route, the big gap with its three ways across, and a middle tier to land on. Done when Randall has played Ledge into the Fork and can say whether the choice at the gap is real
-  - [ ] Splits, and the fade between courses that shows how far ahead of or behind your best you are. Moved here because it needs a second course
-- [ ] Course 2, Low Roof. Build its new skip in the piece gym first
+- [x] A rough Fork in plain blocks: the top route, the big gap to jump or light, and a middle tier to land on. Done when Randall has played Ledge into the Fork and can say whether the choice at the gap is real
+  - Built 2026-12-26. Timed by a scripted runner in single continuous runs (`tests/fork_check.tscn`): long jump 13.70 s from 4 take-off steps (about 0.07 s), and 16.88 s after a fall from any gap. The light by which lantern you skip: the first 14.85 s, the nook 14.17 s, the low rock 14.80 s, the pocket 14.28 s
+  - A fall costs the same from every gap because both tiers cover the same distance at the same speed until the way back, which is the whole price. Dropping into the middle's dip adds 0.34 s
+  - Straight out of the pocket, the long jump still lands from 4 take-off steps, so there's room to get back to top speed
+  - Temporary: the middle's dip stands in for a drop to the bottom tier, and the crumbling bridge is plain floor
+  - Questions for the playtest, on controller and touch: miss each gap once at full speed. Do you know where you landed, which tier you're on and what it cost? Do the nook and the pocket feel fair with thumbs? Does the drop with no hook feel unfair after Ledge? Is it clear how many lanterns the bridge needs?
+  - Playtest 2026-12-26, on touch, 23 runs: **not passed.** The light is worth the most to a newer player, and took the best time from 16.28 to 14.73 s. The long jump then landed for 13.70 s, exactly the scripted runner's best, so nothing was left to improve. The second half is a lot of running with few decisions. Open: what makes the Fork worth replaying once the jump lands?
+  - Round 1 built 2026-12-26, **crossing a bridge spends your light** (a trial, see the decision log). The big bridge needs four lanterns and takes them all as you cross. Jump over it and you keep them. A last gap near the finish, under a low roof, needs three lanterns or the hook underneath. The middle's way back moved 14 tiles left to make room, and costs the same
+  - Timed by a scripted runner in single continuous runs: three lanterns, the long jump and the last bridge, 14.17 s. No lanterns, the long jump and the hook, 14.87 s. All four lanterns, across both safely, 15.97 s. A fall from any gap, 16.87 s, or 17.22 s if you also drop into the dip
+  - Break-even at the gap: the jump has to land a bit under half the time to beat the safe line, with three lanterns or with none. Corrected 2026-12-27: this used to say 1 time in 3 with three lanterns, which left out what collecting them costs when you miss. Three lanterns and then a miss is 17.33 s, or 16.87 s with none. The safe line beats those by 1.36 s and 0.90 s
+  - Simulated shaky timing at 40 ms, on the safe line's hook only: 28 of 30 runs took 16.00 to 16.17 s, and the other two needed another go at the hook. The shelf is 4 tiles, one longer than Ledge's, because at 3 tiles most runs needed a second try. Rough numbers, not people
+  - Simulated shaky timing on the lanterns: a runner who can't correct itself got all four in 1 of 60 runs at 20 ms and none of 30 at 40 ms, so the safe line may be hard to reach for the people who need it. Runs that kept three lanterns took 14.08 to 14.50 s, one slip aside. Runs of 15.3 s and up had missed a lantern and taken the hook
+  - The last gap can't be jumped without light: 0 of 210 tries
+  - Questions for the playtest: is the fourth lantern a real choice? Can you see and hear why the last bridge went dark? Does the low roof look like something you can't jump? Do the nook and the pocket feel fair with thumbs?
+  - **Kept as it is and merged, 2026-12-27** (see the decision log). Not a playtest pass: round 1 hasn't been playtested, so its questions above are still open
+- [ ] Course 2, Low Roof. **Next up** (Randall, 2026-12-27). Build its new skip in the piece gym first
   - **The half-press:** a 6-tile gap, far side 1 tile lower, under a roof 4 tiles above the near side that ends 2 tiles past the gap. The hook goes underneath, with its floor 5 tiles below the far side
   - Tried 2026-12-26 with the real player in a throwaway scene: 3.56 s against 4.44 s through the hook, so it saves 0.88 s. Holding jump 10 to 11 steps (about 0.17 s) works best. A tap always falls short. A full press works only from the last 3 take-off steps
   - Simulated shaky timing, take-off and hold both: it lands 95% of the time at 20 ms off, 70% at 35 ms and 50% at 50 ms. Rough numbers, not people
@@ -69,10 +82,14 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
 - [ ] The switchback and the crumble, built and timed as pieces
 - [ ] Course 3, Bridge. Its old skip saves no time either, so it needs a new one, tested as a piece
 - [ ] Course 4, the finished Fork. Its big gap uses Ledge's shape, with a tier at stake
+- [ ] Splits, and the fade between courses that shows how far ahead of or behind your best you are. Not started. It was part of the rough Fork's item, and now has to be in before the courses are joined into one run
 - [ ] With the courses joined into one run: does anyone pick the light? Then Randall picks the twist
 
 ## For later sittings
 - Try the game on a real iPhone before the student playtest
+- If "crossing a bridge spends your light" passes on the Fork: Ledge's bridge gets the same look and sound as you cross. Its times don't change, because nothing after it needs light
+- If the safe line turns out too costly on the Fork, try these before going back to three lanterns: a slower middle tier, then a cheaper fourth lantern
+- Before the splits get built: decide what the fade between courses compares with, and what it shows on a first run
 - Prototype 4 starts after the student playtest. Students play v0.5
 - Ask at the v0.5 playtest: do the medal times feel fair?
 - Tune and juice: more punch for the bridge opening, landing the long jump and a new best
@@ -95,6 +112,7 @@ A skip passes if it saves at least 0.5 s against the way around it. A tier passe
 | --- | --- | --- |
 | Screen fill | 1 | **Keep**, 2026-12-22 |
 | Ledge's wide gap | 2 | **Keep**, 2026-12-25 |
+| The rough Fork's choice at the gap | 1 | **Keep** as it is, 2026-12-27, without a playtest of round 1. No more rounds before students play, unless something is broken |
 
 ## Passed gates
 - **Phase 2, Core slice:** Ledge passed by Randall 2026-12-25, with the twist pick moved later

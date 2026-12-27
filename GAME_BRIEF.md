@@ -37,7 +37,7 @@ Run and jump through a dark cave. Every course teaches one trick, and its shortc
 | 1. Ledge | Running jump: a wide gap you only clear at full speed | A wider gap near the end: jump it, light a bridge over it (trial), or take the hook underneath |
 | 2. Low Roof | Short hop: a rock ceiling with a hanging entrance lip over a gap. Hold jump too long and you clip the lip, kill your momentum, and drop to the slow floor below. No spikes, no new hazard | A running jump straight into a low tunnel of short hops |
 | 3. Bridge | Crumbling tiles: keep moving | A crumbling bridge you enter with a running jump, with a low rock mid-bridge to short-hop under |
-| 4. The Fork | All three, back to back | The whole top route. Its big gap uses Ledge's shape, with a tier at stake |
+| 4. The Fork | All three, back to back | The whole top route. Its big gap is as wide as Ledge's, with a tier at stake and no hook underneath |
 
 Each shortcut chains the new trick with the earlier ones, so the Fork isn't a jump from single tricks to a triple combo (the Lantern Drift L2/L3 trap).
 
@@ -47,16 +47,18 @@ Design rule from Echo: **depth comes from many small choices of line, not one bi
 2. **One visible skip per course.** You can see it from the top route, but it's hard to land (for example, a full-speed, edge-perfect, full-hold long jump over a whole section). Knowing it spreads, but doing it doesn't. Each skip gets tuned so it doesn't break the medal times.
 3. **Three tiers on the Fork.** Top (fast, risky), middle (a couple of seconds slower, forgiving), bottom (safe). A miss drops you one tier, so failure is graded. The best route depends on how consistent you are.
 
+**The Fork is many small decisions, not one** (Randall, 2026-12-26). Four lanterns each ask for a lesson from an earlier course, and any three light the bridge over the big gap: one high over the first gap, one in a nook you turn back for, one past the low rock on the crumbling bridge, and one in a pocket between two rocks.
+
 **Before painting any course, check that the obvious first move isn't the best one.**
 
 The first drawings and beat sheets are out of date: their slow spots and skips saved no time, so don't build from their coordinates. Each course gets painted from pieces timed in the gym.
 
-**Times.** Ledge is measured: 9.03 s with the long jump, 9.10 s with the light, 9.87 s through the hook. Everything else is a target until it's built and timed (Randall, 2026-12-21): Low Roof and Bridge about 8 to 12 s each, and on the Fork, the top about 13.5 s landing the big gap, the light about 0.5 s slower, the hook about 1.5 s slower, the middle tier about 3 s slower and the bottom about 8 s slower (one switchback). Run length is an outcome, not a target.
+**Times.** Ledge is measured: 9.03 s with the long jump, 9.10 s with the light, 9.87 s through the hook. Everything else is a target until it's built and timed (Randall, 2026-12-21): Low Roof and Bridge about 8 to 12 s each, and on the Fork, the top about 13.5 s landing the big gap, the light about 0.5 s slower, the middle tier about 3 s slower and the bottom about 8 s slower (one switchback). The rough Fork is timed: 13.70 s with the long jump, 14.17 s with the light at its cheapest, and 16.88 s after a fall. Run length is an outcome, not a target.
 
 ## Measuring stick (Randall 2026-12-18, measured in the game 2026-12-22)
 Everything in tiles (16 px) and seconds. Tuning can change these, but course sizes are always chosen relative to the jump, so a jump change resizes gaps by the same math.
 
-**View:** at least 36 × 18 tiles, scaled to fill the whole screen with no borders (Randall, 2026-12-22). Wider screens show more behind you, and taller ones show more above and below. The runner is about 1 × 1.5 tiles. The camera keeps you about 6 tiles above the bottom of the screen (12 tiles visible above you) and shows about 24 tiles ahead while running (about 2.7 s of warning at top speed).
+**View:** at least 36 × 18 tiles, scaled to fill the whole screen with no borders (Randall, 2026-12-22). Wider screens show more behind you, and taller ones show more above and below. The runner is about 1 × 1.5 tiles. The camera keeps you about 6 tiles above the bottom of the screen (12 tiles visible above you), or 8 on the Fork, so the middle tier shows from the top, and shows about 24 tiles ahead while running (about 2.7 s of warning at top speed).
 
 **Moving:** top speed 9 tiles/s, reached in about 0.3 s (ground acceleration ~30 tiles/s²). Air acceleration about half that (~15 tiles/s²), so a standing jump drifts only ~4 tiles and fails a 5-tile gap. Jump tuned for 3.5 tiles high and 0.4 s to the top (gravity = 2 × height ÷ time² ≈ 44 tiles/s²; falling is 1.5× heavier). Short hop = jump released early (velocity halved). Coyote time and jump buffer 0.1 s each (6 fixed steps). Runner hitbox: 0.75 × 1.5 tiles (12 × 24 px), locked in the piece gym (2026-12-22).
 
@@ -73,7 +75,7 @@ Everything in tiles (16 px) and seconds. Tuning can change these, but course siz
 | Running-jump gap | 5 tiles | Needs about 64% of top speed; a standing jump fails |
 | Visible skip | Sized by take-off window, ~7 to 8 tiles | Ledge's is 8 tiles with the far side 1 lower, about 0.07 s. The Fork uses the same gap, so it's harder because a miss costs a tier, not because the window is tighter. It only counts as a skip if it cuts out distance or a stop |
 | Low tunnel | 3 tiles tall | A short hop fits; a full jump bonks |
-| Gap between tiers | 4 tiles | Higher than a full jump, so a miss is a one-way drop. All three Fork tiers fit on screen |
+| Gap between tiers | 4 tiles or more, 6 on the rough Fork | Higher than a full jump, so a miss is a one-way drop. 6 leaves room to pass under the pit. You can always see the tier below you |
 | Course length | Ledge is 80 tiles; the others ~70 to 100, and the Fork's top ~120 | From the 8 to 12 s courses and the ~13.5 s fast Fork |
 
 **Time rules (2026-12-20, from checking the outside review):** time = horizontal distance ÷ speed, and jumping doesn't slow you down. So:
@@ -115,7 +117,7 @@ Plain versions in this prototype. Prototype 4 polishes them.
 - **Win:** reach the end of the Fork. Everyone who keeps going gets there.
 - **Lose the race:** miss your best or a classmate's.
 - **A miss:** you fall to the safe route below. There's no death and no restart, only lost time (the same rule as Echo's catch).
-- **Fork route label** (everyone starts on the top tier): **Fast** = finished on the top tier; **Tried the top** = got past the tunnel entrance (lantern 3) before dropping; otherwise **Middle** or **Safe** by the tier you finished on. Checked in that order, so Tried the top beats Middle.
+- **Fork route label** (everyone starts on the top tier): **Fast** = finished on the top tier; **Tried the top** = got past the tunnel entrance before dropping, which is a fixed spot on the course and not a lantern; otherwise **Middle** or **Safe** by the lowest tier you landed on. Losing a tier is remembered when you land on it, so the drop to the shared finish never counts. Checked in that order, so Tried the top beats Middle.
 - **Course bests save right away** (Randall, 2026-12-22): finishing a course saves its best, even if you quit the run later. A blown course still leaves the next one to chase.
 - **Restart:** one button restarts the whole run. Practicing one course alone comes with course select in prototype 4.
 
@@ -166,7 +168,7 @@ That's all seven. Anything new goes to the parking lot.
 2. **The player in one test room:** running, jumping and animation. Check touch hold-to-jump (short hop vs. full jump) on Android and iPhone before painting Course 1. Stop and rethink if jumping doesn't feel good. Then the piece gym: build each slow spot and skip once, time it, and keep only pieces that pass the time rules.
 3. **Course 1 painted with tiles,** with the camera following.
 4. **`CourseData`, medals, splits, ahead or behind between courses, and the end screen.**
-5. **A rough Fork in plain blocks** (Randall, 2026-12-26): the top route, the big gap with its three ways across, and a middle tier to land on. It tests the choice at the gap, and gets repainted later.
+5. **A rough Fork in plain blocks** (Randall, 2026-12-26): the top route, the big gap to jump or light, and a middle tier to land on. It tests the choice at the gap, and gets repainted later.
 6. **Course 2, then the switchback and crumble pieces, then Course 3, then the finished Fork.**
 7. **No student playtests over the holiday break** (Randall, 2026-12-18). Randall's own playtests pass the gates. The students' first look is v0.5 after the break, and that session answers the Question. Prototype 4 comes after it, with their feedback (Randall, 2026-12-26). Without a student baseline before Phase 3, Randall's own times on each course are the "before" numbers.
 
@@ -211,6 +213,7 @@ That's all seven. Anything new goes to the parking lot.
 - 2026-12-18 (early feedback on this Brief): the "light to light" look, adopted the same day (see The look).
 - 2026-12-21: twist candidate, the Echo ghost per course (position plus animation, showing your best run's route). Was Feature 7's default until the twist was reopened.
 - 2026-12-25: twist candidate, your light opens the way. Each lantern grows your light, and enough of it turns a bridge solid. On trial in Ledge.
+- 2026-12-27: for a future game, your light is your speed. Each lantern makes you run faster, and a fall costs you some of it. Tried only with a scripted runner on a copy of Ledge, at 0.5 tiles/s per lantern: taking every lantern always won, and the wide gap got much easier. So it needs courses designed around it from the start.
 
 Carried over from Echo:
 - 2026-12-15: build the web export in GitHub Actions and deploy to Vercel on merge

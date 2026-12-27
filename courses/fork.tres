@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CourseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/course_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "The Fork"
+scene = "res://scenes/courses/fork.tscn"
+trick = "All three, back to back"
+version = 2
+gold = 14.4
+silver = 15.6
+bronze = 16.9
