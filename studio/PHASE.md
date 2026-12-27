@@ -89,7 +89,7 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
   - Questions for the playtest: do the two dips teach the short hop with no text? Do you want another run after a clean one?
   - Playtest 2026-12-27, on touch: 9.48 s and gold on run 27, which was 0.80 s better than the best before it and ties the scripted runner's clean run. It took quite a few attempts, and all five lanterns lit. Trying to light every one in a single run is what kept it going. There are no choices to make: it's mostly timing and focus, building to a perfect run. **Pass for now, 2026-12-27.** Randall may see it differently once all the courses are in
   - Left for the look-and-sound pass: painting it with tiles
-- [ ] The switchback and the crumble, built and timed as pieces, one at a time:
+- [x] The switchback and the crumble, built and timed as pieces, one at a time:
   - [x] **The switchback:** a way out of a missed gap that runs right, back left along a shelf, then right again
     - Built in the piece gym 2026-12-27, as piece 5. The gym now opens on it. It hangs under a 7-tile gap, with a 3-tile hole after it where the way out comes up
     - Timed by a scripted runner (`tests/piece_check.tscn -- back`): 4.00 s over the gap, 6.04 s around it at best, so a miss costs about 2 s. That's twice the hook. Each of the two jumps out has a window of about 0.33 s, nearly as easy as a 5-tile gap
@@ -97,12 +97,13 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
     - Question for the playtest: does the way back feel like a fair price, or a chore?
     - Playtest 2026-12-27: it seems fair, but it needs a whole course around it for an honest verdict. So ask again once it's in Bridge. **Pass for now, 2026-12-27**
     - Fixed 2026-12-27: the second lantern lit through the ceiling while you were still climbing out. It now lights only once you're on top
-  - [ ] **The crumble:** a floor where each tile falls 0.35 s after you touch it
+  - [x] **The crumble:** a floor where each tile falls 0.35 s after you touch it
     - Built in the piece gym 2026-12-27, as piece 6. The gym now opens on it. A 5-tile gap onto five crumbling tiles, a 4-tile hole under a low rock, five more tiles, then solid ground. It's the Bridge shortcut from the Brief in small: a running jump in, then a short hop
     - A miss puts you back at the run-up. There's no way out underneath yet, because in Bridge that's the switchback's job
     - Timed by a scripted runner (`tests/piece_check.tscn -- crumble`): 3.11 s across, the same as flat ground. The hop has a window of 0.16 s with a short press and 0.07 s with a full one. Let go of the stick for more than about 0.23 s and you fall
     - Question for the playtest: does the floor make you hurry, or does it feel like decoration?
-- [ ] Course 3, Bridge. Its old skip saves no time either, so it needs a new one, tested as a piece
+    - Playtest 2026-12-27: the tiles definitely make you hurry, and should spice up any level they're in. **Pass, 2026-12-27**
+- [ ] **Next up:** Course 3, Bridge. Its old skip saves no time either, so it needs a new one, tested as a piece
 - [ ] Course 4, the finished Fork. Its big gap uses Ledge's shape, with a tier at stake
 - [ ] Splits, and the fade between courses that shows how far ahead of or behind your best you are. Not started. It was part of the rough Fork's item, and now has to be in before the courses are joined into one run
 - [ ] With the courses joined into one run: does anyone pick the light? Then Randall picks the twist
@@ -131,7 +132,7 @@ A skip passes if it saves at least 0.5 s against the way around it. A tier passe
 | The pit (5 wide, 3 deep, under a low roof) | Dropping through costs 0.33 s at best. Jumping clean over it has a 0.11 s window. 4 wide is too easy to clear, and 6 wide costs nothing | Yes, passed as part of Ledge |
 | The half-press (6 tiles, 1 down, under a roof 4 up), then a 5-tile gap | Saves 0.97 s against the best way out underneath. Take-off window 0.12 s with the right hold, 0.05 s with a full press | Yes on time. Randall: more a skill than a guess |
 | The switchback (under a 7-tile gap, shelf 6 tiles long) | 6.04 s at best, against 4.00 s for the gap | Yes on time. Randall: seems fair, but judge it in a course |
-| The crumble (5-tile gap, 5 tiles, 4-tile hole under a rock 3 up, 5 tiles) | Costs nothing if you keep running. Hop window 0.16 s with a short press, 0.07 s with a full one | Not playtested yet |
+| The crumble (5-tile gap, 5 tiles, 4-tile hole under a rock 3 up, 5 tiles) | Costs nothing if you keep running. Hop window 0.16 s with a short press, 0.07 s with a full one | Yes. Randall: definitely makes you hurry |
 
 ## Tune rounds (2 per target, then keep / cut / park)
 | Target | Rounds used | Status |

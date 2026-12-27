@@ -4,6 +4,7 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-27 | The crumbling tiles pass. They're a definite go for Bridge | They make you hurry, and they'd spice up any level they're in | Randall |
 | 2026-12-27 | The switchback passes for now. It gets its real verdict once it's in a course | It seems fair, but a piece on its own doesn't show what a miss costs you in a whole run | Randall |
 | 2026-12-27 | Low Roof passes for now, as it is. It may get another look once all the courses are in | It has no choice of route, but chasing all five lanterns in one run made it worth many tries. The full run will show more than one course can | Randall |
 | 2026-12-27 | Each new piece gets a private preview link, so Randall can try it on a phone before it goes into a course | It worked well for the half-press, and it means a playtest doesn't have to wait for the PC | Randall |
