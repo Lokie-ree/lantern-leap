@@ -4,6 +4,10 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-26 | The rough Fork's big gap has no hook: jump it, light it, or fall to the middle. This changes the 2026-12-25 "three ways across" for the Fork only, and Ledge keeps its hook | On the real player, a missed jump lands in the hook, so a hook and a lost tier can't both be the price of a miss. Watch whether the straight drop feels unfair to someone coming from Ledge | Randall |
+| 2026-12-26 | The Fork is the final boss, with many small decisions built on earlier lessons. Four lanterns, and any three light the bridge | One big choice at the gap wasn't enough. With any two, the light would have been nearly free | Randall |
+| 2026-12-26 | "Tried the top" is a fixed spot just past the tunnel entrance, not a lantern, and a lost tier is remembered when you land on it | The v0.5 Question is counted from this label. Lanterns move, and every route shares one finish floor | Randall |
+| 2026-12-26 | The rough Fork only has to answer whether the choice at the gap is real. No tuning toward perfect numbers before Low Roof and Bridge exist | Without the crumble and the two courses before it, the light and the jump aren't under full pressure yet | Randall |
 | 2026-12-26 | The title passes on a phone, and the fade with ahead or behind moves to the rough Fork's list | The fade needs a second course to go to | Randall |
 | 2026-12-26 | On a touch screen, the first tap on the title only turns on sound and full screen. Starting the level takes its own tap | One tap doing all three at once felt wrong on a phone | Randall |
 | 2026-12-26 | The plain title and end screens stay for now, and get polish later | They work, but look very plain | Randall |

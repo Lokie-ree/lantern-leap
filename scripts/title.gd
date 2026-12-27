@@ -10,6 +10,9 @@ extends Control
 ## new one starts fresh. Autoloads such as Run sit outside the scenes, so they carry on.
 
 const FIRST: CourseData = preload("res://courses/ledge.tres")
+## The rough Fork, until the courses are joined. Open the page with #fork at the end of its address, or
+## start the game with "-- fork", to begin there instead.
+const FORK: CourseData = preload("res://courses/fork.tres")
 
 ## Seconds the lantern takes to light. Presses don't count until it's done.
 @export var light_time: float = 0.5
@@ -28,6 +31,7 @@ var _busy: bool = false
 ## 0 is dark, 1 is fully lit.
 var _lit: float = 0.0
 
+@onready var _course: CourseData = FORK if _wants_fork() else FIRST
 @onready var _lantern: Control = %Lantern
 @onready var _best: Label = %Best
 @onready var _begin: Label = %Begin
@@ -37,7 +41,7 @@ func _ready() -> void:
 	# The Touch autoload looks for this group: on the title, a tap anywhere counts.
 	add_to_group("tap_anywhere")
 	_lantern.draw.connect(_draw_lantern)
-	var best: int = Run.best(FIRST, false)
+	var best: int = Run.best(_course, false)
 	_best.visible = best != -1
 	if best != -1:
 		_best.text = "best %.2f" % (best / float(Engine.physics_ticks_per_second))
@@ -80,10 +84,16 @@ func _show_prompt() -> void:
 		_begin.text = "tap to begin" if DisplayServer.is_touchscreen_available() else "press jump to begin"
 
 
+func _wants_fork() -> bool:
+	if OS.has_feature("web"):
+		return str(JavaScriptBridge.eval("window.location.hash", true)) == "#fork"
+	return "fork" in OS.get_cmdline_user_args()
+
+
 func _open_first_course() -> void:
 	# The press that got you here isn't part of the run.
 	Run.reset()
-	get_tree().change_scene_to_file(FIRST.scene)
+	get_tree().change_scene_to_file(_course.scene)
 
 
 func _set_lit(amount: float) -> void:
