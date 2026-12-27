@@ -90,14 +90,14 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
   - Playtest 2026-12-27, on touch: 9.48 s and gold on run 27, which was 0.80 s better than the best before it and ties the scripted runner's clean run. It took quite a few attempts, and all five lanterns lit. Trying to light every one in a single run is what kept it going. There are no choices to make: it's mostly timing and focus, building to a perfect run. **Pass for now, 2026-12-27.** Randall may see it differently once all the courses are in
   - Left for the look-and-sound pass: painting it with tiles
 - [ ] The switchback and the crumble, built and timed as pieces, one at a time:
-  - [ ] **The switchback:** a way out of a missed gap that runs right, back left along a shelf, then right again
+  - [x] **The switchback:** a way out of a missed gap that runs right, back left along a shelf, then right again
     - Built in the piece gym 2026-12-27, as piece 5. The gym now opens on it. It hangs under a 7-tile gap, with a 3-tile hole after it where the way out comes up
     - Timed by a scripted runner (`tests/piece_check.tscn -- back`): 4.00 s over the gap, 6.04 s around it at best, so a miss costs about 2 s. That's twice the hook. Each of the two jumps out has a window of about 0.33 s, nearly as easy as a 5-tile gap
     - The shelf is 6 tiles. Each extra tile should add about 0.22 s, because you run it twice, so the Fork's bottom tier can use a longer one. That's worked out, not timed
     - Question for the playtest: does the way back feel like a fair price, or a chore?
-    - Playtest 2026-12-27: it seems fair, but it needs a whole course around it for an honest verdict. So ask again once it's in Bridge
+    - Playtest 2026-12-27: it seems fair, but it needs a whole course around it for an honest verdict. So ask again once it's in Bridge. **Pass for now, 2026-12-27**
     - Fixed 2026-12-27: the second lantern lit through the ceiling while you were still climbing out. It now lights only once you're on top
-  - [ ] **The crumble.** Next, once the switchback passes
+  - [ ] **The crumble. Next up**
 - [ ] Course 3, Bridge. Its old skip saves no time either, so it needs a new one, tested as a piece
 - [ ] Course 4, the finished Fork. Its big gap uses Ledge's shape, with a tier at stake
 - [ ] Splits, and the fade between courses that shows how far ahead of or behind your best you are. Not started. It was part of the rough Fork's item, and now has to be in before the courses are joined into one run
