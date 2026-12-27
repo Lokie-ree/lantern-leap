@@ -213,6 +213,7 @@ That's all seven. Anything new goes to the parking lot.
 - 2026-12-18 (early feedback on this Brief): the "light to light" look, adopted the same day (see The look).
 - 2026-12-21: twist candidate, the Echo ghost per course (position plus animation, showing your best run's route). Was Feature 7's default until the twist was reopened.
 - 2026-12-25: twist candidate, your light opens the way. Each lantern grows your light, and enough of it turns a bridge solid. On trial in Ledge.
+- 2026-12-27: for a future game, your light is your speed. Each lantern makes you run faster, and a fall costs you some of it. Tried only with a scripted runner on a copy of Ledge, at 0.5 tiles/s per lantern: taking every lantern always won, and the wide gap got much easier. So it needs courses designed around it from the start.
 
 Carried over from Echo:
 - 2026-12-15: build the web export in GitHub Actions and deploy to Vercel on merge
