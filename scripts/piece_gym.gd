@@ -1,6 +1,9 @@
 extends Node2D
 ## Every piece in a row, each with its own clock. Restart takes you back to the last piece you
-## started, and running off the end brings you back to the first one.
+## started, and running off the end brings you back to the one the gym opens on.
+
+## The piece the gym opens on, counted from 1. Set it to the one you're trying out.
+@export var first: int = 1
 
 @onready var _player: Player = $Player
 @onready var _camera: FollowCamera = $Camera
@@ -20,7 +23,7 @@ var _was_dark: bool = false
 
 
 func _ready() -> void:
-	_go_to(0)
+	_go_to(first - 1)
 
 
 func _physics_process(_delta: float) -> void:
@@ -50,7 +53,7 @@ func _physics_process(_delta: float) -> void:
 		return
 	var last: Piece = _piece(_pieces.size() - 1)
 	if last.tiles_in(x) > last.length + 6.0:
-		_go_to(0)
+		_go_to(first - 1)
 		return
 	_before_x = x
 

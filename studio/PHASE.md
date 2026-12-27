@@ -78,6 +78,7 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
   - Tried 2026-12-26 with the real player in a throwaway scene: 3.56 s against 4.44 s through the hook, so it saves 0.88 s. Holding jump 10 to 11 steps (about 0.17 s) works best. A tap always falls short. A full press works only from the last 3 take-off steps
   - Simulated shaky timing, take-off and hold both: it lands 95% of the time at 20 ms off, 70% at 35 ms and 50% at 50 ms. Rough numbers, not people
   - If it's too easy, make the far side level: a full press never works, and it lands 39% at 35 ms
+  - Built in the piece gym 2026-12-27, as piece 4. The gym now opens on it. Timed by a scripted runner (`tests/piece_check.tscn -- half`): 3.56 s, against 4.53 s for the best way out underneath. Holding jump 10 steps (0.17 s) gives a 0.12 s take-off window, a full press gives 0.05 s, and a tap never makes it
   - Question for the playtest: does the hold feel like a skill or a guess?
 - [ ] The switchback and the crumble, built and timed as pieces
 - [ ] Course 3, Bridge. Its old skip saves no time either, so it needs a new one, tested as a piece
@@ -106,6 +107,7 @@ A skip passes if it saves at least 0.5 s against the way around it. A tier passe
 | The skip (7 tiles), then a 5-tile gap | Saves 0.98 s against the best hook found. Take-off window 0.13 s | Yes. Randall: very difficult, as it should be |
 | The hook (under the skip) | 4.53 s at best, against 3.56 s for the skip | Yes. Randall: not a chore |
 | The pit (5 wide, 3 deep, under a low roof) | Dropping through costs 0.33 s at best. Jumping clean over it has a 0.11 s window. 4 wide is too easy to clear, and 6 wide costs nothing | Yes, passed as part of Ledge |
+| The half-press (6 tiles, 1 down, under a roof 4 up), then a 5-tile gap | Saves 0.97 s against the best way out underneath. Take-off window 0.12 s with the right hold, 0.05 s with a full press | On time, yes. Not playtested yet |
 
 ## Tune rounds (2 per target, then keep / cut / park)
 | Target | Rounds used | Status |

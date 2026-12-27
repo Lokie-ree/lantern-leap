@@ -3,7 +3,7 @@ extends Node2D
 ## or the player:
 ## "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/piece_check.tscn
 ## It loads the same piece scenes you play, so what gets timed is what gets played.
-## To time one piece, add "-- gap", "-- lip", "-- hook" or "-- pit" to the end.
+## To time one piece, add "-- gap", "-- lip", "-- hook", "-- half" or "-- pit" to the end.
 
 const TILE: float = 16.0
 const STEPS_PER_SECOND: float = 60.0
@@ -40,6 +40,8 @@ func _ready() -> void:
 		await _check_lip()
 	if only.is_empty() or "hook" in only:
 		await _check_skip_and_hook()
+	if only.is_empty() or "half" in only:
+		await _check_half_press()
 	if only.is_empty() or "pit" in only:
 		await _check_pit()
 	print("PIECE CHECK ", "FAILED" if _failed else "PASSED")
@@ -77,14 +79,7 @@ func _check_skip_and_hook() -> void:
 	var skip: float = _fastest(good)
 	var mashed: Try = await _mash()
 	_check("Hook: holding right and mashing jump doesn't get you out", not mashed.made_it())
-	var hooks: Array[float] = []
-	for turn: float in [19.0, 19.5, 20.0, 20.5, 21.0, 21.5]:
-		for wait: int in [0, 3, 6, 9, 12, 15]:
-			for run: int in [0, 3, 6]:
-				var one: Try = await _hook(turn, wait, run)
-				if one.made_it():
-					hooks.append(one.seconds)
-	hooks.sort()
+	var hooks: Array[float] = await _hooks()
 	_check("Hook: there's a way out", not hooks.is_empty())
 	if hooks.is_empty():
 		return
@@ -93,6 +88,25 @@ func _check_skip_and_hook() -> void:
 	print("Skip saves %.2f s against a perfect hook" % (hooks[0] - skip))
 	_check("Skip: saves 0.5 s or more", hooks[0] - skip >= 0.5)
 	_check("Skip: the window is near 0.14 s", absf(window - 0.14) <= 0.03)
+
+
+## Too short falls in, too long hits the roof. Somewhere between is the skip.
+func _check_half_press() -> void:
+	_load_piece("half_press")
+	var good: Array[Try] = []
+	var windows: Dictionary[int, float] = {}
+	for hold: int in [1, 4, 6, 8, 9, 10, 11, 12, 13, 14, 16, 20, FULL_HOLD]:
+		windows[hold] = await _window(func(late: int, nudge: float) -> Try: return await _edge_jumps([4.0, 18.0], [late, -3], hold, nudge, FULL_HOLD), -20, good, true)
+		print("Half-press: hold jump %s, take-off window %.2f s" % ["all the way" if hold == FULL_HOLD else "%.2f s" % (hold / STEPS_PER_SECOND), windows[hold]])
+	var skip: float = _fastest(good)
+	var hooks: Array[float] = await _hooks()
+	_check("Half-press: there's a way out underneath", not hooks.is_empty())
+	if hooks.is_empty():
+		return
+	print("Half-press: %.2f s, flat ground %.2f s. Underneath: %.2f s at best, %.2f s typical" % [skip, _flat(), hooks[0], hooks[hooks.size() / 2]])
+	_check("Half-press: a tap falls short", windows[1] == 0.0)
+	_check("Half-press: half a press beats a full one", windows[10] >= 2.0 * windows[FULL_HOLD])
+	_check("Half-press: saves 0.5 s or more", hooks[0] - skip >= 0.5)
 
 
 func _check_pit() -> void:
@@ -113,7 +127,8 @@ func _check_pit() -> void:
 # --- Ways of playing -------------------------------------------------------------------------
 
 ## Holds right and jumps at each edge. "late" is how many steps after the last step on the floor.
-func _edge_jumps(edges: Array, late: Array, hold: int, nudge: float) -> Try:
+## "hold" is for the first jump. "then_hold" is for the ones after it, if they're different.
+func _edge_jumps(edges: Array, late: Array, hold: int, nudge: float, then_hold: int = -1) -> Try:
 	var per_step: float = _player.top_speed / STEPS_PER_SECOND
 	var next: Array[int] = [0]  # arrays are shared with the function below, plain numbers aren't
 	var held: Array[int] = [0]
@@ -127,7 +142,7 @@ func _edge_jumps(edges: Array, late: Array, hold: int, nudge: float) -> Try:
 		if at < edges.size() and _x() - HALF_WIDTH + per_step >= float(edges[at]) + int(late[at]) * per_step:
 			Input.action_release("jump")
 			Input.action_press("jump")
-			held[0] = hold
+			held[0] = hold if at == 0 or then_hold < 0 else then_hold
 			next[0] += 1)
 
 
@@ -140,6 +155,19 @@ func _mash() -> Try:
 			Input.action_press("jump")
 		elif step[0] % 30 == 1:
 			Input.action_release("jump"))
+
+
+## Every way out of the hook a scripted runner finds, fastest first.
+func _hooks() -> Array[float]:
+	var found: Array[float] = []
+	for turn: float in [19.0, 19.5, 20.0, 20.5, 21.0, 21.5]:
+		for wait: int in [0, 3, 6, 9, 12, 15]:
+			for run: int in [0, 3, 6]:
+				var one: Try = await _hook(turn, wait, run)
+				if one.made_it():
+					found.append(one.seconds)
+	found.sort()
+	return found
 
 
 ## Drops into the pit, turns back left at "turn", jumps onto the shelf, then jumps right over the wall.
