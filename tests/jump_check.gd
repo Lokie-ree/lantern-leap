@@ -37,6 +37,7 @@ func _ready() -> void:
 	_check("A standing jump fails a 5-tile gap", await _standing_gap() < 5.0)
 	_check("A jump pressed 6 steps early still fires", await _buffered(6))
 	_check("A jump pressed 8 steps early doesn't", not await _buffered(8))
+	_check("A jump pressed just before a restart stays in the old run", not await _hops_after_restart())
 
 	print("JUMP CHECK ", "FAILED" if _failed else "PASSED")
 	get_tree().quit(1 if _failed else 0)
@@ -141,6 +142,24 @@ func _front_edge_at_floor_height() -> float:
 	# The feet passed floor height partway through this step, so find where.
 	var part: float = inverse_lerp(before.y, _player.position.y, -12.0)
 	return (lerpf(before.x, _player.position.x, part) + HALF_WIDTH) / TILE
+
+
+## Presses jump again in the air, then gets put back at the start. Did the runner hop there?
+func _hops_after_restart() -> bool:
+	await _spawn(-20)
+	Input.action_press("jump")
+	for i: int in 15:
+		await _step()
+	Input.action_release("jump")
+	Input.action_press("jump")
+	for i: int in 2:
+		await _step()
+	_player.place(Vector2(-30 * TILE, -12.0))
+	for i: int in 10:
+		await _step()
+		if _player.velocity.y < 0.0:
+			return true
+	return false
 
 
 ## Presses jump again some steps before landing. Did a second jump come out?
