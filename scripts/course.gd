@@ -6,12 +6,20 @@ extends Node2D
 
 const TILE: float = 16.0
 
+## Which way you went, on a course with tiers. The bottom tier's "Safe" comes with the finished Fork.
+enum Route { NONE, MIDDLE, TRIED_THE_TOP, FAST }
+
 ## This course's name, trick and medal times, from courses/.
 @export var data: CourseData
 ## The finish post, in tiles.
 @export var finish: int = 80:
 	set(value):
 		finish = value
+		queue_redraw()
+## How many tiles below the start the finish line's floor is.
+@export var finish_floor: int = 0:
+	set(value):
+		finish_floor = value
 		queue_redraw()
 ## The skip's gap, from edge to edge in tiles. Landing it plays its own chord.
 @export var skip: Vector2 = Vector2.ZERO
@@ -24,12 +32,22 @@ const TILE: float = 16.0
 ## Land this many tiles below the top route and it's a miss. Stepping off a rock or onto the shelf isn't.
 @export var miss_depth: float = 3.0
 
+@export_group("Tiers (tiles, 0 for a course without them)")
+## Get this far along the top and you've tried the top, whatever happens next. It's a spot on the course,
+## not a lantern, so moving lanterns around never changes what the label means.
+@export var tunnel_in: float = 0.0
+## Where the top tier ends. The drop to the finish after it is part of the route, not a fall.
+@export var top_ends: float = 0.0
+
 ## Fixed steps since your first move.
 var steps: int = 0
 var running: bool = false
 var finished: bool = false
 ## What this run earned. NONE until you reach the finish post.
 var medal: CourseData.Medal = CourseData.Medal.NONE
+## Both stay true for the rest of the run, so where you are at the finish can't change your route.
+var _past_tunnel: bool = false
+var _lost_top: bool = false
 ## True if the dark switch was flipped mid-run. Such a run sets no best.
 var _mixed: bool = false
 var _was_dark: bool = false
@@ -45,6 +63,7 @@ var _tune: Array[Lantern] = []
 ## Only courses with a bridge of light have one.
 @onready var _bridge: LightBridge = get_node_or_null("Bridge") as LightBridge
 @onready var _start: Vector2 = _player.position
+@onready var _miss_drop: float = _player.miss_drop
 
 
 func _ready() -> void:
@@ -72,11 +91,38 @@ func _physics_process(_delta: float) -> void:
 		Run.begin()
 	if running:
 		steps += 1
+		_follow_route()
 		if _player.position.x >= finish * TILE:
 			running = false
 			finished = true
 			_finish()
 	_show()
+
+
+func _follow_route() -> void:
+	if top_ends <= 0.0:
+		return
+	if not _lost_top and _player.position.x >= tunnel_in * TILE and _player.position.y < miss_depth * TILE:
+		_past_tunnel = true
+	# No falling whoosh on the way down to the finish: you haven't lost anything.
+	_player.miss_drop = INF if _past_the_top() else _miss_drop
+
+
+func _past_the_top() -> bool:
+	return top_ends > 0.0 and not _lost_top and _player.position.x >= top_ends * TILE
+
+
+## Your route so far. Checked in the Brief's order, so having tried the top beats the middle.
+func route() -> Route:
+	if top_ends <= 0.0:
+		return Route.NONE
+	if not _lost_top:
+		return Route.FAST
+	return Route.TRIED_THE_TOP if _past_tunnel else Route.MIDDLE
+
+
+static func route_name(way: Route) -> String:
+	return "" if way == Route.NONE else (Route.keys()[way] as String).capitalize().to_lower()
 
 
 func _write_tune() -> void:
@@ -94,7 +140,7 @@ func _finish() -> void:
 	var before: int = Run.best(data, _dark.on)
 	_player.hands_off = true
 	_hud.hide()
-	_end.show_run(data.title, seconds(), _in_seconds(before) if before != -1 else -1.0, not _mixed, medal)
+	_end.show_run(data.title, seconds(), _in_seconds(before) if before != -1 else -1.0, not _mixed, medal, route_name(route()))
 	var beaten: bool = not _mixed and Run.finish_course(data, _dark.on, steps)
 	Sfx.play("new_best" if beaten else "finish")
 	if not _tune.is_empty() and _tune.all(func(lantern: Lantern) -> bool: return lantern.lit):
@@ -103,7 +149,8 @@ func _finish() -> void:
 
 ## You landed the skip if you left the floor on one side of its gap and came down on the far side.
 func _on_landed(from: Vector2) -> void:
-	if from.y < miss_depth * TILE and _player.position.y > miss_depth * TILE:
+	if from.y < miss_depth * TILE and _player.position.y > miss_depth * TILE and not _past_the_top():
+		_lost_top = true
 		_set_light(_player.light - miss_cost)
 	if _bridge != null and _bridge.is_open:
 		return  # the bridge would have caught you, so it wasn't a gamble
@@ -133,6 +180,9 @@ func _restart() -> void:
 	finished = false
 	medal = CourseData.Medal.NONE
 	_mixed = false
+	_past_tunnel = false
+	_lost_top = false
+	_player.miss_drop = _miss_drop
 	Run.reset()
 	_end.hide()
 	_hud.show()
@@ -158,4 +208,4 @@ func _show() -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(finish * TILE - 1.0, -4.0 * TILE, 2.0, 4.0 * TILE), post_color)
+	draw_rect(Rect2(finish * TILE - 1.0, (finish_floor - 4.0) * TILE, 2.0, 4.0 * TILE), post_color)

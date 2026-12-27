@@ -24,6 +24,7 @@ var _steps: int = 0
 
 @onready var _total: Label = %Total
 @onready var _verdict: Label = %Verdict
+@onready var _route: Label = %Route
 @onready var _medal: Panel = %Medal
 @onready var _split: Label = %Split
 @onready var _run: Label = %RunLine
@@ -37,13 +38,15 @@ func _ready() -> void:
 
 
 ## "before" is the best you had when you started this run, or -1 for none. A run that doesn't count
-## (the dark switch was flipped partway) sets no best.
-func show_run(course: String, seconds: float, before: float, counts: bool, medal: CourseData.Medal) -> void:
+## (the dark switch was flipped partway) sets no best. "route" is empty on a course without tiers.
+func show_run(course: String, seconds: float, before: float, counts: bool, medal: CourseData.Medal, route: String = "") -> void:
 	_steps = 0
 	_total.text = "%.2f" % seconds
 	_verdict.text = _compare(seconds, before, counts)
 	var beaten: bool = counts and before >= 0.0 and seconds < before
 	_verdict.add_theme_color_override("font_color", new_best_color if beaten else quiet_color)
+	_route.text = route
+	_route.visible = route != ""
 	_split.text = "%s   %.2f" % [course, seconds]
 	_medal.visible = medal != CourseData.Medal.NONE
 	if _medal.visible:
