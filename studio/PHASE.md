@@ -73,15 +73,23 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
   - The last gap can't be jumped without light: 0 of 210 tries
   - Questions for the playtest: is the fourth lantern a real choice? Can you see and hear why the last bridge went dark? Does the low roof look like something you can't jump? Do the nook and the pocket feel fair with thumbs?
   - **Kept as it is and merged, 2026-12-27** (see the decision log). Not a playtest pass: round 1 hasn't been playtested, so its questions above are still open
-- [ ] Course 2, Low Roof. **Next up** (Randall, 2026-12-27). Build its new skip in the piece gym first
+- [x] Course 2, Low Roof, in plain blocks. **Pass for now, 2026-12-27.** Its new skip was built in the piece gym first
   - **The half-press:** a 6-tile gap, far side 1 tile lower, under a roof 4 tiles above the near side that ends 2 tiles past the gap. The hook goes underneath, with its floor 5 tiles below the far side
   - Tried 2026-12-26 with the real player in a throwaway scene: 3.56 s against 4.44 s through the hook, so it saves 0.88 s. Holding jump 10 to 11 steps (about 0.17 s) works best. A tap always falls short. A full press works only from the last 3 take-off steps
   - Simulated shaky timing, take-off and hold both: it lands 95% of the time at 20 ms off, 70% at 35 ms and 50% at 50 ms. Rough numbers, not people
   - If it's too easy, make the far side level: a full press never works, and it lands 39% at 35 ms
   - Built in the piece gym 2026-12-27, as piece 4. The gym now opens on it. Timed by a scripted runner (`tests/piece_check.tscn -- half`): 3.56 s, against 4.53 s for the best way out underneath. Holding jump 10 steps (0.17 s) gives a 0.12 s take-off window, a full press gives 0.05 s, and a tap never makes it
   - Question for the playtest: does the hold feel like a skill or a guess?
-  - Playtest 2026-12-27, from the phone preview link: it feels more like a skill than a guess. One player's view
-- [ ] The switchback and the crumble, built and timed as pieces
+  - Playtest 2026-12-27, from the phone preview link: it feels more like a skill than a guess. One player's view. **A go for now, 2026-12-27.** The real test is the whole course
+  - **The course**, round 1, built 2026-12-27 in plain blocks, and painted once it passes. 84 tiles: two shallow dips under a roof 3 tiles up (3 wide, then 4), the lip, a 4-tile hop inside the tunnel, the half-press, and an open 5-tile gap to finish
+  - Timed by a scripted runner (`tests/roof_check.tscn`): clean 9.48 s, missing the half-press 10.45 s, falling at the lip or in the tunnel 10.80 s, dropping into both dips and falling at the lip 11.58 s
+  - Under the 3-tile roof, a short hop gives a 0.17 s window at a 4-tile gap and a full press 0.07 s. At the lip, the window stays about 0.13 s but moves: hold longer and you have to leave earlier
+  - Starting medal times: gold 9.60 (clean), silver 10.50 (one miss, at the half-press), bronze 11.00 (a fall at the lip with no other mistakes)
+  - Weak spot: trying the half-press always beats dropping on purpose, because both cost the same if you miss. So the skill is in the holds, with no choice of route
+  - Questions for the playtest: do the two dips teach the short hop with no text? Do you want another run after a clean one?
+  - Playtest 2026-12-27, on touch: 9.48 s and gold on run 27, which was 0.80 s better than the best before it and ties the scripted runner's clean run. It took quite a few attempts, and all five lanterns lit. Trying to light every one in a single run is what kept it going. There are no choices to make: it's mostly timing and focus, building to a perfect run. **Pass for now, 2026-12-27.** Randall may see it differently once all the courses are in
+  - Left for the look-and-sound pass: painting it with tiles
+- [ ] The switchback and the crumble, built and timed as pieces. **Next up**
 - [ ] Course 3, Bridge. Its old skip saves no time either, so it needs a new one, tested as a piece
 - [ ] Course 4, the finished Fork. Its big gap uses Ledge's shape, with a tier at stake
 - [ ] Splits, and the fade between courses that shows how far ahead of or behind your best you are. Not started. It was part of the rough Fork's item, and now has to be in before the courses are joined into one run
@@ -96,6 +104,7 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
 - Ask at the v0.5 playtest: do the medal times feel fair?
 - Tune and juice: more punch for the bridge opening, landing the long jump and a new best
 - Tune and juice, if time permits: the title and end screens look very plain (Randall, 2026-12-26)
+- An idea for the polish list, not a decision: show how many lanterns you lit on the end screen (2026-12-27)
 - Once courses are linked, playtest builds count restarts and which course they happen in. If people keep restarting at the Fork, the choices are a cheaper miss, or a restart that goes back to the current course (that one changes the Brief)
 
 ## Piece gym results

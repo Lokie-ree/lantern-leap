@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CourseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/course_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Low Roof"
+scene = "res://scenes/courses/low_roof.tscn"
+trick = "Short hop"
+version = 1
+gold = 9.6
+silver = 10.5
+bronze = 11.0

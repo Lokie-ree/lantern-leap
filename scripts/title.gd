@@ -13,6 +13,8 @@ const FIRST: CourseData = preload("res://courses/ledge.tres")
 ## The rough Fork, until the courses are joined. Open the page with #fork at the end of its address, or
 ## start the game with "-- fork", to begin there instead.
 const FORK: CourseData = preload("res://courses/fork.tres")
+## The same for Low Roof, with #roof or "-- roof".
+const ROOF: CourseData = preload("res://courses/low_roof.tres")
 ## The piece gym, for trying a new piece on a phone. It opens the same way, with #gym or "-- gym".
 const GYM: String = "res://scenes/piece_gym.tscn"
 
@@ -33,7 +35,7 @@ var _busy: bool = false
 ## 0 is dark, 1 is fully lit.
 var _lit: float = 0.0
 
-@onready var _course: CourseData = FORK if _asked_for("fork") else FIRST
+@onready var _course: CourseData = FORK if _asked_for("fork") else ROOF if _asked_for("roof") else FIRST
 @onready var _to_gym: bool = _asked_for("gym")
 @onready var _lantern: Control = %Lantern
 @onready var _best: Label = %Best
