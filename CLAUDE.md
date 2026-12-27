@@ -31,7 +31,7 @@ Small 2D Godot run-and-jump racer, the last of the Lantern trilogy (Drift, Echo,
 - Change values in the scene or the Inspector. Change script defaults only when the new value should apply everywhere.
 
 ## Project conventions
-- Scripts live in `scripts/`, scenes in `scenes/`. The game starts in `scenes/title.tscn`, which opens the first course. Until the courses are joined, `#fork` at the end of the web address (or `-- fork` on the command line) opens the rough Fork instead. Each obstacle is its own scene in `scenes/pieces/`, playable in `scenes/piece_gym.tscn` (open it in the editor and press F6). Courses in `scenes/courses/` get painted from the ones that pass, on a `TileMapLayer` that uses `art/cave_tiles.tres`.
+- Scripts live in `scripts/`, scenes in `scenes/`. The game starts in `scenes/title.tscn`, which opens the first course. Until the courses are joined, `#fork` at the end of the web address (or `-- fork` on the command line) opens the rough Fork instead. `#gym` (or `-- gym`) opens the piece gym, for trying a piece on a phone. Each obstacle is its own scene in `scenes/pieces/`, playable in `scenes/piece_gym.tscn` (open it in the editor and press F6). Courses in `scenes/courses/` get painted from the ones that pass, on a `TileMapLayer` that uses `art/cave_tiles.tres`.
 - Each course has one `CourseData` file in `courses/`: its name, scene, trick, version and medal times. Change medal times there, in the Inspector. When a course gets easier or harder, raise its `version`, so bests from the old one stop counting.
 - Autoloads: `Touch` (fingers into named actions), `Sfx` (every sound, by name, made in code by `scripts/tone.gd`) and `Run` (each course's best, the run count, the input used, and the save file). `Run` gets the splits and the whole-run clock next.
 - Tests that finish a course point `Run.save_path` at a file of their own, so they never touch real bests.
@@ -63,7 +63,7 @@ After any change to the player, also measure the jump. It must end with `JUMP CH
 "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/jump_check.tscn
 ```
 
-After any change to the player or a piece, time the pieces too. It must end with `PIECE CHECK PASSED`. Add `-- gap`, `-- lip`, `-- hook` or `-- pit` to time just one:
+After any change to the player or a piece, time the pieces too. It must end with `PIECE CHECK PASSED`. Add `-- gap`, `-- lip`, `-- hook`, `-- half` or `-- pit` to time just one:
 
 ```
 "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/piece_check.tscn
@@ -125,6 +125,7 @@ A gate passes only when Randall plays it and says "pass". Never start the next p
 
 ### Working rhythm
 - One change per branch and PR. Propose → Randall signs off → build → verify headless → Randall playtests.
+- Each new piece gets a phone check before it goes into a course: set the gym's `first` to it, rebuild the web version, push the branch, and send Randall the pull request's Vercel preview link with `#gym` on the end. The preview asks for a Vercel sign-in, which can drop the `#gym`, so the link may need opening twice.
 - Every call Randall makes goes in `studio/DECISIONS.md` the same day (date, decision, why). Don't re-open a logged decision unless Randall asks.
 - Update `studio/PHASE.md` at the end of each sitting.
 - Players can read this repo. Before logging a playtest, paraphrase anything that judges or singles out a person. No names, initials, or relatives. The same goes for the Brief and every other file here.

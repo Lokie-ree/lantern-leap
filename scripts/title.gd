@@ -13,6 +13,8 @@ const FIRST: CourseData = preload("res://courses/ledge.tres")
 ## The rough Fork, until the courses are joined. Open the page with #fork at the end of its address, or
 ## start the game with "-- fork", to begin there instead.
 const FORK: CourseData = preload("res://courses/fork.tres")
+## The piece gym, for trying a new piece on a phone. It opens the same way, with #gym or "-- gym".
+const GYM: String = "res://scenes/piece_gym.tscn"
 
 ## Seconds the lantern takes to light. Presses don't count until it's done.
 @export var light_time: float = 0.5
@@ -31,7 +33,8 @@ var _busy: bool = false
 ## 0 is dark, 1 is fully lit.
 var _lit: float = 0.0
 
-@onready var _course: CourseData = FORK if _wants_fork() else FIRST
+@onready var _course: CourseData = FORK if _asked_for("fork") else FIRST
+@onready var _to_gym: bool = _asked_for("gym")
 @onready var _lantern: Control = %Lantern
 @onready var _best: Label = %Best
 @onready var _begin: Label = %Begin
@@ -42,7 +45,7 @@ func _ready() -> void:
 	add_to_group("tap_anywhere")
 	_lantern.draw.connect(_draw_lantern)
 	var best: int = Run.best(_course, false)
-	_best.visible = best != -1
+	_best.visible = best != -1 and not _to_gym
 	if best != -1:
 		_best.text = "best %.2f" % (best / float(Engine.physics_ticks_per_second))
 	asleep = DisplayServer.is_touchscreen_available()
@@ -84,16 +87,17 @@ func _show_prompt() -> void:
 		_begin.text = "tap to begin" if DisplayServer.is_touchscreen_available() else "press jump to begin"
 
 
-func _wants_fork() -> bool:
+## True if the page's address ends in # and this word, or the game was started with it.
+func _asked_for(place: String) -> bool:
 	if OS.has_feature("web"):
-		return str(JavaScriptBridge.eval("window.location.hash", true)) == "#fork"
-	return "fork" in OS.get_cmdline_user_args()
+		return str(JavaScriptBridge.eval("window.location.hash", true)) == "#" + place
+	return place in OS.get_cmdline_user_args()
 
 
 func _open_first_course() -> void:
 	# The press that got you here isn't part of the run.
 	Run.reset()
-	get_tree().change_scene_to_file(_course.scene)
+	get_tree().change_scene_to_file(GYM if _to_gym else _course.scene)
 
 
 func _set_lit(amount: float) -> void:
