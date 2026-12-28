@@ -4,6 +4,8 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-28 | Paint the title and end screens now, before new players try the full run | It gives them something else to react to | Randall |
+| 2026-12-28 | The painted art looks less crisp on a tablet's larger screen than on a phone. Save it for a later tune-and-juice pass | Getting more eyes on the full run comes first | Randall |
 | 2026-12-28 | The painted Fork goes live, so all four courses now match. Then update the docs and take an honest look at what's left | Students get their first look on January 5 | Randall |
 | 2026-12-28 | The stutter fix passes. Merge it with Low Roof and Bridge, then paint the Fork | The stutter appears to be gone | Randall |
 | 2026-12-28 | Bridge passes in slate, with its new crumbling floor | It might be the favorite level so far | Randall |

@@ -21,11 +21,7 @@ const ALONE: Dictionary[String, CourseData] = {
 const GYM: String = "res://scenes/piece_gym.tscn"
 
 ## Seconds the lantern takes to light. Presses don't count until it's done.
-@export var light_time: float = 0.5
-@export_group("Lantern")
-@export var warm: Color = Color(1.0, 0.72, 0.3)
-@export var unlit: Color = Color(0.23, 0.26, 0.35)
-@export var glow_size: float = 34.0
+@export var light_time: float = 0.8
 
 ## True until the first tap on a touch screen.
 var asleep: bool = false:
@@ -34,12 +30,15 @@ var asleep: bool = false:
 		_show_prompt()
 ## True while the lantern lights up, and once the course is on its way.
 var _busy: bool = false
-## 0 is dark, 1 is fully lit.
-var _lit: float = 0.0
+## True once the lantern has caught.
+var _lit: bool = false
 
 ## The course you asked for on its own, or null for the whole run.
 @onready var _alone: CourseData = _course_asked_for()
 @onready var _to_gym: bool = _asked_for("gym")
+@onready var _cave: TitleCave = %Cave
+@onready var _lines: Container = %Lines
+## The gap in the layout where the lantern hangs.
 @onready var _lantern: Control = %Lantern
 @onready var _best: Label = %Best
 @onready var _begin: Label = %Begin
@@ -48,7 +47,9 @@ var _lit: float = 0.0
 func _ready() -> void:
 	# The Touch autoload looks for this group: on the title, a tap anywhere counts.
 	add_to_group("tap_anywhere")
-	_lantern.draw.connect(_draw_lantern)
+	# The containers move the lantern's gap around when they settle, and whenever the window changes size.
+	_lines.sort_children.connect(_arrange_cave, CONNECT_DEFERRED)
+	resized.connect(_arrange_cave, CONNECT_DEFERRED)
 	var best: int = Run.best(_alone, false) if _alone != null else Run.best_after(Run.COURSES.size(), false)
 	_best.visible = best != -1 and not _to_gym
 	if best != -1:
@@ -61,7 +62,7 @@ func _physics_process(_delta: float) -> void:
 		return
 	if asleep:
 		_light(_wake)
-	elif _lit < 1.0:
+	elif not _lit:
 		_light(_open_first_course)
 	else:
 		_busy = true
@@ -72,10 +73,12 @@ func _physics_process(_delta: float) -> void:
 ## Lights the lantern, then does what comes next.
 func _light(next: Callable) -> void:
 	_busy = true
+	_lit = true
+	_cave.light()
 	Sfx.play_lantern(1)
 	_begin.modulate.a = 0.0
 	var tween: Tween = create_tween()
-	tween.tween_method(_set_lit, 0.0, 1.0, light_time)
+	tween.tween_interval(light_time)
 	tween.tween_callback(next)
 
 
@@ -114,13 +117,5 @@ func _open_first_course() -> void:
 	get_tree().change_scene_to_file(GYM if _to_gym else first.scene)
 
 
-func _set_lit(amount: float) -> void:
-	_lit = amount
-	_lantern.queue_redraw()
-
-
-func _draw_lantern() -> void:
-	var middle: Vector2 = _lantern.size / 2.0
-	for ring: int in 4:
-		_lantern.draw_circle(middle, glow_size * _lit * (1.0 - ring * 0.22), Color(warm, 0.1 * _lit))
-	_lantern.draw_rect(Rect2(middle - Vector2(4.0, 5.0), Vector2(8.0, 10.0)), unlit.lerp(warm, minf(_lit * 4.0, 1.0)))
+func _arrange_cave() -> void:
+	_cave.arrange(size, _lantern.get_global_rect().get_center())

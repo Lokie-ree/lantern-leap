@@ -164,9 +164,9 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
 
 **Proposed order to v0.5, not decided:**
 1. Watch new players first. Fix only what's broken or what stops more than one of them
-2. Paint the title and end screens. The title still has the old plain lantern, and the results sit on top of the gate
+2. Paint the title and end screens (moved first by Randall, 2026-12-28). **Built 2026-12-28, ready to play.** The title is a dark cave that wakes up when its lantern catches. On the end screen each course has a lantern, and its medal decides how it burns: warm for gold, cool for silver, dim for bronze, unlit for none
 3. Pick the twist. Two candidates are already in the game: light that opens bridges, and the dark switch
-4. Try it on an iPhone or iPad, and on a controller, all the way through
+4. Try it on a controller, all the way through. It works on an iPad (played 2026-12-28), but not tried on an iPhone. The art looks less crisp on the iPad's larger screen, which waits for a later polish pass
 5. Finish: the "what I learned" note, the done checklist, and the v0.5 tag. Then no more changes before January 5
 
 **Known gaps:**

@@ -18,19 +18,20 @@ const SPLIT: PackedScene = preload("res://scenes/split.tscn")
 ## Fixed steps from finishing until a press counts, so jumping across the finish line never skips your time.
 ## It has to be longer than the wait.
 @export var guard_steps: int = 60
+## Seconds the results take to fade in over the cave.
+@export var fade_time: float = 0.35
 @export_group("Colors")
 ## The lantern's amber, only for a new best.
 @export var new_best_color: Color = Color(1.0, 0.72, 0.3)
 @export var quiet_color: Color = Color(0.55, 0.61, 0.72)
-@export var gold: Color = Color(1.0, 0.72, 0.3)
-@export var silver: Color = Color(0.75, 0.8, 0.9)
-@export var bronze: Color = Color(0.62, 0.4, 0.28)
 
 ## Fixed steps since you finished.
 var _steps: int = 0
 ## True from the finish until the next run.
 var _on: bool = false
 
+@onready var _shade: ColorRect = $Shade
+@onready var _middle: CenterContainer = $Middle
 @onready var _total: Label = %Total
 @onready var _verdict: Label = %Verdict
 @onready var _route: Label = %Route
@@ -73,16 +74,21 @@ func put_away() -> void:
 	hide()
 
 
+## A CanvasLayer has no color of its own to fade, so its two children fade instead.
+func _fade_in() -> void:
+	show()
+	for part: Control in [_shade, _middle]:
+		part.modulate.a = 0.0
+		create_tween().tween_property(part, "modulate:a", 1.0, fade_time)
+
+
 func _make_split(course: CourseData, seconds: float) -> Node:
 	var medal: CourseData.Medal = course.medal_for(seconds)
 	var split: Node = SPLIT.instantiate()
 	(split.get_node("Course") as Label).text = course.title
 	(split.get_node("Time") as Label).text = "%.2f" % seconds
-	(split.get_node("Medal/Name") as Label).text = CourseData.medal_name(medal)
-	var disc := split.get_node("Medal/Disc") as Panel
-	disc.visible = medal != CourseData.Medal.NONE
-	if disc.visible:
-		disc.self_modulate = {CourseData.Medal.GOLD: gold, CourseData.Medal.SILVER: silver, CourseData.Medal.BRONZE: bronze}[medal]
+	(split.get_node("Medal") as Label).text = CourseData.medal_name(medal)
+	(split.get_node("Lantern") as MedalLantern).medal = medal
 	return split
 
 
@@ -105,7 +111,7 @@ func _physics_process(_delta: float) -> void:
 		return
 	_steps += 1
 	if _steps == wait_steps:
-		show()
+		_fade_in()
 	if _steps < guard_steps:
 		return
 	_again.modulate.a = 1.0
