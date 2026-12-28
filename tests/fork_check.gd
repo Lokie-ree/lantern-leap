@@ -11,7 +11,9 @@ const FULL: int = 30
 ## steps, or let go ("wait") from a tile for some steps. The runner holds right the rest of the time.
 const GAP_1: Array = [["jump", 14.55, 9]]
 const PIT: Array = [["jump", 24.45, 10]]
-const GAP_2: Array = [["jump", 32.55, FULL]]
+## The second gap, then the hop over the hole in the crumbling bridge.
+const GAP_2_ONLY: Array = [["jump", 32.55, FULL]]
+const GAP_2: Array = GAP_2_ONLY + [["jump", 42.5, 6]]
 const ROCKS: Array = [["jump", 59.4, FULL]]
 const LAST_ROCK: Array = [["jump", 73.4, FULL]]
 ## The top route up to the big gap, with no lanterns.
@@ -232,6 +234,14 @@ func _check_crumble() -> void:
 		longest = steps
 	print("Longest you can let go on the crumbling bridge and stay up: %.2f s" % (longest / 60.0))
 	_check("A short slip is forgiven, stopping isn't", longest >= 3 and longest < 40)
+	for hold: int in [3, 6, FULL]:
+		var spots: int = 0
+		for late: int in 40:
+			if await _play(GAP_1 + PIT + GAP_2_ONLY + [["jump", 39.0 + late * 0.15, hold]], false, 56.0) < INF:
+				spots += 1
+		print("Hop the hole, holding for %.2f s: a window of %.2f s" % [hold / 60.0, spots / 60.0])
+		_check("The hop is fair", spots >= 8)
+	_check("Running straight on drops you", await _play(GAP_1 + PIT + GAP_2_ONLY, false, 56.0) == INF)
 	var stopped: float = await _play(GAP_1 + PIT + GAP_2 + [["wait", 50.5, 40]] + DIP)
 	print("Stop on the crumbling bridge: %.2f s" % stopped)
 	_check("Stopping drops you to the middle and you still finish", stopped < INF and _label() == "tried the top" and "drop" in _heard)
