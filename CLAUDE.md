@@ -40,7 +40,8 @@ Small 2D Godot run-and-jump racer, the last of the Lantern trilogy (Drift, Echo,
 - One tile is 16 px. Every course edge sits on the tile grid. Sizes and times in the Brief are in tiles and seconds.
 - Clock and physics count fixed steps, never screen frames.
 - The web build lives in `web/`, committed so Vercel can serve it. Rebuild it whenever the game changes, then commit it: `"C:\Tools\Godot\Godot_v4.7.2-stable_win64.exe" --headless --path . --export-release "Web" web/index.html`
-- Placeholder shapes until Randall's Piskel art is swapped in during tune and juice. Art never blocks code.
+- All art is drawn by scripts in `tools/`, never by hand in the `.png` or `.tres`: `make_slate_tiles.gd` (rock), `make_runner.gd`, `make_lanterns.gd` (and the soft glow), `make_gate.gd` and `make_light_bridge.gd`. The top of each says how to run it. Change the look there, run it again and import. Art never changes a hitbox, and it never blocks code.
+- Slate is cut from a pattern 8 tiles wide and 8 tall, so a tile's picture depends on where it sits: column `x mod 8` and row `y mod 8`, plus 8 columns if it's a floor top. Paint it any other way and the facets stop lining up.
 - Never edit the `.godot/` folder.
 
 ## Verification (required after every change)
