@@ -4,6 +4,13 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-28 | The tune fix passes: jumping along the bottom route no longer plays the skip's chord. Merge it, and Ledge's new look too | The odd tune is gone | Randall |
+| 2026-12-28 | The bridge of light passes, and with it all of Ledge's new look. Keep going with the other courses | Everything about Ledge now feels cohesive | Randall |
+| 2026-12-28 | Ledge passes with its new look: slate all the way through, and the stone gate. Only the bridge of light still needs redrawing | It looks perfect, and the bridge will complete the look of the course | Randall |
+| 2026-12-28 | Hold the results half a second after finishing, so you see the gate's lantern light up. Then spread the slate from one screen to all of Ledge | A nice small touch with no downsides, because your time has already stopped | Randall |
+| 2026-12-28 | The new lanterns pass, on all four courses: hanging on chains, dark until you pass, with a flame that flickers | They're beautiful | Randall |
+| 2026-12-28 | The new runner passes: a hooded figure with a cloak and a lantern, drawn in code | Happy with it. Its run is sine and cosine, which suits a later math lesson too | Randall |
+| 2026-12-28 | Draw the art in code instead of Piskel, starting with one screen of jagged slate on Ledge. Nothing to change in the rock so far. The slate isn't passed for the other courses yet | The rock looks good, but it makes the runner, lanterns and exit gate look less polished | Randall |
 | 2026-12-27 | Keep the Fork's bottom tier as it is for now. Whether the way back is a fair price or a chore stays open until other people have played it | It hasn't been played long enough to say, and guessing what other players will think isn't worth it | Randall |
 | 2026-12-27 | The joined run passes for now: all four courses in a row, the fade between them, and all four times at the end | It's good for now, and could use some minor polish later | Randall |
 | 2026-12-27 | Bridge passes for now, as it is. No changes until the courses are joined | The fast route took under 10 tries to master and the drop was never worth picking, but that's one practiced player. The jump may feel different late in a full run | Randall |

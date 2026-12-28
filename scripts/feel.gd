@@ -50,9 +50,9 @@ func _exit_tree() -> void:
 	Sfx.hum(false)
 
 
-## A foot comes down on every other picture of the run, so the steps speed up when the legs do.
+## A foot comes down on every fourth picture of the run, so the steps speed up when the legs do.
 func _on_frame_changed() -> void:
-	if _player.state == Player.State.RUN and _sprite.animation == &"run" and _sprite.frame % 2 == 0:
+	if _player.state == Player.State.RUN and _sprite.animation == &"run" and _sprite.frame % 4 == 0:
 		Sfx.play("step")
 
 

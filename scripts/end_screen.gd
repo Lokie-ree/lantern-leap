@@ -13,7 +13,10 @@ signal go_again
 ## a list in React.
 const SPLIT: PackedScene = preload("res://scenes/split.tscn")
 
-## Fixed steps before a press counts, so jumping across the finish line never skips your time.
+## Fixed steps between finishing and the results, so you see the gate light up first.
+@export var wait_steps: int = 30
+## Fixed steps from finishing until a press counts, so jumping across the finish line never skips your time.
+## It has to be longer than the wait.
 @export var guard_steps: int = 60
 @export_group("Colors")
 ## The lantern's amber, only for a new best.
@@ -23,8 +26,10 @@ const SPLIT: PackedScene = preload("res://scenes/split.tscn")
 @export var silver: Color = Color(0.75, 0.8, 0.9)
 @export var bronze: Color = Color(0.62, 0.4, 0.28)
 
-## Fixed steps since the screen came up.
+## Fixed steps since you finished.
 var _steps: int = 0
+## True from the finish until the next run.
+var _on: bool = false
 
 @onready var _total: Label = %Total
 @onready var _verdict: Label = %Verdict
@@ -59,7 +64,13 @@ func show_run(courses: Array[CourseData], splits: Array[int], best: int, counts:
 		_splits.add_child(_make_split(courses[i], Run.in_seconds(splits[i])))
 	_run.text = "run %d   %s" % [Run.count, Run.inputs_label()]
 	_again.modulate.a = 0.0
-	show()
+	_on = true
+
+
+## Puts the results away, even if they were still waiting to come up.
+func put_away() -> void:
+	_on = false
+	hide()
 
 
 func _make_split(course: CourseData, seconds: float) -> Node:
@@ -90,9 +101,11 @@ func _compare(seconds: float, before: float, counts: bool) -> String:
 
 
 func _physics_process(_delta: float) -> void:
-	if not visible:
+	if not _on:
 		return
 	_steps += 1
+	if _steps == wait_steps:
+		show()
 	if _steps < guard_steps:
 		return
 	_again.modulate.a = 1.0

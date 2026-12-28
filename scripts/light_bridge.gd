@@ -8,6 +8,12 @@ extends StaticBody2D
 ## fall through, like CanCollide in Roblox.
 
 const TILE: float = 16.0
+## Drawn by tools/make_light_bridge.gd. The slabs have a row for each state: ghost, lit and ember.
+const SLABS: Texture2D = preload("res://art/light_bridge.png")
+const LAMPS: Texture2D = preload("res://art/bridge_lamps.png")
+const GLOW: Texture2D = preload("res://art/glow.png")
+const SLAB: Vector2 = Vector2(16.0, 8.0)
+const LAMP: Vector2 = Vector2(5.0, 7.0)
 
 signal opened
 
@@ -33,10 +39,19 @@ signal opened
 @export var grace_far: float = 1.0
 @export_group("Look")
 @export var warm: Color = Color(1.0, 0.72, 0.3)
-@export var unlit: Color = Color(0.23, 0.26, 0.35)
+## The ghost's color with no lamps lit. It warms up with every one.
+@export var cold: Color = Color(0.45, 0.54, 0.72)
+@export var string_color: Color = Color(0.33, 0.4, 0.54)
+## How far the string of lamps sags in the middle, in pixels.
+@export var sag: float = 9.0
 @export var flare_time: float = 0.6
 ## How far its light reaches in the dark, in tiles, once it's solid.
 @export var reach: float = 7.0
+@export_subgroup("Shimmer")
+## Once it's solid, a wave of light runs along it: how bright, how many tiles long, and tiles per second.
+@export_range(0.0, 1.0, 0.05) var shimmer: float = 0.25
+@export var shimmer_length: float = 6.0
+@export var shimmer_speed: float = 5.0
 
 var is_open: bool = false
 ## True once you've crossed it and paid with your light.
@@ -48,6 +63,8 @@ var _shape: CollisionShape2D
 var _flaring: Tween
 ## 1 the moment it turns solid, then fading to 0.
 var _flare: float = 0.0
+## Seconds, for the shimmer. It only changes the picture, so it doesn't need to count fixed steps.
+var _time: float = 0.0
 
 
 func _ready() -> void:
@@ -70,6 +87,12 @@ func _ready() -> void:
 	_glow.texture_scale = reach * TILE * 2.0 / Dark.TEXTURE_SIZE
 	_glow.enabled = false
 	add_child(_glow)
+
+
+func _process(delta: float) -> void:
+	if is_open and not spent:
+		_time += delta
+		queue_redraw()
 
 
 ## Call this whenever the runner's light changes. Once solid, it stays solid for the rest of the run.
@@ -126,18 +149,44 @@ func _set_flare(value: float) -> void:
 
 
 func _draw() -> void:
-	var deck := Rect2(0.0, 0.0, length * TILE, thickness * TILE)
-	if spent:
-		draw_rect(deck, warm.lerp(unlit, 0.65))
-	elif is_open:
-		draw_rect(deck.grow(3.0), Color(warm, 0.12 + 0.3 * _flare))
-		draw_rect(deck, warm.lerp(Color.WHITE, _flare))
-	else:
-		draw_rect(deck, Color(unlit, 0.25))
-		draw_rect(deck.grow(-0.5), unlit, false, 1.0)
+	_draw_string()
+	var glows: bool = is_open and not spent
+	if glows:
+		# One wide, soft glow behind the whole deck.
+		var spread := Vector2(TILE, TILE * 1.5) * (1.0 + _flare)
+		var deck := Rect2(Vector2.ZERO, Vector2(length * TILE, SLAB.y))
+		draw_texture_rect(GLOW, deck.grow_individual(spread.x, spread.y, spread.x, spread.y), false, Color(warm, 0.35 + 0.4 * _flare))
+	@warning_ignore("integer_division")
+	var versions: int = SLABS.get_width() / int(SLAB.x)
+	var row: float = 2.0 if spent else (1.0 if is_open else 0.0)
+	for i: int in ceili(length):
+		var at := Rect2(Vector2(i * SLAB.x, 0.0), SLAB)
+		var part := Rect2(Vector2(i % versions * SLAB.x, row * SLAB.y), SLAB)
+		# The ghost fills with warmth from the near end, one lamp's share at a time.
+		var warmed: bool = (i + 0.5) / length < _light / float(need)
+		var tint: Color = Color.WHITE if is_open else (warm if warmed else cold)
+		draw_texture_rect_region(SLABS, at, part, tint)
+		if glows:
+			var wave: float = sin(TAU * (i / shimmer_length - _time * shimmer_speed / shimmer_length))
+			var shine: float = maxf(shimmer * maxf(wave, 0.0), _flare)
+			draw_rect(at, Color(1.0, 1.0, 1.0, shine))
+
+
+## The lamps hang on a string under the deck. It's a parabola: 0 at both ends, and lowest in the middle.
+func _string_y(along: float) -> float:
+	return SLAB.y + 4.0 * sag * along * (1.0 - along)
+
+
+func _draw_string() -> void:
+	var width: int = int(length * TILE)
+	for x: int in width:
+		draw_rect(Rect2(x, roundf(_string_y(x / float(width))), 1.0, 1.0), string_color)
 	for i: int in need:
-		var at := Vector2((i + 0.5) * length * TILE / need, deck.size.y + 6.0)
+		var along: float = (i + 0.5) / need
+		var top := Vector2(roundf(along * width), roundf(_string_y(along)) + 1.0)
 		var glows: bool = not spent and (is_open or i < _light)
 		if glows:
-			draw_circle(at, 7.0, Color(warm, 0.15))
-		draw_rect(Rect2(at - Vector2(2.0, 2.5), Vector2(4.0, 5.0)), warm if glows else unlit)
+			var middle: Vector2 = top + Vector2(0.5, 4.5)
+			draw_texture_rect(GLOW, Rect2(middle - Vector2.ONE * 12.0, Vector2.ONE * 24.0), false, Color(warm, 0.5))
+		var part := Rect2(Vector2(LAMP.x if glows else 0.0, 0.0), LAMP)
+		draw_texture_rect_region(LAMPS, Rect2(top - Vector2(2.0, 0.0), LAMP), part)
