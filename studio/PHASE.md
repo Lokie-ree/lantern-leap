@@ -126,7 +126,8 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
   - Built 2026-12-27: Ledge, Low Roof, Bridge, the Fork. The courses themselves haven't changed. The end screen shows all four splits with their medals, and restarting goes back to Ledge from anywhere
   - The fade takes 1.7 s with the clock paused. It compares you with the same point in your best full run, as the Brief says. With no full run saved yet, it shows only your time so far. That second part is a starting choice, not a logged decision
   - The scripted runner's best times on each course add up to 43.95 s: 9.03, 9.48, 11.27 and 14.17
-  - Checked by a scripted runner that plays each course's last few tiles (`tests/run_check.tscn`). Nobody has played a full run yet
+  - Checked by a scripted runner that plays each course's last few tiles (`tests/run_check.tscn`)
+  - Playtest 2026-12-27, on touch, the first two full runs: 51.65 s (9.45, 12.35, 13.28, 16.57), then 51.62 s (9.97, 11.58, 11.27, 18.80). The second run reached the Fork about 2.26 s ahead and gave nearly all of it back there when focus slipped. Low Roof is a large step up in difficulty from Ledge: neither run earned a medal on it. The Fork is the only course that seems unfinished. No verdict on the joined run yet
   - Questions for the playtest: do you want another run after a full one? At the big gaps, did being ahead or behind change what you tried? Does the switchback feel like a fair price?
 - [ ] With the courses joined into one run: does anyone pick the light? Then Randall picks the twist
 - [ ] Course 4, the finished Fork. Its big gap uses Ledge's shape, with a tier at stake
