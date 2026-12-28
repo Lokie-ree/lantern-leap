@@ -4,6 +4,7 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-27 | Bridge passes for now, as it is. No changes until the courses are joined | The fast route took under 10 tries to master and the drop was never worth picking, but that's one practiced player. The jump may feel different late in a full run | Randall |
 | 2026-12-27 | Join all four courses into one run right after Bridge passes, with the rough Fork as it is. The Fork gets finished afterwards | Low Roof, the switchback and the trapdoor are all waiting on a verdict from the full run, and this gets there sooner | Randall |
 | 2026-12-27 | The trapdoor passes as it is, and becomes Bridge's skip | It's high risk and high reward. It gets easy as a piece on its own, so the real test is a course, where you reach it once per run | Randall |
 | 2026-12-27 | The crumbling tiles pass. They're a definite go for Bridge | They make you hurry, and they'd spice up any level they're in | Randall |
