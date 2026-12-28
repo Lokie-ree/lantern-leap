@@ -109,9 +109,23 @@ func _check_falls() -> void:
 		var time: float = await _best_hook(TOP.slice(0, count))
 		print("Fall at %s: %.2f s" % [GAPS[count][0], time])
 		_check("It sounds like a fall, and the run still finishes", time < INF and "drop" in _heard)
+		_check("The hook doesn't play the half-press's chord", not "skip" in _heard)
+	await _jump_underneath()
+	_check("Neither does a jump along the floor under it", not "skip" in _heard)
 	print("Both dips dropped into, then a fall at the lip: %.2f s" % await _best_hook([[15.5, 12], [24.5, 12]] as Array[Array]))
 	var mashed: float = await _play([] as Array[Array], true)
 	print("Hold right and mash jump the whole way: %.2f s" % mashed)
+
+
+## One full jump along the bottom route, right under the half-press.
+func _jump_underneath() -> void:
+	await _restart()
+	_player.place(Vector2(56.0, 5.25) * TILE)
+	Input.action_press("move_right")
+	for step: int in 90:
+		if _player.position.x >= 57.0 * TILE:
+			Input.action_press("jump")
+		await get_tree().physics_frame
 
 
 ## Tries a spread of timings on the hook, and ends on the best one.

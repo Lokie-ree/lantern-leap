@@ -204,7 +204,11 @@ func _on_landed(from: Vector2) -> void:
 	if _bridge != null and _bridge.is_open and (not _bridge.spends_light or _bridge.spent or _bridge.holds(_feet())):
 		return  # the bridge caught you, or would have for free, so it wasn't a gamble
 	var middle: float = (skip.x + skip.y) / 2.0 * TILE
-	if skip.y > skip.x and from.x < middle and _player.position.x > middle and _player.position.y <= from.y + skip_drop * TILE + 1.0:
+	var across: bool = skip.y > skip.x and from.x < middle and _player.position.x > middle
+	# Only from the top route: a jump along the floor underneath crosses the same tiles, and isn't the skip.
+	# The far side is never higher than the near one, so climbing up out of the hook isn't either.
+	var from_top: bool = from.y < miss_depth * TILE and _player.position.y >= from.y - 1.0
+	if across and from_top and _player.position.y <= from.y + skip_drop * TILE + 1.0:
 		Sfx.play("skip")
 
 
