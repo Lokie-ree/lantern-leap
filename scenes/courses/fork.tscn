@@ -23,6 +23,7 @@ finish_floor = 13
 skip = Vector2(80, 88)
 tunnel_in = 23.0
 top_ends = 97.0
+bottom_depth = 17.0
 
 [node name="Rock" type="Node2D" parent="."]
 
@@ -139,22 +140,28 @@ script = ExtResource("2")
 tiles = Vector2i(50, 18)
 rock = Color(0.1, 0.17, 0.24, 1)
 
-[node name="DipFloor" type="StaticBody2D" parent="Rock"]
-position = Vector2(1024, 144)
+[node name="BottomFloor" type="StaticBody2D" parent="Rock"]
+position = Vector2(1024, 304)
 script = ExtResource("2")
-tiles = Vector2i(5, 15)
-rock = Color(0.1, 0.17, 0.24, 1)
+tiles = Vector2i(36, 5)
+rock = Color(0.08, 0.12, 0.18, 1)
+
+[node name="BottomShelf" type="StaticBody2D" parent="Rock"]
+position = Vector2(1104, 256)
+script = ExtResource("2")
+tiles = Vector2i(29, 1)
+rock = Color(0.08, 0.12, 0.18, 1)
 
 [node name="Middle2" type="StaticBody2D" parent="Rock"]
-position = Vector2(1104, 96)
+position = Vector2(1072, 96)
 script = ExtResource("2")
-tiles = Vector2i(24, 1)
+tiles = Vector2i(26, 1)
 rock = Color(0.1, 0.17, 0.24, 1)
 
 [node name="DipRight" type="StaticBody2D" parent="Rock"]
 position = Vector2(1104, 112)
 script = ExtResource("2")
-tiles = Vector2i(1, 17)
+tiles = Vector2i(1, 9)
 rock = Color(0.1, 0.17, 0.24, 1)
 
 [node name="BackLeft" type="StaticBody2D" parent="Rock"]
@@ -170,9 +177,14 @@ tiles = Vector2i(10, 1)
 rock = Color(0.1, 0.17, 0.24, 1)
 
 [node name="Finish" type="StaticBody2D" parent="Rock"]
-position = Vector2(1120, 208)
+position = Vector2(1600, 208)
 script = ExtResource("2")
-tiles = Vector2i(92, 11)
+tiles = Vector2i(62, 11)
+
+[node name="FinishLip" type="StaticBody2D" parent="Rock"]
+position = Vector2(1152, 208)
+script = ExtResource("2")
+tiles = Vector2i(28, 1)
 
 [node name="Crumble" type="TileMapLayer" parent="."]
 tile_map_data = PackedByteArray("AAAmAAAAAQAAAAAAAAAnAAAAAQAAAAAAAAAoAAAAAQAAAAAAAAApAAAAAQAAAAAAAAAqAAAAAQAAAAAAAAAvAAAAAQAAAAAAAAAwAAAAAQAAAAAAAAAxAAAAAQAAAAAAAAAyAAAAAQAAAAAAAAAzAAAAAQAAAAAAAAA0AAAAAQAAAAAAAAA1AAAAAQAAAAAAAAA2AAAAAQAAAAAAAAA=")
@@ -271,6 +283,31 @@ steady = true
 
 [node name="Safe12" type="Area2D" parent="Lanterns"]
 position = Vector2(1580, 80)
+script = ExtResource("4")
+steady = true
+
+[node name="Bottom1" type="Area2D" parent="Lanterns"]
+position = Vector2(1064, 248)
+script = ExtResource("4")
+steady = true
+
+[node name="Bottom2" type="Area2D" parent="Lanterns"]
+position = Vector2(1296, 282)
+script = ExtResource("4")
+steady = true
+
+[node name="Bottom3" type="Area2D" parent="Lanterns"]
+position = Vector2(1584, 256)
+script = ExtResource("4")
+steady = true
+
+[node name="Bottom4" type="Area2D" parent="Lanterns"]
+position = Vector2(1344, 234)
+script = ExtResource("4")
+steady = true
+
+[node name="Bottom5" type="Area2D" parent="Lanterns"]
+position = Vector2(1136, 208)
 script = ExtResource("4")
 steady = true
 
