@@ -154,7 +154,9 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
     - Still to watch with new players: with the lights on, do they see the low lip in time, now that it isn't a lighter color?
   - [x] Bridge, 2026-12-28, in slate. **Pass, 2026-12-28**. It has new art for the crumbling floor, which the Fork shares: pale, broken slate with gaps in it. Its cracks light up when you step on it, and it falls in chunks
     - Still to watch with new players: can they tell the crumbling floor from solid rock before they land on it?
-  - [ ] The Fork (the same item as "Paint it with tiles" above)
+  - [ ] The Fork (the same item as "Paint it with tiles" above). Built in slate 2026-12-28, ready to play
+    - A few scripted times moved by 0.03 to 0.1 s. On the plain blocks, stopping exactly flush with the first pit's edge got the runner stuck, sliding slowly down the wall. On tiles they stay standing, so the script now picks a different best timing there
+    - Question for the playtest: with every tier in the same slate, can you still tell where each route goes?
 
 ## For later sittings
 - Try the game on a real iPhone before the student playtest
