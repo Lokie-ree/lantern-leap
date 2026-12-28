@@ -4,6 +4,7 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-27 | Keep the Fork's bottom tier as it is for now. Whether the way back is a fair price or a chore stays open until other people have played it | It hasn't been played long enough to say, and guessing what other players will think isn't worth it | Randall |
 | 2026-12-27 | The joined run passes for now: all four courses in a row, the fade between them, and all four times at the end | It's good for now, and could use some minor polish later | Randall |
 | 2026-12-27 | Bridge passes for now, as it is. No changes until the courses are joined | The fast route took under 10 tries to master and the drop was never worth picking, but that's one practiced player. The jump may feel different late in a full run | Randall |
 | 2026-12-27 | Join all four courses into one run right after Bridge passes, with the rough Fork as it is. The Fork gets finished afterwards | Low Roof, the switchback and the trapdoor are all waiting on a verdict from the full run, and this gets there sooner | Randall |
