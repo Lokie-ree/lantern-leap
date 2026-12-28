@@ -40,6 +40,7 @@ Small 2D Godot run-and-jump racer, the last of the Lantern trilogy (Drift, Echo,
 - One tile is 16 px. Every course edge sits on the tile grid. Sizes and times in the Brief are in tiles and seconds.
 - Clock and physics count fixed steps, never screen frames.
 - The web build lives in `web/`, committed so Vercel can serve it. Rebuild it whenever the game changes, then commit it: `"C:\Tools\Godot\Godot_v4.7.2-stable_win64.exe" --headless --path . --export-release "Web" web/index.html`
+- The cave rock's edges (`art/cave_rock.png`, and the "Rock" terrain in `art/cave_tiles.tres`) are drawn by `tools/make_rock_tiles.gd`. Change the look there and run it again, never by hand in the `.tres`. In the editor, paint with the Rock terrain and the right edges appear by themselves.
 - Placeholder shapes until Randall's Piskel art is swapped in during tune and juice. Art never blocks code.
 - Never edit the `.godot/` folder.
 
