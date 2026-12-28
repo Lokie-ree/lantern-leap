@@ -4,6 +4,7 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-28 | Hold the results half a second after finishing, so you see the gate's lantern light up. Then spread the slate from one screen to all of Ledge | A nice small touch with no downsides, because your time has already stopped | Randall |
 | 2026-12-28 | The new lanterns pass, on all four courses: hanging on chains, dark until you pass, with a flame that flickers | They're beautiful | Randall |
 | 2026-12-28 | The new runner passes: a hooded figure with a cloak and a lantern, drawn in code | Happy with it. Its run is sine and cosine, which suits a later math lesson too | Randall |
 | 2026-12-28 | Draw the art in code instead of Piskel, starting with one screen of jagged slate on Ledge. Nothing to change in the rock so far. The slate isn't passed for the other courses yet | The rock looks good, but it makes the runner, lanterns and exit gate look less polished | Randall |

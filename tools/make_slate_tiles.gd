@@ -1,5 +1,5 @@
 extends SceneTree
-## Draws the jagged slate for the one-screen art test on Ledge: floor top and floor fill.
+## Draws the jagged slate Ledge is painted with: floor top and floor fill.
 ##
 ## The rock is a scatter of points. Every pixel belongs to its nearest point, by the distance formula,
 ## and that alone makes the angular facets. (It's called a Voronoi pattern.) The border between two
