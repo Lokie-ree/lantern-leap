@@ -29,7 +29,7 @@ func _ready() -> void:
 	await _finish(620)
 	_check("A first finish says so", "first time" in _verdict())
 	_check("It's run 1, on keyboard", _run_line() == "run 1   keyboard")
-	_check("No medal, no disc", not _end.get_node("%Medal").visible)
+	_check("No medal, no disc", not _split("Medal/Disc").visible)
 	await _go_again("Enter", _key(KEY_ENTER))
 	await _press(_button(JOY_BUTTON_X))
 	var drag := InputEventScreenDrag.new()
@@ -38,7 +38,8 @@ func _ready() -> void:
 	await _finish(540)
 	_check("A faster run is a NEW BEST", "NEW BEST" in _verdict() and "1.33 faster" in _verdict())
 	_check("Run 2 lists its own inputs, not the last run's", _run_line() == "run 2   controller + touch")
-	_check("The medal shows", "bronze" in _split() and _end.get_node("%Medal").visible)
+	_check("The medal shows", (_split("Medal/Name") as Label).text == "bronze" and _split("Medal/Disc").visible)
+	_check("A course on its own has one split", _end.get_node("%Splits").get_child_count() == 1)
 	await _go_again("Space", _key(KEY_SPACE))
 	await _finish(540)
 	_check("The same time matches your best", "matched" in _verdict())
@@ -140,8 +141,9 @@ func _run_line() -> String:
 	return (_end.get_node("%RunLine") as Label).text
 
 
-func _split() -> String:
-	return (_end.get_node("%Split") as Label).text
+## A part of the first course's column.
+func _split(part: String) -> Control:
+	return _end.get_node("%Splits").get_child(0).get_node(part) as Control
 
 
 func _check(label: String, ok: bool) -> void:

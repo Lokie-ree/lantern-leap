@@ -9,14 +9,14 @@ extends Control
 ## Swapping one scene for another works like changing routes in React: the old one is thrown away and the
 ## new one starts fresh. Autoloads such as Run sit outside the scenes, so they carry on.
 
-const FIRST: CourseData = preload("res://courses/ledge.tres")
-## The rough Fork, until the courses are joined. Open the page with #fork at the end of its address, or
-## start the game with "-- fork", to begin there instead.
-const FORK: CourseData = preload("res://courses/fork.tres")
-## The same for Low Roof, with #roof or "-- roof".
-const ROOF: CourseData = preload("res://courses/low_roof.tres")
-## And for Bridge, with #bridge or "-- bridge".
-const BRIDGE: CourseData = preload("res://courses/bridge.tres")
+## One course on its own, for building and testing. Open the page with #fork at the end of its address, or
+## start the game with "-- fork", to play only the Fork. The others work the same way.
+const ALONE: Dictionary[String, CourseData] = {
+	"ledge": preload("res://courses/ledge.tres"),
+	"roof": preload("res://courses/low_roof.tres"),
+	"bridge": preload("res://courses/bridge.tres"),
+	"fork": preload("res://courses/fork.tres"),
+}
 ## The piece gym, for trying a new piece on a phone. It opens the same way, with #gym or "-- gym".
 const GYM: String = "res://scenes/piece_gym.tscn"
 
@@ -37,7 +37,8 @@ var _busy: bool = false
 ## 0 is dark, 1 is fully lit.
 var _lit: float = 0.0
 
-@onready var _course: CourseData = FORK if _asked_for("fork") else ROOF if _asked_for("roof") else BRIDGE if _asked_for("bridge") else FIRST
+## The course you asked for on its own, or null for the whole run.
+@onready var _alone: CourseData = _course_asked_for()
 @onready var _to_gym: bool = _asked_for("gym")
 @onready var _lantern: Control = %Lantern
 @onready var _best: Label = %Best
@@ -48,10 +49,10 @@ func _ready() -> void:
 	# The Touch autoload looks for this group: on the title, a tap anywhere counts.
 	add_to_group("tap_anywhere")
 	_lantern.draw.connect(_draw_lantern)
-	var best: int = Run.best(_course, false)
+	var best: int = Run.best(_alone, false) if _alone != null else Run.best_after(Run.COURSES.size(), false)
 	_best.visible = best != -1 and not _to_gym
 	if best != -1:
-		_best.text = "best %.2f" % (best / float(Engine.physics_ticks_per_second))
+		_best.text = "best %.2f" % Run.in_seconds(best)
 	asleep = DisplayServer.is_touchscreen_available()
 
 
@@ -98,10 +99,19 @@ func _asked_for(place: String) -> bool:
 	return place in OS.get_cmdline_user_args()
 
 
+func _course_asked_for() -> CourseData:
+	for place: String in ALONE:
+		if _asked_for(place):
+			return ALONE[place]
+	return null
+
+
 func _open_first_course() -> void:
 	# The press that got you here isn't part of the run.
 	Run.reset()
-	get_tree().change_scene_to_file(GYM if _to_gym else _course.scene)
+	Run.joined = _alone == null and not _to_gym
+	var first: CourseData = _alone if _alone != null else Run.COURSES[0]
+	get_tree().change_scene_to_file(GYM if _to_gym else first.scene)
 
 
 func _set_lit(amount: float) -> void:

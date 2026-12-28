@@ -2,7 +2,8 @@ class_name Course
 extends Node2D
 ## One course: a clock from your first move to the finish post. Restart puts you back at the start.
 ##
-## When you finish, the Run autoload saves your best and the end screen shows how you did.
+## When you finish, the Run autoload saves your best. On a whole run, the Fade autoload then takes you to the
+## next course, and after the last one the end screen shows how you did.
 
 const TILE: float = 16.0
 
@@ -79,6 +80,8 @@ func _ready() -> void:
 		_bridge.opened.connect(Sfx.play.bind("skip"))
 	_end.go_again.connect(_restart)
 	_write_tune()
+	_was_dark = _dark.on
+	_player.hands_off = Fade.busy
 	_show()
 
 
@@ -89,11 +92,14 @@ func _physics_process(_delta: float) -> void:
 	if _dark.on != _was_dark:
 		_was_dark = _dark.on
 		_mixed = running
+	# The runner waits, frozen, until the fade is over.
+	_player.hands_off = finished or Fade.busy
 	# Only a run or a jump is a move. Settling onto the floor when the course loads isn't.
 	var moved: bool = not is_zero_approx(_player.velocity.x) or _player.velocity.y < 0.0
 	if not running and not finished and moved:
 		running = true
-		Run.begin()
+		if _is_first():
+			Run.begin()
 	if running:
 		steps += 1
 		_follow_route()
@@ -164,11 +170,20 @@ func _write_tune() -> void:
 
 func _finish() -> void:
 	medal = data.medal_for(seconds())
-	var before: int = Run.best(data, _dark.on)
 	_player.hands_off = true
 	_hud.hide()
-	_end.show_run(data.title, seconds(), _in_seconds(before) if before != -1 else -1.0, not _mixed, medal, route_name(route()))
+	var best: int = Run.best(data, _dark.on)
 	var beaten: bool = not _mixed and Run.finish_course(data, _dark.on, steps)
+	if not Run.joined:
+		_end.show_run([data] as Array[CourseData], [steps] as Array[int], best, not _mixed, route_name(route()))
+	else:
+		Run.add_split(steps, _dark.on, not _mixed)
+		if Run.is_over():
+			best = Run.best_so_far()
+			beaten = Run.finish_run()
+			_end.show_run(Run.COURSES, Run.splits, best, Run.counts, route_name(route()))
+		else:
+			Fade.to_next_course(data.title if beaten else "")
 	Sfx.play("new_best" if beaten else "finish")
 	if not _tune.is_empty() and _tune.all(func(lantern: Lantern) -> bool: return lantern.lit):
 		Sfx.play("whole_tune")
@@ -195,14 +210,21 @@ func _set_light(light: int) -> void:
 
 
 func seconds() -> float:
-	return _in_seconds(steps)
+	return Run.in_seconds(steps)
 
 
-func _in_seconds(count: int) -> float:
-	return count / float(Engine.physics_ticks_per_second)
+## True where a run begins: on the first course, or on a course opened on its own.
+func _is_first() -> bool:
+	return not Run.joined or data == Run.COURSES[0]
 
 
+## Restarting always means the whole run, so a later course sends you back to the first one.
 func _restart() -> void:
+	Fade.stop()
+	if not _is_first():
+		Run.reset()
+		get_tree().change_scene_to_file(Run.COURSES[0].scene)
+		return
 	steps = 0
 	running = false
 	finished = false
@@ -233,7 +255,9 @@ func _show() -> void:
 		text += "   dark"
 	var best: int = Run.best(data, _dark.on)
 	if best != -1:
-		text += "   best %.2f" % _in_seconds(best)
+		text += "   best %.2f" % Run.in_seconds(best)
+	if not _is_first():
+		text += "   run %.2f" % Run.in_seconds(Run.sum(Run.splits) + steps)
 	_label.text = text
 
 

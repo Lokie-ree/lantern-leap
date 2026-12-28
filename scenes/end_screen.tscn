@@ -2,13 +2,6 @@
 
 [ext_resource type="Script" path="res://scripts/end_screen.gd" id="1"]
 
-[sub_resource type="StyleBoxFlat" id="disc"]
-bg_color = Color(1, 1, 1, 1)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
-
 [node name="EndScreen" type="CanvasLayer"]
 layer = 10
 script = ExtResource("1")
@@ -29,7 +22,7 @@ mouse_filter = 2
 
 [node name="Lines" type="VBoxContainer" parent="Middle"]
 layout_mode = 2
-theme_override_constants/separation = 6
+theme_override_constants/separation = 3
 
 [node name="Total" type="Label" parent="Middle/Lines"]
 unique_name_in_owner = true
@@ -60,25 +53,11 @@ custom_minimum_size = Vector2(0, 8)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Course" type="HBoxContainer" parent="Middle/Lines"]
+[node name="Splits" type="HBoxContainer" parent="Middle/Lines"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/separation = 8
 alignment = 1
-
-[node name="Medal" type="Panel" parent="Middle/Lines/Course"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(8, 8)
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-theme_override_styles/panel = SubResource("disc")
-
-[node name="Split" type="Label" parent="Middle/Lines/Course"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.8, 0.9, 1)
-theme_override_font_sizes/font_size = 14
-text = "Ledge   9.10   gold"
 
 [node name="RunLine" type="Label" parent="Middle/Lines"]
 unique_name_in_owner = true

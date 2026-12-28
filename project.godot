@@ -19,6 +19,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 Run="*res://scripts/run.gd"
 Sfx="*res://scripts/sfx.gd"
 Touch="*res://scripts/touch_controls.gd"
+Fade="*res://scenes/fade.tscn"
 
 [display]
 
