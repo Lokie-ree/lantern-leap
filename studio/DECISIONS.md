@@ -4,6 +4,7 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-28 | The new runner passes: a hooded figure with a cloak and a lantern, drawn in code | Happy with it. Its run is sine and cosine, which suits a later math lesson too | Randall |
 | 2026-12-28 | Draw the art in code instead of Piskel, starting with one screen of jagged slate on Ledge. Nothing to change in the rock so far. The slate isn't passed for the other courses yet | The rock looks good, but it makes the runner, lanterns and exit gate look less polished | Randall |
 | 2026-12-27 | Keep the Fork's bottom tier as it is for now. Whether the way back is a fair price or a chore stays open until other people have played it | It hasn't been played long enough to say, and guessing what other players will think isn't worth it | Randall |
 | 2026-12-27 | The joined run passes for now: all four courses in a row, the fade between them, and all four times at the end | It's good for now, and could use some minor polish later | Randall |

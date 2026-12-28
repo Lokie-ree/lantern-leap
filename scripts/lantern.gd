@@ -10,6 +10,13 @@ extends Area2D
 const TILE: float = 16.0
 ## How strong its light is in the dark.
 const LIGHT: float = 0.8
+## Drawn by tools/make_lanterns.gd: unlit, then the warm flame's pictures, then the steady cool one.
+const PICTURES: Texture2D = preload("res://art/lanterns.png")
+const CHAIN: Texture2D = preload("res://art/lantern_chain.png")
+const GLOW: Texture2D = preload("res://art/glow.png")
+const PICTURE_SIZE: Vector2 = Vector2(11.0, 14.0)
+## From the lantern's top left corner to the middle of its glass.
+const GLASS: Vector2 = Vector2(5.0, 9.0)
 
 @export var steady: bool = false:
 	set(value):
@@ -18,7 +25,11 @@ const LIGHT: float = 0.8
 @export_group("Look")
 @export var warm: Color = Color(1.0, 0.72, 0.3)
 @export var cool: Color = Color(0.56, 0.66, 0.83)
-@export var unlit: Color = Color(0.23, 0.26, 0.35)
+## How far the glow around it spreads, in pixels, and how strong it is.
+@export var glow: float = 30.0
+@export_range(0.0, 1.0, 0.05) var glow_strength: float = 0.4
+## Pictures of the flame per second.
+@export var flicker: float = 9.0
 ## How far its light reaches in the dark, in tiles.
 @export var reach: float = 5.0
 @export_group("Flare (the moment you light it)")
@@ -41,6 +52,7 @@ var _sparks: CPUParticles2D
 var _flaring: Tween
 ## 1 the moment it lights, then fading to 0.
 var _flare: float = 0.0
+var _picture: int = 0
 
 
 func _ready() -> void:
@@ -55,6 +67,7 @@ func _ready() -> void:
 	_light = Dark.make_light(cool if steady else warm, LIGHT)
 	_light.texture_scale = reach * TILE * 2.0 / Dark.TEXTURE_SIZE
 	add_child(_light)
+	_hang_chain()
 	if not steady:
 		_make_sparks()
 	var box := RectangleShape2D.new()
@@ -64,6 +77,28 @@ func _ready() -> void:
 	add_child(shape)
 	body_entered.connect(_on_body_entered)
 	put_out()
+
+
+## Only a flame you lit flickers. Each one starts from its own place, so they don't move together.
+func _process(_delta: float) -> void:
+	if steady or not lit:
+		return
+	var flames: int = roundi(PICTURES.get_width() / PICTURE_SIZE.x) - 2
+	var now: int = 1 + posmod(int(Time.get_ticks_msec() / 1000.0 * flicker + position.x), flames)
+	if now != _picture:
+		_picture = now
+		queue_redraw()
+
+
+## Its z_index puts it behind the rock, so the chain never crosses a ceiling.
+func _hang_chain() -> void:
+	var chain := Sprite2D.new()
+	chain.texture = CHAIN
+	chain.centered = false
+	chain.position = -GLASS + Vector2(4.0, -CHAIN.get_height())
+	chain.material = material
+	chain.z_index = -1
+	add_child(chain)
 
 
 func _on_body_entered(body: Node2D) -> void:
@@ -128,10 +163,17 @@ func _refresh() -> void:
 
 func _draw() -> void:
 	var glows: bool = lit or steady
-	var color: Color = unlit if not glows else (cool if steady else warm)
+	var color: Color = cool if steady else warm
 	if glows:
-		for ring: int in 4:
-			draw_circle(Vector2.ZERO, 22.0 * (1.0 + 0.6 * _flare) * (1.0 - ring * 0.22), Color(color, 0.05 + 0.08 * _flare))
+		var reach_now: float = glow * (1.0 + 0.6 * _flare)
+		var box := Rect2(-Vector2.ONE * reach_now, Vector2.ONE * reach_now * 2.0)
+		draw_texture_rect(GLOW, box, false, Color(color, minf(glow_strength + 0.4 * _flare, 1.0)))
 	if _flare > 0.0:
 		draw_arc(Vector2.ZERO, lerpf(flare_ring, 6.0, _flare), 0.0, TAU, 40, Color(color, 0.7 * _flare), 1.5, true)
-	draw_rect(Rect2(-3.0, -4.0, 6.0, 8.0), color.lerp(Color.WHITE, _flare))
+	var last: int = roundi(PICTURES.get_width() / PICTURE_SIZE.x) - 1
+	var picture: int = last if steady else (maxi(_picture, 1) if lit else 0)
+	var part := Rect2(Vector2(picture * PICTURE_SIZE.x, 0.0), PICTURE_SIZE)
+	draw_texture_rect_region(PICTURES, Rect2(-GLASS, PICTURE_SIZE), part)
+	if _flare > 0.0:
+		# The glass goes white for a moment as it catches.
+		draw_rect(Rect2(-2.0, -3.0, 5.0, 6.0), Color(1.0, 1.0, 1.0, _flare))

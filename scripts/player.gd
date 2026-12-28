@@ -24,6 +24,8 @@ signal placed
 const TILE: float = 16.0
 ## How crumbling floors find the runner.
 const GROUP: String = "player"
+## The same soft glow the lanterns have, drawn by tools/make_lanterns.gd.
+const GLOW: Texture2D = preload("res://art/glow.png")
 
 @export_group("Running (tiles, seconds)")
 ## Fastest you can run.
@@ -226,5 +228,6 @@ func _draw() -> void:
 	var share: float = pow(speed_share(), 3.0)
 	var hand := Vector2(-7.0 if _sprite.flip_h else 7.0, 1.5)
 	var glow: float = lerpf(glow_slow, glow_fast, share) + glow_per_note * light
-	for ring: int in 4:
-		draw_circle(hand, glow * (1.0 - ring * 0.22), Color(lantern_color, lerpf(0.06, 0.14, share)))
+	# The soft picture fades toward its rim, so it's stretched a little to look as wide as it says.
+	var reach: Vector2 = Vector2.ONE * glow * 1.4
+	draw_texture_rect(GLOW, Rect2(hand - reach, reach * 2.0), false, Color(lantern_color, lerpf(0.35, 0.7, share)))
