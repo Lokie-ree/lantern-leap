@@ -131,9 +131,9 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
   - Questions for the playtest: do you want another run after a full one? At the big gaps, did being ahead or behind change what you tried? Does the switchback feel like a fair price?
 - [ ] With the courses joined into one run: does anyone pick the light? Then Randall picks the twist
 - [ ] **Next up:** Course 4, the finished Fork. Its big gap uses Ledge's shape, with a tier at stake. Built in small pieces, each waiting for a pass:
-  - [ ] **The crumbling bridge.** Built 2026-12-27: the eight tiles under the low rock now fall 0.35 s after you touch them, where the rough version had plain floor
+  - [x] **The crumbling bridge. Pass 2026-12-27.** Built 2026-12-27: the eight tiles under the low rock now fall 0.35 s after you touch them, where the rough version had plain floor
     - Running through costs nothing: the best scripted line is still 14.17 s. Let go of the stick for more than about 0.18 s and you drop to the middle, which finishes in 17.67 s. The third lantern hangs just past the low rock, over the crumbling tiles
-    - Question for the playtest: does it change how you play the stretch after the tunnel?
+    - Playtest 2026-12-27: it feels fine. Something still feels missing between lanterns 2 and 3
   - [ ] The bottom tier, where the middle's dip is now
   - [ ] Paint it with tiles
 
