@@ -7,8 +7,8 @@ extends Node2D
 
 const TILE: float = 16.0
 
-## Which way you went, on a course with tiers. The bottom tier's "Safe" comes with the finished Fork.
-enum Route { NONE, MIDDLE, TRIED_THE_TOP, FAST }
+## Which way you went, on a course with tiers. "Safe" is the bottom tier.
+enum Route { NONE, SAFE, MIDDLE, TRIED_THE_TOP, FAST }
 
 ## This course's name, trick and medal times, from courses/.
 @export var data: CourseData
@@ -42,6 +42,8 @@ enum Route { NONE, MIDDLE, TRIED_THE_TOP, FAST }
 ## Where the middle tier stops running underneath. Any drop from the top after this is still the top route:
 ## the hook under the last bridge, and the way down to the finish.
 @export var top_ends: float = 0.0
+## Land below this and you're on the bottom tier. The finish's own floor has to be above it.
+@export var bottom_depth: float = 0.0
 
 ## Fixed steps since your first move.
 var steps: int = 0
@@ -49,9 +51,10 @@ var running: bool = false
 var finished: bool = false
 ## What this run earned. NONE until you reach the finish post.
 var medal: CourseData.Medal = CourseData.Medal.NONE
-## Both stay true for the rest of the run, so where you are at the finish can't change your route.
+## All three stay true for the rest of the run, so where you are at the finish can't change your route.
 var _past_tunnel: bool = false
 var _lost_top: bool = false
+var _lost_middle: bool = false
 ## True if the dark switch was flipped mid-run. Such a run sets no best.
 var _mixed: bool = false
 var _was_dark: bool = false
@@ -151,7 +154,9 @@ func route() -> Route:
 		return Route.NONE
 	if not _lost_top:
 		return Route.FAST
-	return Route.TRIED_THE_TOP if _past_tunnel else Route.MIDDLE
+	if _past_tunnel:
+		return Route.TRIED_THE_TOP
+	return Route.SAFE if _lost_middle else Route.MIDDLE
 
 
 static func route_name(way: Route) -> String:
@@ -194,6 +199,8 @@ func _on_landed(from: Vector2) -> void:
 	if from.y < miss_depth * TILE and _player.position.y > miss_depth * TILE and not _past_the_top() and not _going_down():
 		_lost_top = true
 		_set_light(_player.light - miss_cost)
+	if bottom_depth > 0.0 and _player.position.y > bottom_depth * TILE:
+		_lost_middle = true
 	if _bridge != null and _bridge.is_open and (not _bridge.spends_light or _bridge.spent or _bridge.holds(_feet())):
 		return  # the bridge caught you, or would have for free, so it wasn't a gamble
 	var middle: float = (skip.x + skip.y) / 2.0 * TILE
@@ -232,6 +239,7 @@ func _restart() -> void:
 	_mixed = false
 	_past_tunnel = false
 	_lost_top = false
+	_lost_middle = false
 	_player.miss_drop = _miss_drop
 	Run.reset()
 	_end.hide()

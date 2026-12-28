@@ -2,7 +2,7 @@ extends Node2D
 ## A scripted runner takes the rough Fork's routes from start to finish, times them, and checks the route
 ## label on the end screen. Run it after changing the player or the Fork:
 ## "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/fork_check.tscn
-## To run one part, add "-- top", "-- light", "-- safe", "-- falls", "-- crumble" or "-- roof" to the end.
+## To run one part, add "-- top", "-- light", "-- safe", "-- falls", "-- crumble", "-- bottom" or "-- roof" to the end.
 
 const TILE: float = 16.0
 const FORK: PackedScene = preload("res://scenes/courses/fork.tscn")
@@ -23,8 +23,10 @@ const HOOK: Array = [103.0, 11, 6]
 ## The same stretches, reaching for the lantern in each one.
 const GAP_1_LANTERN: Array = [["jump", 12.84, 24]]
 const LOW_ROCK_LANTERN: Array = [["jump", 52.76, 24]]
-## The middle's dip, with a press short enough to slip under the low ceiling.
+## The middle's gap, with a press short enough to slip under the low ceiling.
 const DIP: Array = [["jump", 63.6, 10]]
+## Where to jump on the bottom tier: up to the shelf, then up to the way out.
+const CLIMBS: Array = [99.4, 70.6]
 
 var _course: Course
 var _player: Player
@@ -68,6 +70,8 @@ func _checks(only: PackedStringArray) -> void:
 		await _check_falls()
 	if only.is_empty() or "crumble" in only:
 		await _check_crumble()
+	if only.is_empty() or "bottom" in only:
+		await _check_bottom()
 	if only.is_empty() or "roof" in only:
 		await _check_roof()
 
@@ -217,7 +221,13 @@ func _check_falls() -> void:
 	print("Fall at the big gap: %.2f s" % last)
 	_check("Falling at the big gap reads as tried the top", _label() == "tried the top")
 	var dipped: float = await _play([])
-	print("Fall at the first gap, then drop into the dip: %.2f s" % dipped)
+	print("Fall at the first gap, then to the bottom: %.2f s" % dipped)
+	_check("Falling twice before the tunnel reads as safe", _label() == "safe")
+	var tried: float = await _play(GAP_1 + PIT)
+	print("Fall at the second gap, then to the bottom: %.2f s" % tried)
+	_check("The bottom after trying the top still reads as tried the top", _label() == "tried the top")
+	# The Brief's target is 8 s over the 13.70 s top route, give or take 1 s.
+	_check("The bottom takes about as long as the Brief wants", absf(dipped - 21.7) <= 1.0)
 	var mashed: float = await _play([], true)
 	print("Hold right and mash jump the whole way: %.2f s, %s" % [mashed, _label()])
 	_check("Every fall still finishes", maxf(maxf(first, second), maxf(last, maxf(dipped, mashed))) < INF)
@@ -250,9 +260,33 @@ func _check_crumble() -> void:
 	_check("A restart puts the whole floor back", tiles.get_used_cells().size() == whole)
 
 
+## How forgiving the middle's gap and the bottom's two climbs are.
+func _check_bottom() -> void:
+	for hold: int in [3, 6, 10, FULL]:
+		var spots: int = 0
+		for late: int in 30:
+			await _play([["jump", 60.6 + late * 0.15, hold]], false, 75.0)
+			spots += 1 if _player.position.y < 7.0 * TILE else 0
+		print("Jump the middle's gap, holding for %.2f s: a window of %.2f s" % [hold / 60.0, spots / 60.0])
+		_check("The middle's gap is forgiving", spots >= 10)
+	var best: float = INF
+	var ways: Array[int] = [0, 0]
+	# From the near edge of each hole to standing against the wall behind it.
+	for spot: int in 7:
+		var up: float = await _play([], false, INF, HOOK, [98.4 + spot * 0.2, CLIMBS[1]])
+		var out: float = await _play([], false, INF, HOOK, [CLIMBS[0], 71.6 - spot * 0.2])
+		best = minf(best, minf(up, out))
+		print("  up from %.1f: %.2f   out from %.1f: %.2f" % [98.4 + spot * 0.2, up, 71.6 - spot * 0.2, out])
+		ways[0] += 1 if up < INF else 0
+		ways[1] += 1 if out < INF else 0
+	print("Climbs that work: %d of 7 spots up to the shelf, %d of 7 to the way out. Best %.2f s" % [ways[0], ways[1], best])
+	# The runner always retries from the same spot, so one bad spot can trap it. A person would move.
+	_check("Both climbs work from nearly anywhere in the hole", mini(ways[0], ways[1]) >= 6)
+
+
 ## Plays a list of moves to the finish, or only as far as "until" on the top. Gives the time, or INF if the
 ## runner never got there.
-func _play(moves: Array, mash: bool = false, until: float = INF, hook: Array = HOOK) -> float:
+func _play(moves: Array, mash: bool = false, until: float = INF, hook: Array = HOOK, climbs: Array = CLIMBS) -> float:
 	await _restart()
 	var next: int = 0
 	var hold: int = 0
@@ -261,6 +295,7 @@ func _play(moves: Array, mash: bool = false, until: float = INF, hook: Array = H
 	var back: bool = false
 	var turned: int = -1
 	var climbed: int = -1
+	var climbing: int = 0
 	for step: int in 1500:
 		var x: float = _player.position.x / TILE
 		var feet: float = _player.position.y / TILE + 0.75
@@ -273,9 +308,7 @@ func _play(moves: Array, mash: bool = false, until: float = INF, hook: Array = H
 			else:
 				left = moves[next][2]
 			next += 1
-		# Off the dip's floor, and turning around on the way back.
-		if x > 65.5 and x < 69.0 and feet > 8.9 and _player.is_on_floor():
-			hold = FULL
+		# Turning around on the middle's way back.
 		if feet > 8.9 and feet < 9.1 and x > 84.0 and x < 96.0:
 			back = true
 		elif feet > 12.9:
@@ -284,6 +317,18 @@ func _play(moves: Array, mash: bool = false, until: float = INF, hook: Array = H
 			hold = 2 if step % 34 < 30 else 0
 		var way: int = -1 if back or left > 0 else 1
 		left = maxi(left - 1, 0)
+		# The bottom tier: run right, jump and turn onto the shelf, run back left, jump and turn onto the way out.
+		if not mash and feet > 13.1:
+			if _player.is_on_floor() and feet > 18.9 and x >= climbs[0]:
+				hold = FULL
+				climbing = 1
+			elif _player.is_on_floor() and feet < 16.1 and x <= climbs[1]:
+				hold = FULL
+				climbing = 2
+			elif _player.is_on_floor() and hold == 0:
+				# Missed a climb: line up and try again.
+				climbing = 0 if feet > 18.9 else 1
+			way = -1 if climbing == 1 else 1
 		if not mash:
 			if turned < 0 and x >= hook[0] and x < 105.0 and feet > 4.5 and feet < 6.2:
 				turned = 0
