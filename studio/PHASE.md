@@ -132,7 +132,7 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
 - [x] **A fix: the odd tune on the bottom route.** Reported from a playtest of Low Roof, 2026-12-27. Jumping along the floor under a skip played the chord meant for landing the skip itself, on all four courses. Now only a jump from the top route plays it. No times change. **Pass, 2026-12-28**
 - [x] **A fix: the stutter on the first switch to dark. Pass, 2026-12-28.** Reported from a playtest, 2026-12-28, on every course. The browser was building its shaders the first time a light touched something. Now the title builds them all while the game loads. In a fresh Chrome on the computer, the longest frame at the first switch went from 324 ms to 7 ms, and loading takes about a second longer. Not measured on a phone
 - [ ] With the courses joined into one run: does anyone pick the light? Then Randall picks the twist
-- [ ] **Next up:** Course 4, the finished Fork. Its big gap uses Ledge's shape, with a tier at stake. Built in small pieces, each waiting for a pass:
+- [x] Course 4, the finished Fork. Its big gap uses Ledge's shape, with a tier at stake. Built in small pieces, each waiting for a pass:
   - [x] **The crumbling bridge. Pass 2026-12-27.** Built 2026-12-27: the eight tiles under the low rock now fall 0.35 s after you touch them, where the rough version had plain floor
     - Running through costs nothing: the best scripted line is still 14.17 s. Let go of the stick for more than about 0.18 s and you drop to the middle, which finishes in 17.67 s. The third lantern hangs just past the low rock, over the crumbling tiles
     - Playtest 2026-12-27: it feels fine. Something still feels missing between lanterns 2 and 3
@@ -147,16 +147,33 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
     - The end screen can now say "safe", for a run that reached the bottom without getting past the tunnel entrance
     - Question for the playtest: does the way back feel like a fair price, or a chore? (The same question is still open for Bridge)
     - Playtest 2026-12-27: not played long enough to say. Rather than guess what other players will think, it stays as it is, and new players answer the question
-  - [ ] Paint it with tiles
-- [ ] **Paint the courses,** one small PR each, in the order Ledge, Low Roof, Bridge, the Fork. Only the look changes: every tile sits where it did
+  - [x] Paint it with tiles. **Pass, 2026-12-28**
+- [x] **Paint the courses,** one small PR each, in the order Ledge, Low Roof, Bridge, the Fork. Only the look changes: every tile sits where it did
   - [x] Ledge, 2026-12-28: jagged slate, and a new runner, lanterns, gate and bridge of light, which all four courses share. The results wait half a second so you see the gate light up. **Pass, 2026-12-28**
   - [x] Low Roof, 2026-12-28, in slate. **Pass, 2026-12-28**. An earlier look, lit edges, was tried first and dropped for the slate
     - Still to watch with new players: with the lights on, do they see the low lip in time, now that it isn't a lighter color?
   - [x] Bridge, 2026-12-28, in slate. **Pass, 2026-12-28**. It has new art for the crumbling floor, which the Fork shares: pale, broken slate with gaps in it. Its cracks light up when you step on it, and it falls in chunks
     - Still to watch with new players: can they tell the crumbling floor from solid rock before they land on it?
-  - [ ] The Fork (the same item as "Paint it with tiles" above). Built in slate 2026-12-28, ready to play
+  - [x] The Fork, 2026-12-28, in slate (the same item as "Paint it with tiles" above). **Pass, 2026-12-28**
     - A few scripted times moved by 0.03 to 0.1 s. On the plain blocks, stopping exactly flush with the first pit's edge got the runner stuck, sliding slowly down the wall. On tiles they stay standing, so the script now picks a different best timing there
-    - Question for the playtest: with every tier in the same slate, can you still tell where each route goes?
+    - Still to watch with new players: with every tier in the same slate, can they still tell where each route goes?
+  - Playtest 2026-12-28, on touch, two full runs of the fully painted version. Lights on: **46.73 s** (9.68, 9.48, 11.27, 16.30), fast, with gold on Low Roof and Bridge. Then lights off: 54.45 s (9.88, 11.82, 15.93, 16.82), fast. The day before it was the other way around: the dark run was faster. The faster run has been a different mode each day, so there's no sign yet that the dark is easier or harder
+
+## Where it stands, 8 days before students play (2026-12-28)
+**Built:** all four courses, painted and joined, with splits, medals, saved bests and the Fork's route label.
+
+**Proposed order to v0.5, not decided:**
+1. Watch new players first. Fix only what's broken or what stops more than one of them
+2. Paint the title and end screens. The title still has the old plain lantern, and the results sit on top of the gate
+3. Pick the twist. Two candidates are already in the game: light that opens bridges, and the dark switch
+4. Try it on an iPhone or iPad, and on a controller, all the way through
+5. Finish: the "what I learned" note, the done checklist, and the v0.5 tag. Then no more changes before January 5
+
+**Known gaps:**
+- Every time logged since the courses were joined comes from one experienced player. How hard it is for a new player isn't known
+- The playtest question needs players who finish with "tried the top". If most new players finish "safe" or "middle", the session won't answer it
+- `AnimationPlayer` is part of the learning goal, and nothing uses it yet
+- It isn't known whether the game opens on the school's network and devices
 
 ## For later sittings
 - Try the game on a real iPhone before the student playtest
