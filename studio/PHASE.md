@@ -146,6 +146,11 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
     - Question for the playtest: does the way back feel like a fair price, or a chore? (The same question is still open for Bridge)
     - Playtest 2026-12-27: not played long enough to say. Rather than guess what other players will think, it stays as it is, and new players answer the question
   - [ ] Paint it with tiles
+- [ ] **Paint the courses**, one small PR each, in the order Low Roof, Bridge, the Fork. Only the look changes: every tile sits where its block did
+  - [ ] Low Roof. Built 2026-12-27, ready to play. Its check prints the same times and windows as before. The bluish rock on the lower route and the lighter lip are gone, so the light does the showing
+    - Question for the playtest: with the lights on, do you still see the low lip in time?
+  - [ ] Bridge
+  - [ ] The Fork (the same item as "Paint it with tiles" above)
 
 ## For later sittings
 - Try the game on a real iPhone before the student playtest
