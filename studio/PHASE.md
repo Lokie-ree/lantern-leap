@@ -148,7 +148,8 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
   - [ ] Paint it with tiles
 - [ ] **Paint the courses,** one small PR each, in the order Ledge, Low Roof, Bridge, the Fork. Only the look changes: every tile sits where it did
   - [x] Ledge, 2026-12-28: jagged slate, and a new runner, lanterns, gate and bridge of light, which all four courses share. The results wait half a second so you see the gate light up. **Pass, 2026-12-28**
-  - [ ] Low Roof
+  - [ ] Low Roof. Built in slate 2026-12-28, ready to play. An earlier look, lit edges, was tried first and dropped for the slate
+    - Question for the playtest: with the lights on, do you see the low lip in time, now that it isn't a lighter color?
   - [ ] Bridge, with art for the crumbling floor
   - [ ] The Fork (the same item as "Paint it with tiles" above)
 
