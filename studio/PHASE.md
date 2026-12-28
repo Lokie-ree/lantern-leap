@@ -134,6 +134,9 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
   - [x] **The crumbling bridge. Pass 2026-12-27.** Built 2026-12-27: the eight tiles under the low rock now fall 0.35 s after you touch them, where the rough version had plain floor
     - Running through costs nothing: the best scripted line is still 14.17 s. Let go of the stick for more than about 0.18 s and you drop to the middle, which finishes in 17.67 s. The third lantern hangs just past the low rock, over the crumbling tiles
     - Playtest 2026-12-27: it feels fine. Something still feels missing between lanterns 2 and 3
+  - [ ] **A hop between lanterns 2 and 3** (round 1, built 2026-12-27). After the jump at tile 33 there was nothing to press for about 2.2 s if you go for lantern 3. Now that jump lands on five crumbling tiles, then there's a 4-tile hole before the low rock. It's the crumble piece that passed in the gym, with the low rock just after the hole instead of over it
+    - The best scripted line is still 14.17 s. The hop's window is 0.17 s with a very short press, 0.22 s with a short one and 0.47 s with a full one. Miss it and you drop to the middle
+    - Question for the playtest: does that stretch feel finished now, or just busier?
   - [ ] The bottom tier, where the middle's dip is now
   - [ ] Paint it with tiles
 
