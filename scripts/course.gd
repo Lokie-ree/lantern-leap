@@ -1,6 +1,6 @@
 class_name Course
 extends Node2D
-## One course: a clock from your first move to the finish post. Restart puts you back at the start.
+## One course: a clock from your first move to the gate. Restart puts you back at the start.
 ##
 ## When you finish, the Run autoload saves your best. On a whole run, the Fade autoload then takes you to the
 ## next course, and after the last one the end screen shows how you did.
@@ -12,23 +12,16 @@ enum Route { NONE, SAFE, MIDDLE, TRIED_THE_TOP, FAST }
 
 ## This course's name, trick and medal times, from courses/.
 @export var data: CourseData
-## The finish post, in tiles.
-@export var finish: int = 80:
-	set(value):
-		finish = value
-		queue_redraw()
+## The middle of the gate, in tiles. You finish as you pass it.
+@export var finish: int = 80
 ## How many tiles below the start the finish line's floor is.
-@export var finish_floor: int = 0:
-	set(value):
-		finish_floor = value
-		queue_redraw()
+@export var finish_floor: int = 0
 ## The skip's gap, from edge to edge in tiles. Landing it plays its own chord.
 @export var skip: Vector2 = Vector2.ZERO
 ## How many tiles lower the skip's far side may be.
 @export var skip_drop: float = 1.0
 ## Past this tile, dropping is the way down to the finish, so it doesn't count as a miss. 0 if there isn't one.
 @export var way_down: float = 0.0
-@export var post_color: Color = Color(0.32, 0.39, 0.5)
 @export_group("Light (trial)")
 ## How many notes of light a miss costs you. Your light never drops below your own lantern.
 @export var miss_cost: int = 2
@@ -49,7 +42,7 @@ enum Route { NONE, SAFE, MIDDLE, TRIED_THE_TOP, FAST }
 var steps: int = 0
 var running: bool = false
 var finished: bool = false
-## What this run earned. NONE until you reach the finish post.
+## What this run earned. NONE until you reach the gate.
 var medal: CourseData.Medal = CourseData.Medal.NONE
 ## All three stay true for the rest of the run, so where you are at the finish can't change your route.
 var _past_tunnel: bool = false
@@ -60,6 +53,7 @@ var _mixed: bool = false
 var _was_dark: bool = false
 ## The lanterns you have to reach, from left to right. Each one plays its own note.
 var _tune: Array[Lantern] = []
+var _gate: Gate
 
 @onready var _player: Player = $Player
 @onready var _camera: FollowCamera = $Camera
@@ -83,6 +77,7 @@ func _ready() -> void:
 		_bridge.opened.connect(Sfx.play.bind("skip"))
 	_end.go_again.connect(_restart)
 	_write_tune()
+	_build_gate()
 	_was_dark = _dark.on
 	_player.hands_off = Fade.busy
 	_show()
@@ -173,7 +168,16 @@ func _write_tune() -> void:
 		_tune[i].note = i + 1
 
 
+## First in line among the children, so it's drawn behind the rock and the runner.
+func _build_gate() -> void:
+	_gate = Gate.new()
+	_gate.position = Vector2(finish, finish_floor) * TILE
+	add_child(_gate)
+	move_child(_gate, 0)
+
+
 func _finish() -> void:
+	_gate.light_up()
 	medal = data.medal_for(seconds())
 	_player.hands_off = true
 	_hud.hide()
@@ -267,7 +271,3 @@ func _show() -> void:
 	if not _is_first():
 		text += "   run %.2f" % Run.in_seconds(Run.sum(Run.splits) + steps)
 	_label.text = text
-
-
-func _draw() -> void:
-	draw_rect(Rect2(finish * TILE - 1.0, (finish_floor - 4.0) * TILE, 2.0, 4.0 * TILE), post_color)
