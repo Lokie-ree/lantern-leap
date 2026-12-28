@@ -130,7 +130,12 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
   - Playtest 2026-12-27, on touch, the first two full runs: 51.65 s (9.45, 12.35, 13.28, 16.57), then 51.62 s (9.97, 11.58, 11.27, 18.80). The second run reached the Fork about 2.26 s ahead and gave nearly all of it back there when focus slipped. Low Roof is a large step up in difficulty from Ledge: neither run earned a medal on it. The Fork is the only course that seems unfinished. The joined run is good for now, and could use minor polish later. Still no verdict on the switchback
   - Questions for the playtest: do you want another run after a full one? At the big gaps, did being ahead or behind change what you tried? Does the switchback feel like a fair price?
 - [ ] With the courses joined into one run: does anyone pick the light? Then Randall picks the twist
-- [ ] **Next up:** Course 4, the finished Fork. Its big gap uses Ledge's shape, with a tier at stake
+- [ ] **Next up:** Course 4, the finished Fork. Its big gap uses Ledge's shape, with a tier at stake. Built in small pieces, each waiting for a pass:
+  - [x] **The crumbling bridge. Pass 2026-12-27.** Built 2026-12-27: the eight tiles under the low rock now fall 0.35 s after you touch them, where the rough version had plain floor
+    - Running through costs nothing: the best scripted line is still 14.17 s. Let go of the stick for more than about 0.18 s and you drop to the middle, which finishes in 17.67 s. The third lantern hangs just past the low rock, over the crumbling tiles
+    - Playtest 2026-12-27: it feels fine. Something still feels missing between lanterns 2 and 3
+  - [ ] The bottom tier, where the middle's dip is now
+  - [ ] Paint it with tiles
 
 ## For later sittings
 - Try the game on a real iPhone before the student playtest
