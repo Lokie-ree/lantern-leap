@@ -31,12 +31,12 @@ Small 2D Godot run-and-jump racer, the last of the Lantern trilogy (Drift, Echo,
 - Change values in the scene or the Inspector. Change script defaults only when the new value should apply everywhere.
 
 ## Project conventions
-- Scripts live in `scripts/`, scenes in `scenes/`. The game starts in `scenes/title.tscn`, which opens the first course. Until the courses are joined, `#fork` at the end of the web address (or `-- fork` on the command line) opens the rough Fork instead, and `#roof` opens Low Roof. `#gym` (or `-- gym`) opens the piece gym, for trying a piece on a phone. Each obstacle is its own scene in `scenes/pieces/`, playable in `scenes/piece_gym.tscn` (open it in the editor and press F6). Courses in `scenes/courses/` get painted from the ones that pass, on a `TileMapLayer` that uses `art/cave_tiles.tres`.
+- Scripts live in `scripts/`, scenes in `scenes/`. The game starts in `scenes/title.tscn`, which opens the first course. Until the courses are joined, `#fork` at the end of the web address (or `-- fork` on the command line) opens the rough Fork instead, `#roof` opens Low Roof, and `#bridge` opens Bridge. `#gym` (or `-- gym`) opens the piece gym, for trying a piece on a phone. Each obstacle is its own scene in `scenes/pieces/`, playable in `scenes/piece_gym.tscn` (open it in the editor and press F6). Courses in `scenes/courses/` get painted from the ones that pass, on a `TileMapLayer` that uses `art/cave_tiles.tres`.
 - Each course has one `CourseData` file in `courses/`: its name, scene, trick, version and medal times. Change medal times there, in the Inspector. When a course gets easier or harder, raise its `version`, so bests from the old one stop counting.
 - Autoloads: `Touch` (fingers into named actions), `Sfx` (every sound, by name, made in code by `scripts/tone.gd`) and `Run` (each course's best, the run count, the input used, and the save file). `Run` gets the splits and the whole-run clock next.
 - Tests that finish a course point `Run.save_path` at a file of their own, so they never touch real bests.
 - The player only sends signals (`landed`, `dropped`, `lantern_lit`...). `scripts/feel.gd` listens and does the sounds, dust and squash, so feel work never touches the jump.
-- Crumbling floor is a `TileMapLayer` of its own with `scripts/crumble.gd` on it: every tile painted there falls 0.35 s after you touch it. Anything that restarts a run also calls `regrow` on the `crumbles` group. The gym does. `scripts/course.gd` doesn't yet, so add it with Bridge.
+- Crumbling floor is a `TileMapLayer` of its own with `scripts/crumble.gd` on it: every tile painted there falls 0.35 s after you touch it. Anything that restarts a run also calls `regrow` on the `crumbles` group. The gym and `scripts/course.gd` both do.
 - One tile is 16 px. Every course edge sits on the tile grid. Sizes and times in the Brief are in tiles and seconds.
 - Clock and physics count fixed steps, never screen frames.
 - The web build lives in `web/`, committed so Vercel can serve it. Rebuild it whenever the game changes, then commit it: `"C:\Tools\Godot\Godot_v4.7.2-stable_win64.exe" --headless --path . --export-release "Web" web/index.html`
@@ -86,6 +86,12 @@ Low Roof has its own too. It must end with `ROOF CHECK PASSED`. Add `-- gaps`, `
 
 ```
 "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/roof_check.tscn
+```
+
+So does Bridge. It must end with `BRIDGE CHECK PASSED`. Add `-- gaps`, `-- top`, `-- drop`, `-- miss` or `-- falls` to run one part:
+
+```
+"C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/bridge_check.tscn
 ```
 
 After changing a course file in `courses/`, check it. It must end with `MEDAL CHECK PASSED`:

@@ -15,6 +15,8 @@ const FIRST: CourseData = preload("res://courses/ledge.tres")
 const FORK: CourseData = preload("res://courses/fork.tres")
 ## The same for Low Roof, with #roof or "-- roof".
 const ROOF: CourseData = preload("res://courses/low_roof.tres")
+## And for Bridge, with #bridge or "-- bridge".
+const BRIDGE: CourseData = preload("res://courses/bridge.tres")
 ## The piece gym, for trying a new piece on a phone. It opens the same way, with #gym or "-- gym".
 const GYM: String = "res://scenes/piece_gym.tscn"
 
@@ -35,7 +37,7 @@ var _busy: bool = false
 ## 0 is dark, 1 is fully lit.
 var _lit: float = 0.0
 
-@onready var _course: CourseData = FORK if _asked_for("fork") else ROOF if _asked_for("roof") else FIRST
+@onready var _course: CourseData = FORK if _asked_for("fork") else ROOF if _asked_for("roof") else BRIDGE if _asked_for("bridge") else FIRST
 @onready var _to_gym: bool = _asked_for("gym")
 @onready var _lantern: Control = %Lantern
 @onready var _best: Label = %Best

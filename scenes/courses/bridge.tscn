@@ -1,0 +1,236 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/course.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/block.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/crumble.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/lantern.gd" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="5"]
+[ext_resource type="Script" path="res://scripts/follow_camera.gd" id="6"]
+[ext_resource type="Script" path="res://scripts/dark.gd" id="7"]
+[ext_resource type="Resource" path="res://courses/bridge.tres" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/end_screen.tscn" id="9"]
+[ext_resource type="TileSet" path="res://art/cave_tiles.tres" id="10"]
+
+[sub_resource type="CanvasItemMaterial" id="glow"]
+light_mode = 1
+
+[node name="Bridge" type="Node2D"]
+script = ExtResource("1")
+data = ExtResource("8")
+finish = 100
+finish_floor = 9
+skip = Vector2(70, 77)
+way_down = 92.0
+
+[node name="Rock" type="Node2D" parent="."]
+
+[node name="Start" type="StaticBody2D" parent="Rock"]
+position = Vector2(-640, 0)
+script = ExtResource("2")
+tiles = Vector2i(48, 20)
+
+[node name="Under1" type="StaticBody2D" parent="Rock"]
+position = Vector2(128, 16)
+script = ExtResource("2")
+tiles = Vector2i(4, 19)
+
+[node name="Between" type="StaticBody2D" parent="Rock"]
+position = Vector2(192, 0)
+script = ExtResource("2")
+tiles = Vector2i(4, 20)
+
+[node name="Under2" type="StaticBody2D" parent="Rock"]
+position = Vector2(256, 32)
+script = ExtResource("2")
+tiles = Vector2i(7, 18)
+
+[node name="RunUp" type="StaticBody2D" parent="Rock"]
+position = Vector2(368, 0)
+script = ExtResource("2")
+tiles = Vector2i(5, 20)
+
+[node name="FirstRoof" type="StaticBody2D" parent="Rock"]
+position = Vector2(240, -528)
+script = ExtResource("2")
+tiles = Vector2i(9, 30)
+
+[node name="PitFloor" type="StaticBody2D" parent="Rock"]
+position = Vector2(448, 80)
+script = ExtResource("2")
+tiles = Vector2i(30, 15)
+rock = Color(0.1, 0.17, 0.24, 1)
+
+[node name="LowRock" type="StaticBody2D" parent="Rock"]
+position = Vector2(592, -528)
+script = ExtResource("2")
+tiles = Vector2i(6, 30)
+
+[node name="Ledge" type="StaticBody2D" parent="Rock"]
+position = Vector2(752, 0)
+script = ExtResource("2")
+tiles = Vector2i(6, 1)
+
+[node name="ShelfBack" type="StaticBody2D" parent="Rock"]
+position = Vector2(832, 16)
+script = ExtResource("2")
+tiles = Vector2i(1, 1)
+
+[node name="Shelf" type="StaticBody2D" parent="Rock"]
+position = Vector2(832, 32)
+script = ExtResource("2")
+tiles = Vector2i(3, 1)
+
+[node name="Near" type="StaticBody2D" parent="Rock"]
+position = Vector2(928, 0)
+script = ExtResource("2")
+tiles = Vector2i(4, 20)
+
+[node name="TunnelFloor" type="StaticBody2D" parent="Rock"]
+position = Vector2(992, 144)
+script = ExtResource("2")
+tiles = Vector2i(78, 11)
+rock = Color(0.1, 0.17, 0.24, 1)
+
+[node name="Post" type="StaticBody2D" parent="Rock"]
+position = Vector2(1104, 16)
+script = ExtResource("2")
+tiles = Vector2i(1, 5)
+
+[node name="TunnelRoof" type="StaticBody2D" parent="Rock"]
+position = Vector2(1104, 96)
+script = ExtResource("2")
+tiles = Vector2i(24, 1)
+
+[node name="FarSide" type="StaticBody2D" parent="Rock"]
+position = Vector2(1232, 0)
+script = ExtResource("2")
+tiles = Vector2i(6, 3)
+
+[node name="SwitchShelf" type="StaticBody2D" parent="Rock"]
+position = Vector2(1328, 48)
+script = ExtResource("2")
+tiles = Vector2i(6, 1)
+
+[node name="Top" type="StaticBody2D" parent="Rock"]
+position = Vector2(1376, 0)
+script = ExtResource("2")
+tiles = Vector2i(7, 1)
+
+[node name="Wall" type="StaticBody2D" parent="Rock"]
+position = Vector2(1472, 16)
+script = ExtResource("2")
+tiles = Vector2i(1, 5)
+
+[node name="Crumble" type="TileMapLayer" parent="."]
+tile_map_data = PackedByteArray("AAAIAAAAAQAAAAAAAAAJAAAAAQAAAAAAAAAKAAAAAQAAAAAAAAALAAAAAQAAAAAAAAAQAAAAAQAAAAAAAAARAAAAAQAAAAAAAAAVAAAAAQAAAAAAAAAWAAAAAQAAAAAAAAAhAAAAAQAAAAAAAAAiAAAAAQAAAAAAAAAjAAAAAQAAAAAAAAAkAAAAAQAAAAAAAAAlAAAAAQAAAAAAAAAqAAAAAQAAAAAAAAArAAAAAQAAAAAAAAAsAAAAAQAAAAAAAAAtAAAAAQAAAAAAAAAuAAAAAQAAAAAAAAA+AAAAAQAAAAAAAAA/AAAAAQAAAAAAAABAAAAAAQAAAAAAAABBAAAAAQAAAAAAAABCAAAAAQAAAAAAAABDAAAAAQAAAAAAAABEAAAAAQAAAAAAAABFAAAAAQAAAAAAAAA=")
+tile_set = ExtResource("10")
+script = ExtResource("3")
+
+[node name="Lanterns" type="Node2D" parent="."]
+
+[node name="Fast1" type="Area2D" parent="Lanterns"]
+position = Vector2(312, -28)
+script = ExtResource("4")
+pass_size = Vector2(1.2, 1.2)
+
+[node name="Fast2" type="Area2D" parent="Lanterns"]
+position = Vector2(488, -51.2)
+script = ExtResource("4")
+pass_size = Vector2(1.2, 1.2)
+
+[node name="Fast3" type="Area2D" parent="Lanterns"]
+position = Vector2(640, -28)
+script = ExtResource("4")
+pass_size = Vector2(1.2, 1.2)
+
+[node name="Fast4" type="Area2D" parent="Lanterns"]
+position = Vector2(888, -51.2)
+script = ExtResource("4")
+pass_size = Vector2(1.2, 1.2)
+
+[node name="Fast5" type="Area2D" parent="Lanterns"]
+position = Vector2(1264, -14.4)
+script = ExtResource("4")
+pass_size = Vector2(1.2, 1.2)
+
+[node name="Safe1" type="Area2D" parent="Lanterns"]
+position = Vector2(496, 62.4)
+script = ExtResource("4")
+steady = true
+
+[node name="Safe2" type="Area2D" parent="Lanterns"]
+position = Vector2(624, 62.4)
+script = ExtResource("4")
+steady = true
+
+[node name="Safe3" type="Area2D" parent="Lanterns"]
+position = Vector2(752, 62.4)
+script = ExtResource("4")
+steady = true
+
+[node name="Safe4" type="Area2D" parent="Lanterns"]
+position = Vector2(912, 62.4)
+script = ExtResource("4")
+steady = true
+
+[node name="Safe5" type="Area2D" parent="Lanterns"]
+position = Vector2(1056, 126.4)
+script = ExtResource("4")
+steady = true
+
+[node name="Safe6" type="Area2D" parent="Lanterns"]
+position = Vector2(1184, 126.4)
+script = ExtResource("4")
+steady = true
+
+[node name="Safe7" type="Area2D" parent="Lanterns"]
+position = Vector2(1312, 126.4)
+script = ExtResource("4")
+steady = true
+
+[node name="Safe8" type="Area2D" parent="Lanterns"]
+position = Vector2(1440, 126.4)
+script = ExtResource("4")
+steady = true
+
+[node name="Safe9" type="Area2D" parent="Lanterns"]
+position = Vector2(1280, 78.4)
+script = ExtResource("4")
+steady = true
+
+[node name="Safe10" type="Area2D" parent="Lanterns"]
+position = Vector2(1440, 78.4)
+script = ExtResource("4")
+steady = true
+
+[node name="Player" parent="." instance=ExtResource("5")]
+material = SubResource("glow")
+position = Vector2(0, -12)
+miss_drop = 3.2
+
+[node name="Camera" type="Camera2D" parent="."]
+process_callback = 0
+limit_left = -448
+limit_top = -480
+limit_right = 2112
+limit_bottom = 320
+script = ExtResource("6")
+target_path = NodePath("../Player")
+feet_below_middle = -1.0
+
+[node name="Dark" type="Node2D" parent="."]
+script = ExtResource("7")
+target_path = NodePath("../Player")
+
+[node name="EndScreen" parent="." instance=ExtResource("9")]
+
+[node name="Hud" type="CanvasLayer" parent="."]
+
+[node name="Time" type="Label" parent="Hud"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 10.0
+offset_bottom = 34.0
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.75, 0.8, 0.9, 1)
+horizontal_alignment = 1

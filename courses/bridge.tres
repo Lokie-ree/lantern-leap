@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CourseData" format=3]
+
+[ext_resource type="Script" path="res://scripts/course_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Bridge"
+scene = "res://scenes/courses/bridge.tscn"
+trick = "Keep moving"
+version = 1
+gold = 11.4
+silver = 12.2
+bronze = 13.0

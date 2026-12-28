@@ -104,7 +104,7 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
     - Question for the playtest: does the floor make you hurry, or does it feel like decoration?
     - Playtest 2026-12-27: the tiles definitely make you hurry, and should spice up any level they're in. **Pass, 2026-12-27**
 - [x] Fixed 2026-12-27: a jump pressed just before a restart carried into the new run as a hop. It cost the scripted runner 0.14 s on Low Roof. `tests/jump_check.tscn` now checks for it
-- [ ] **Next up:** Course 3, Bridge. Its old skip saves no time either, so it needs a new one, tested as a piece
+- [x] Course 3, Bridge, in plain blocks. **Pass for now, 2026-12-27.** Its old skip saved no time either, so it got a new one, tested as a piece first
   - [x] **The trapdoor**, Bridge's new skip. Built in the piece gym 2026-12-27, as piece 7. The gym now opens on it
     - Eight crumbling tiles, then a 7-tile gap with the switchback under it. Jump the gap, or stop and the floor drops you into a tunnel that runs under everything
     - Timed by a scripted runner (`tests/piece_check.tscn -- trap`): 5.22 s jumping, 5.93 s letting it drop you, 7.28 s missing. So the jump is the better bet if you land it more than about two times in three. The jump's window is 0.13 s
@@ -113,9 +113,18 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
     - Questions for the playtest: do you ever choose to stop? Can you tell what the tunnel is before you fall in? Does the switchback feel like a fair price here?
     - Playtest 2026-12-27: it feels good, but only after enough attempts. Dropping was the better pick at first, and once the jump landed it was the only pick. High risk and high reward, but easy as a piece on its own. **Pass, 2026-12-27**
     - Still open, for Bridge: is the jump still an easy pick when you reach it once per run? If it is, make a miss cost more before making the jump tighter
-- [ ] Course 4, the finished Fork. Its big gap uses Ledge's shape, with a tier at stake
-- [ ] Splits, and the fade between courses that shows how far ahead of or behind your best you are. Not started. It was part of the rough Fork's item, and now has to be in before the courses are joined into one run
+  - [x] **The course**, round 1, built 2026-12-27 in plain blocks, and painted once it passes. 100 tiles: four crumbling tiles with solid ground just below, a low rock over a shallow dip, a 5-tile jump onto a crumbling bridge with a hop under a rock, then the trapdoor
+    - Falling off the bridge lands you in a pit with Ledge's hook as the way out. The first plan let that pit run straight into the trapdoor's tunnel, but then running off the edge would have cost nothing, because the tunnel is just as long as the top
+    - Timed by a scripted runner (`tests/bridge_check.tscn`): clean 11.27 s. Letting the trapdoor drop you, 11.93 to 12.17 s. Falling off the bridge and landing the trapdoor jump, 12.23 s. Falling off the bridge and letting the trapdoor drop you, 12.93 s. Missing the trapdoor jump, 13.30 s
+    - So the trapdoor jump is still the better bet if you land it more than about two times in three. Its window is still 0.13 s
+    - Stopping on the first crumbling tiles costs 0.93 s, and running into the dip costs 0.41 s
+    - Starting medal times: gold 11.40 (clean), silver 12.20 (one drop, or one small mistake), bronze 13.00 (a fall off the bridge, then the drop)
+    - Questions for the playtest: at the trapdoor, do you ever choose to drop now that you reach it once per run? Does the switchback feel like a fair price? Do the first crumbling tiles teach "keep moving" with no text?
+    - Playtest 2026-12-27: never chose to drop. The fast route was mastered in under 10 attempts, though the last jump can still throw off a run when focus slips. A small sample, from one player. No verdict on the switchback yet. **Pass for now, 2026-12-27.** No changes until it's been played inside the full run. If the trapdoor jump is still too easy there, make a miss cost more first
+    - Left for the look-and-sound pass: painting it with tiles
+- [ ] **Next up:** all four courses joined into one run, with the rough Fork as it is (moved ahead of the finished Fork by Randall, 2026-12-27). It needs the splits, and the fade between courses that shows how far ahead of or behind your best you are. Not started
 - [ ] With the courses joined into one run: does anyone pick the light? Then Randall picks the twist
+- [ ] Course 4, the finished Fork. Its big gap uses Ledge's shape, with a tier at stake
 
 ## For later sittings
 - Try the game on a real iPhone before the student playtest
