@@ -148,7 +148,9 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
   - [ ] Paint it with tiles
 - [ ] **Paint the courses**, one small PR each, in the order Low Roof, Bridge, the Fork. Only the look changes: every tile sits where its block did
   - [ ] Low Roof. Built 2026-12-27, ready to play. Its check prints the same times and windows as before. The bluish rock on the lower route and the lighter lip are gone, so the light does the showing
-    - Question for the playtest: with the lights on, do you still see the low lip in time?
+    - The first version looked almost the same as the blocks. A cracked tile on every square looked too busy
+    - Look 1 of three mock-ups, **lit edges**, built 2026-12-27: rock is brightest where it meets open air and fades to almost black inside. It was the best of the three, not yet a settled look, so it's on trial in Low Roof only
+    - Questions for the playtest: does it feel right while you're moving? With the lights on, do you see the low lip in time?
   - [ ] Bridge
   - [ ] The Fork (the same item as "Paint it with tiles" above)
 
