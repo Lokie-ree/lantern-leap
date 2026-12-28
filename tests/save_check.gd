@@ -43,7 +43,24 @@ func _ready() -> void:
 	Run.read_save()
 	_check("Runs are counted and saved, and bests stay", Run.count == 2 and Run.best(changed, false) == 800)
 
-	for damage: String in ["", "{\"courses\": {\"led", "[1, 2]", "{\"courses\": 5}", "{\"courses\": {\"ledge\": 5}}", "{\"courses\": {\"ledge\": {\"version\": 1, \"lit\": \"fast\"}}}", "{\"courses\": {\"ledge\": {\"version\": 1, \"lit\": -3}}}"]:
+	_check("No best run yet", Run.best_after(4, false) == -1)
+	_check("A first run isn't a new best", not _run_all([600, 600, 700, 900]))
+	Run.read_save()
+	_check("But it comes back from the file, split by split", Run.best_after(1, false) == 600 and Run.best_after(3, false) == 1900 and Run.best_after(4, false) == 2800)
+	_check("A slower run changes nothing", not _run_all([500, 600, 700, 1001]) and Run.best_after(1, false) == 600)
+	_check("A faster run is a new best, even with a slower course in it", _run_all([610, 590, 700, 890]) and Run.best_after(1, false) == 610)
+	_check("A dark run is kept apart", not _run_all([700, 700, 800, 999], true) and Run.best_after(4, false) == 2790 and Run.best_after(4, true) == 3199)
+	Run.reset()
+	Run.add_split(100, false, true)
+	Run.add_split(100, true, true)
+	_check("Half lit and half dark doesn't count", not Run.counts and Run.best_so_far() == -1)
+	Run._best_run["courses"] = "ledge 0"
+	_check("Best runs from other versions of the courses stop counting", Run.best_after(4, false) == -1)
+	for splits: String in ["5", "[1, 2]", "[600, 600, \"x\", 900]"]:
+		Run._best_run = {"courses": Run._version(), "lit": JSON.parse_string(splits)}
+		_check("Damaged best run, no best: %s" % splits, Run.best_after(4, false) == -1)
+
+	for damage: String in ["","{\"courses\": {\"led", "[1, 2]", "{\"courses\": 5}", "{\"courses\": {\"ledge\": 5}}", "{\"courses\": {\"ledge\": {\"version\": 1, \"lit\": \"fast\"}}}", "{\"courses\": {\"ledge\": {\"version\": 1, \"lit\": -3}}}"]:
 		var file: FileAccess = FileAccess.open(Run.save_path, FileAccess.WRITE)
 		file.store_string(damage)
 		file.close()
@@ -56,6 +73,14 @@ func _ready() -> void:
 	DirAccess.remove_absolute(Run.save_path)
 	print("SAVE CHECK ", "FAILED" if _failed else "PASSED")
 	get_tree().quit(1 if _failed else 0)
+
+
+## A whole run with these splits. True if it's a new best.
+func _run_all(splits: Array[int], dark: bool = false) -> bool:
+	Run.reset()
+	for steps: int in splits:
+		Run.add_split(steps, dark, true)
+	return Run.finish_run()
 
 
 func _check(label: String, ok: bool) -> void:

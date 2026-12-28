@@ -1,17 +1,40 @@
 extends Node
-## Autoload "Run": your best time on each course, how many runs you've started, which input you're
-## using, and the save file that keeps the first two.
+## Autoload "Run": the run you're on, your best run, your best time on each course, how many runs you've
+## started, which input you're using, and the save file that keeps the bests and the count.
+##
+## A run is all the courses in a row, and its time is exactly the sum of their times: the splits.
 ##
 ## Courses get thrown away and loaded again, and an autoload stays the whole time the game is open, like
 ## context at the top of a React app. Saving writes a small JSON file, much like json.dump in Python.
 ## "user://" is a folder Godot gives each game. On the web it lives in the browser.
 
+## The courses, in the order you run them.
+const COURSES: Array[CourseData] = [
+	preload("res://courses/ledge.tres"),
+	preload("res://courses/low_roof.tres"),
+	preload("res://courses/bridge.tres"),
+	preload("res://courses/fork.tres"),
+]
+
 ## Tests point this at a file of their own, so they never touch your real bests.
 var save_path: String = "user://lantern_leap_save.json"
-## One entry per course: {"version": 1, "lit": 546, "dark": 592}. Times are in fixed steps.
-var _courses: Dictionary = {}
+## True on a whole run. False when a course is opened on its own, as the checks and links like #fork do.
+var joined: bool = false
+## The courses you've finished on this run, in fixed steps. Its size is also which course you're on, from 0.
+var splits: Array[int] = []
+## True while the dark switch is on. Kept here so it stays how you left it from one course to the next.
+var lights_out: bool = false
+## False once the dark switch has been flipped partway through this run. Such a run sets no best.
+var counts: bool = true
+## Whether this run's first course was run in the dark.
+var _started_dark: bool = false
 ## Every run started on this device, saved. Unfinished ones count too.
 var count: int = 0
+## One entry per course: {"version": 1, "lit": 546, "dark": 592}. Times are in fixed steps.
+var _courses: Dictionary = {}
+## Your best runs, with every split, so you can be compared partway through:
+## {"courses": "ledge 1, low_roof 1, ...", "lit": [546, 569, 676, 822], "dark": [...]}
+var _best_run: Dictionary = {}
 ## Which ways in you've used since the last reset: "touch", "keyboard", "controller".
 var _inputs: Array[String] = []
 
@@ -38,8 +61,10 @@ func _input(event: InputEvent) -> void:
 		_inputs.append(kind)
 
 
-## Back at the start line: forget which inputs were used.
+## Back at the start line: forget the splits, and which inputs were used.
 func reset() -> void:
+	splits.clear()
+	counts = true
 	_inputs.clear()
 
 
@@ -52,6 +77,74 @@ func begin() -> void:
 ## "touch", "keyboard + controller", and so on.
 func inputs_label() -> String:
 	return " + ".join(_inputs)
+
+
+## Call this when you finish a course on a whole run. "clean" is false if the dark switch was flipped on it.
+func add_split(steps: int, dark: bool, clean: bool) -> void:
+	if splits.is_empty():
+		_started_dark = dark
+	counts = counts and clean and dark == _started_dark
+	splits.append(steps)
+
+
+func is_over() -> bool:
+	return splits.size() == COURSES.size()
+
+
+## Your best run's clock after this many courses, in fixed steps. -1 means there isn't one.
+func best_after(courses: int, dark: bool) -> int:
+	var best_splits: Array[int] = _best_splits(dark)
+	return -1 if best_splits.is_empty() else sum(best_splits.slice(0, courses))
+
+
+## The same, at the point this run has reached. -1 too if this run doesn't count.
+func best_so_far() -> int:
+	return best_after(splits.size(), _started_dark) if counts else -1
+
+
+## Call this after the last course. Saves your first or a faster run. Returns true if it beat an earlier best.
+func finish_run() -> bool:
+	var before: int = best_so_far()
+	if not counts or (before != -1 and sum(splits) >= before):
+		return false
+	if _best_run.get("courses") != _version():
+		_best_run = {"courses": _version()}
+	_best_run[_way(_started_dark)] = splits.duplicate()
+	_write_save()
+	return before != -1
+
+
+## Empty if there isn't a best run, or if a course has changed since.
+func _best_splits(dark: bool) -> Array[int]:
+	var found: Array[int] = []
+	var saved: Variant = _best_run.get(_way(dark))
+	if _best_run.get("courses") != _version() or not saved is Array:
+		return found
+	for split: Variant in saved:
+		if _whole(split, -1) != -1:
+			found.append(int(split))
+	if found.size() != COURSES.size():
+		found.clear()
+	return found
+
+
+## Every course with its version. Change one, and older runs can't be compared with new ones.
+static func _version() -> String:
+	var names: PackedStringArray = []
+	for course: CourseData in COURSES:
+		names.append("%s %d" % [course.key(), course.version])
+	return ", ".join(names)
+
+
+static func sum(steps: Array[int]) -> int:
+	var total: int = 0
+	for some: int in steps:
+		total += some
+	return total
+
+
+static func in_seconds(steps: int) -> float:
+	return steps / float(Engine.physics_ticks_per_second)
 
 
 ## Your best on this course, in fixed steps. -1 means there isn't one. Lit and dark are kept apart.
@@ -98,7 +191,7 @@ func _write_save() -> void:
 	if file == null:
 		push_warning("Couldn't write the save file (error %d)" % FileAccess.get_open_error())
 		return
-	file.store_string(JSON.stringify({"runs": count, "courses": _courses}))
+	file.store_string(JSON.stringify({"runs": count, "courses": _courses, "best_run": _best_run}))
 	file.close()
 
 
@@ -106,6 +199,7 @@ func _write_save() -> void:
 func read_save() -> void:
 	count = 0
 	_courses = {}
+	_best_run = {}
 	if not FileAccess.file_exists(save_path):
 		return
 	var json := JSON.new()
@@ -115,3 +209,6 @@ func read_save() -> void:
 	var courses: Variant = json.data.get("courses")
 	if courses is Dictionary:
 		_courses = courses
+	var best_run: Variant = json.data.get("best_run")
+	if best_run is Dictionary:
+		_best_run = best_run

@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[sub_resource type="StyleBoxFlat" id="disc"]
+bg_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Split" type="VBoxContainer"]
+custom_minimum_size = Vector2(84, 0)
+theme_override_constants/separation = 0
+
+[node name="Course" type="Label" parent="."]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.61, 0.72, 1)
+theme_override_font_sizes/font_size = 12
+text = "Ledge"
+horizontal_alignment = 1
+
+[node name="Time" type="Label" parent="."]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.8, 0.9, 1)
+theme_override_font_sizes/font_size = 14
+text = "9.10"
+horizontal_alignment = 1
+
+[node name="Medal" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Disc" type="Panel" parent="Medal"]
+custom_minimum_size = Vector2(8, 8)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("disc")
+
+[node name="Name" type="Label" parent="Medal"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.8, 0.9, 1)
+theme_override_font_sizes/font_size = 12
+text = "gold"

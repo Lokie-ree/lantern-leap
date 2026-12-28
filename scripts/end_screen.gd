@@ -1,6 +1,6 @@
 class_name EndScreen
 extends CanvasLayer
-## What you see when you finish: your time, how it compares with your best, and your medal.
+## What you see when you finish: your time, how it compares with your best, and each course's time and medal.
 ##
 ## The layout is made of containers. A VBoxContainer stacks its children and an HBoxContainer puts them
 ## side by side, like flex-direction: column and row in CSS. Nothing here has a fixed position, so it
@@ -8,6 +8,10 @@ extends CanvasLayer
 
 ## You pressed jump or confirm, and the first second is over.
 signal go_again
+
+## One course's column: its name, time and medal. Stamped out once per course, like a component you map over
+## a list in React.
+const SPLIT: PackedScene = preload("res://scenes/split.tscn")
 
 ## Fixed steps before a press counts, so jumping across the finish line never skips your time.
 @export var guard_steps: int = 60
@@ -25,8 +29,7 @@ var _steps: int = 0
 @onready var _total: Label = %Total
 @onready var _verdict: Label = %Verdict
 @onready var _route: Label = %Route
-@onready var _medal: Panel = %Medal
-@onready var _split: Label = %Split
+@onready var _splits: HBoxContainer = %Splits
 @onready var _run: Label = %RunLine
 @onready var _again: Label = %Again
 
@@ -37,24 +40,39 @@ func _ready() -> void:
 	hide()
 
 
-## "before" is the best you had when you started this run, or -1 for none. A run that doesn't count
-## (the dark switch was flipped partway) sets no best. "route" is empty on a course without tiers.
-func show_run(course: String, seconds: float, before: float, counts: bool, medal: CourseData.Medal, route: String = "") -> void:
+## "splits" has one time for each course, and "best" is the best total you had when you started this run, or -1
+## for none. Both are in fixed steps. A run that doesn't count (the dark switch was flipped partway) sets no
+## best. "route" is empty on a course without tiers.
+func show_run(courses: Array[CourseData], splits: Array[int], best: int, counts: bool, route: String = "") -> void:
 	_steps = 0
+	var seconds: float = Run.in_seconds(Run.sum(splits))
+	var before: float = Run.in_seconds(best) if best != -1 else -1.0
 	_total.text = "%.2f" % seconds
 	_verdict.text = _compare(seconds, before, counts)
 	var beaten: bool = counts and before >= 0.0 and seconds < before
 	_verdict.add_theme_color_override("font_color", new_best_color if beaten else quiet_color)
 	_route.text = route
 	_route.visible = route != ""
-	_split.text = "%s   %.2f" % [course, seconds]
-	_medal.visible = medal != CourseData.Medal.NONE
-	if _medal.visible:
-		_split.text += "   " + CourseData.medal_name(medal)
-		_medal.self_modulate = {CourseData.Medal.GOLD: gold, CourseData.Medal.SILVER: silver, CourseData.Medal.BRONZE: bronze}[medal]
+	for old: Node in _splits.get_children():
+		old.free()
+	for i: int in splits.size():
+		_splits.add_child(_make_split(courses[i], Run.in_seconds(splits[i])))
 	_run.text = "run %d   %s" % [Run.count, Run.inputs_label()]
 	_again.modulate.a = 0.0
 	show()
+
+
+func _make_split(course: CourseData, seconds: float) -> Node:
+	var medal: CourseData.Medal = course.medal_for(seconds)
+	var split: Node = SPLIT.instantiate()
+	(split.get_node("Course") as Label).text = course.title
+	(split.get_node("Time") as Label).text = "%.2f" % seconds
+	(split.get_node("Medal/Name") as Label).text = CourseData.medal_name(medal)
+	var disc := split.get_node("Medal/Disc") as Panel
+	disc.visible = medal != CourseData.Medal.NONE
+	if disc.visible:
+		disc.self_modulate = {CourseData.Medal.GOLD: gold, CourseData.Medal.SILVER: silver, CourseData.Medal.BRONZE: bronze}[medal]
+	return split
 
 
 func _compare(seconds: float, before: float, counts: bool) -> String:

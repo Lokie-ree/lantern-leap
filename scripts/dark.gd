@@ -51,12 +51,14 @@ func _ready() -> void:
 	add_child(_modulate)
 	_light = make_light(light_color, 1.25)
 	add_child(_light)
+	on = Run.lights_out
 	_apply()
 
 
 func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("lights"):
 		on = not on
+		Run.lights_out = on
 		_apply()
 	if _target.speed_share() >= flat_out:
 		fill = minf(fill + delta / fill_time, 1.0)

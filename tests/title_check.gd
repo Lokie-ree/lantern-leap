@@ -24,7 +24,12 @@ func _ready() -> void:
 	await _begin("Enter", _key(KEY_ENTER))
 	Run.finish_course(LEDGE, false, 546)
 	title = await _open_title()
-	_check("Your best shows", (title.get_node("%Best") as Label).text == "best 9.10" and title.get_node("%Best").visible)
+	_check("A best on one course isn't a best run", not title.get_node("%Best").visible)
+	for steps: int in [546, 570, 684, 840]:
+		Run.add_split(steps, false, true)
+	Run.finish_run()
+	title = await _open_title()
+	_check("Your best run shows", (title.get_node("%Best") as Label).text == "best 44.00" and title.get_node("%Best").visible)
 	await _take_picture("title_best")
 	await _begin("Space", _key(KEY_SPACE))
 	await _open_title()
