@@ -11,7 +11,7 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-color = Color(0.03, 0.04, 0.07, 0.82)
+color = Color(0.027, 0.039, 0.071, 0.95)
 
 [node name="Middle" type="CenterContainer" parent="."]
 texture_filter = 2
@@ -22,13 +22,13 @@ mouse_filter = 2
 
 [node name="Lines" type="VBoxContainer" parent="Middle"]
 layout_mode = 2
-theme_override_constants/separation = 3
+theme_override_constants/separation = 1
 
 [node name="Total" type="Label" parent="Middle/Lines"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9, 0.93, 1, 1)
-theme_override_font_sizes/font_size = 56
+theme_override_font_sizes/font_size = 46
 text = "9.10"
 horizontal_alignment = 1
 
@@ -68,7 +68,7 @@ text = "run 12   keyboard"
 horizontal_alignment = 1
 
 [node name="Gap2" type="Control" parent="Middle/Lines"]
-custom_minimum_size = Vector2(0, 8)
+custom_minimum_size = Vector2(0, 4)
 layout_mode = 2
 mouse_filter = 2
 
