@@ -2,10 +2,12 @@ extends CanvasLayer
 ## Autoload "Fade": the short dark moment between two courses. It shows how far ahead of or behind your best
 ## run you are, and swaps the courses while you can't see.
 ##
-## A Tween is a to-do list that plays out over time, like a chain of awaits in JavaScript: cover the screen,
-## swap the scene, wait, uncover it. This one counts fixed steps, so it lasts the same on every device.
+## A Tween is a to-do list that plays out over time, like a chain of awaits in JavaScript: wait, cover the
+## screen, swap the scene, wait again, uncover it. This one counts fixed steps, so it lasts the same on every device.
 
 @export_group("Seconds")
+## Before the dark comes in, so you see the gate light up.
+@export var wait_time: float = 0.5
 @export var out_time: float = 0.3
 ## How long you get to read it.
 @export var hold_time: float = 1.1
@@ -43,6 +45,7 @@ func to_next_course(beaten: String) -> void:
 	busy = true
 	show()
 	_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	_tween.tween_interval(wait_time)
 	_tween.tween_property(_cover, "modulate:a", 1.0, out_time)
 	_tween.tween_callback(_swap)
 	_tween.tween_interval(hold_time)

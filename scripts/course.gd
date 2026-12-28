@@ -246,7 +246,7 @@ func _restart() -> void:
 	_lost_middle = false
 	_player.miss_drop = _miss_drop
 	Run.reset()
-	_end.hide()
+	_end.put_away()
 	_hud.show()
 	_player.hands_off = false
 	_player.place(_start)
