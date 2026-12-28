@@ -129,6 +129,7 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
   - Checked by a scripted runner that plays each course's last few tiles (`tests/run_check.tscn`)
   - Playtest 2026-12-27, on touch, the first two full runs: 51.65 s (9.45, 12.35, 13.28, 16.57), then 51.62 s (9.97, 11.58, 11.27, 18.80). The second run reached the Fork about 2.26 s ahead and gave nearly all of it back there when focus slipped. Low Roof is a large step up in difficulty from Ledge: neither run earned a medal on it. The Fork is the only course that seems unfinished. The joined run is good for now, and could use minor polish later. Still no verdict on the switchback
   - Questions for the playtest: do you want another run after a full one? At the big gaps, did being ahead or behind change what you tried? Does the switchback feel like a fair price?
+- [x] **A fix: the odd tune on the bottom route.** Reported from a playtest of Low Roof, 2026-12-27. Jumping along the floor under a skip played the chord meant for landing the skip itself, on all four courses. Now only a jump from the top route plays it. No times change. **Pass, 2026-12-28**
 - [ ] With the courses joined into one run: does anyone pick the light? Then Randall picks the twist
 - [ ] **Next up:** Course 4, the finished Fork. Its big gap uses Ledge's shape, with a tier at stake. Built in small pieces, each waiting for a pass:
   - [x] **The crumbling bridge. Pass 2026-12-27.** Built 2026-12-27: the eight tiles under the low rock now fall 0.35 s after you touch them, where the rough version had plain floor
@@ -148,8 +149,8 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
   - [ ] Paint it with tiles
 - [ ] **Paint the courses,** one small PR each, in the order Ledge, Low Roof, Bridge, the Fork. Only the look changes: every tile sits where it did
   - [x] Ledge, 2026-12-28: jagged slate, and a new runner, lanterns, gate and bridge of light, which all four courses share. The results wait half a second so you see the gate light up. **Pass, 2026-12-28**
-  - [ ] Low Roof. Built in slate 2026-12-28, ready to play. An earlier look, lit edges, was tried first and dropped for the slate
-    - Question for the playtest: with the lights on, do you see the low lip in time, now that it isn't a lighter color?
+  - [x] Low Roof, 2026-12-28, in slate. **Pass, 2026-12-28**. An earlier look, lit edges, was tried first and dropped for the slate
+    - Still to watch with new players: with the lights on, do they see the low lip in time, now that it isn't a lighter color?
   - [ ] Bridge, with art for the crumbling floor
   - [ ] The Fork (the same item as "Paint it with tiles" above)
 
