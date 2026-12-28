@@ -146,6 +146,11 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
     - Question for the playtest: does the way back feel like a fair price, or a chore? (The same question is still open for Bridge)
     - Playtest 2026-12-27: not played long enough to say. Rather than guess what other players will think, it stays as it is, and new players answer the question
   - [ ] Paint it with tiles
+- [ ] **Paint the courses,** one small PR each, in the order Ledge, Low Roof, Bridge, the Fork. Only the look changes: every tile sits where it did
+  - [x] Ledge, 2026-12-28: jagged slate, and a new runner, lanterns, gate and bridge of light, which all four courses share. The results wait half a second so you see the gate light up. **Pass, 2026-12-28**
+  - [ ] Low Roof
+  - [ ] Bridge, with art for the crumbling floor
+  - [ ] The Fork (the same item as "Paint it with tiles" above)
 
 ## For later sittings
 - Try the game on a real iPhone before the student playtest

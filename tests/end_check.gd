@@ -31,6 +31,7 @@ func _ready() -> void:
 	_check("It's run 1, on keyboard", _run_line() == "run 1   keyboard")
 	_check("No medal, no disc", not _split("Medal/Disc").visible)
 	await _go_again("Enter", _key(KEY_ENTER))
+	_check("The gate is dark again for the next run", not _course._gate._lantern.lit)
 	await _press(_button(JOY_BUTTON_X))
 	var drag := InputEventScreenDrag.new()
 	drag.index = 9
@@ -49,6 +50,7 @@ func _ready() -> void:
 	await _go_again("Controller A", _button(JOY_BUTTON_A))
 	await _finish(520)
 	await _go_again("A tap on the right half", _tap(0.75))
+	await _restart_early()
 
 	DirAccess.remove_absolute(Run.save_path)
 	print("END CHECK ", "FAILED" if _failed else "PASSED")
@@ -68,8 +70,25 @@ func _finish(clock: int) -> void:
 			break
 	Input.action_release("jump")
 	Input.action_release("move_right")
+	_check("The gate lights first, and the results wait", _course._gate._lantern.lit and not _end.visible)
+	await _wait(_end.wait_steps + 1)
 	_check("The end screen shows, and the clock on top hides", _end.visible and not _course.get_node("Hud").visible)
 	await _take_picture(clock)
+
+
+## Restarting before the results are up must not let them come up over the new run.
+func _restart_early() -> void:
+	_player.place(Vector2(78.0 * TILE, _player.position.y))
+	for i: int in 200:
+		Input.action_press("move_right")
+		await _wait(1)
+		if _course.finished:
+			break
+	Input.action_release("move_right")
+	_check("It finished, to restart early", _course.finished)
+	_course._restart()
+	await _wait(_end.wait_steps * 2)
+	_check("Restarting early keeps the results away", not _end.visible and not _course.finished)
 
 
 ## The same press twice: inside the first second it does nothing, and after it a new run is ready.
