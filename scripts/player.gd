@@ -224,7 +224,7 @@ func _process(_delta: float) -> void:
 ## Drawn behind the sprite: a soft glow that grows as you reach top speed.
 func _draw() -> void:
 	var share: float = pow(speed_share(), 3.0)
-	var hand := Vector2(-5.0 if _sprite.flip_h else 5.0, 1.0)
+	var hand := Vector2(-7.0 if _sprite.flip_h else 7.0, 1.5)
 	var glow: float = lerpf(glow_slow, glow_fast, share) + glow_per_note * light
 	for ring: int in 4:
 		draw_circle(hand, glow * (1.0 - ring * 0.22), Color(lantern_color, lerpf(0.06, 0.14, share)))
