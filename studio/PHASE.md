@@ -137,6 +137,7 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
   - [ ] **A hop between lanterns 2 and 3** (round 1, built 2026-12-27). After the jump at tile 33 there was nothing to press for about 2.2 s if you go for lantern 3. Now that jump lands on five crumbling tiles, then there's a 4-tile hole before the low rock. It's the crumble piece that passed in the gym, with the low rock just after the hole instead of over it
     - The best scripted line is still 14.17 s. The hop's window is 0.17 s with a very short press, 0.22 s with a short one and 0.47 s with a full one. Miss it and you drop to the middle
     - Question for the playtest: does that stretch feel finished now, or just busier?
+    - Playtest 2026-12-27, two full runs on touch with this version. Lights on: 56.07 s (10.03, 11.92, 14.63, 19.48), tried the top. Then lights off: 47.62 s (9.87, 9.48, 11.27, 17.00), fast, with gold on Low Roof and Bridge. The dark looks better and may make it a little easier. The dark run came second, so some of that could be practice. To check, play the dark one first next time. No verdict on the hop yet
   - [ ] The bottom tier, where the middle's dip is now
   - [ ] Paint it with tiles
 
