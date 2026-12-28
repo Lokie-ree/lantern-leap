@@ -4,6 +4,7 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-28 | The painted Fork goes live, so all four courses now match. Then update the docs and take an honest look at what's left | Students get their first look on January 5 | Randall |
 | 2026-12-28 | The stutter fix passes. Merge it with Low Roof and Bridge, then paint the Fork | The stutter appears to be gone | Randall |
 | 2026-12-28 | Bridge passes in slate, with its new crumbling floor | It might be the favorite level so far | Randall |
 | 2026-12-28 | Low Roof passes in slate. The lit edges look is dropped, and its PR closed without merging | It's beautiful, and slate replaces the older look | Randall |

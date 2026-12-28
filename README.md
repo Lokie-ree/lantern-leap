@@ -4,7 +4,9 @@ A 2D run-and-jump racer being made in **Godot 4.7.2**. It's the last of the Lant
 
 Run and jump through a dark cave. Every course teaches one trick, and its shortcut asks for that trick chained with the ones before it. The last course, the Fork, asks for all of them.
 
-**Status:** early. Running and jumping feel right, and the first course, Ledge, is finished enough to build on. Splits, medals and the other three courses come next.
+**Status:** all four courses are built, painted and joined into one run, with splits, medals and saved bests. Still to come before v0.5: feedback from new players, the last pick for the game's twist, and polish on the title and end screens.
+
+Everything you see is drawn by short scripts in `tools/`, and every sound is made in code by `scripts/tone.gd`. The runner's legs are sine and cosine, the string of lamps under the bridge of light is a parabola, and the cracks in the rock come from the distance formula.
 
 | File | What's in it |
 | --- | --- |

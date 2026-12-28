@@ -176,7 +176,7 @@ That's all seven. Anything new goes to the parking lot.
 
 ## Locked decisions
 - **Name:** Lantern Leap (Drift → Echo → Leap).
-- **Art:** drawn in Piskel (~8–10 runner frames plus a small 16×16 dark cave tileset: rock, floor edge, crumble tile, low rock). No license questions in a public repo.
+- **Art:** drawn in code by the scripts in `tools/` (logged decision, Randall 2026-12-28; it was going to be Piskel): the runner, the slate, the crumbling floor, the lanterns, the gate and the bridge of light. No license questions in a public repo.
 - **Shortcuts:** chained across courses.
 - **Repo:** one repo, tagged v0.5 (prototype 3) and v1.0 (prototype 4).
 - **Clock:** one continuous clock for the whole run (single-course practice waits for prototype 4).
