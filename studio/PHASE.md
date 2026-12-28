@@ -113,13 +113,14 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
     - Questions for the playtest: do you ever choose to stop? Can you tell what the tunnel is before you fall in? Does the switchback feel like a fair price here?
     - Playtest 2026-12-27: it feels good, but only after enough attempts. Dropping was the better pick at first, and once the jump landed it was the only pick. High risk and high reward, but easy as a piece on its own. **Pass, 2026-12-27**
     - Still open, for Bridge: is the jump still an easy pick when you reach it once per run? If it is, make a miss cost more before making the jump tighter
-  - [ ] **The course**, round 1, built 2026-12-27 in plain blocks, and painted once it passes. Not played yet. 100 tiles: four crumbling tiles with solid ground just below, a low rock over a shallow dip, a 5-tile jump onto a crumbling bridge with a hop under a rock, then the trapdoor
+  - [ ] **The course**, round 1, built 2026-12-27 in plain blocks, and painted once it passes. 100 tiles: four crumbling tiles with solid ground just below, a low rock over a shallow dip, a 5-tile jump onto a crumbling bridge with a hop under a rock, then the trapdoor
     - Falling off the bridge lands you in a pit with Ledge's hook as the way out. The first plan let that pit run straight into the trapdoor's tunnel, but then running off the edge would have cost nothing, because the tunnel is just as long as the top
     - Timed by a scripted runner (`tests/bridge_check.tscn`): clean 11.27 s. Letting the trapdoor drop you, 11.93 to 12.17 s. Falling off the bridge and landing the trapdoor jump, 12.23 s. Falling off the bridge and letting the trapdoor drop you, 12.93 s. Missing the trapdoor jump, 13.30 s
     - So the trapdoor jump is still the better bet if you land it more than about two times in three. Its window is still 0.13 s
     - Stopping on the first crumbling tiles costs 0.93 s, and running into the dip costs 0.41 s
     - Starting medal times: gold 11.40 (clean), silver 12.20 (one drop, or one small mistake), bronze 13.00 (a fall off the bridge, then the drop)
     - Questions for the playtest: at the trapdoor, do you ever choose to drop now that you reach it once per run? Does the switchback feel like a fair price? Do the first crumbling tiles teach "keep moving" with no text?
+    - Playtest 2026-12-27: never chose to drop. The fast route was mastered in under 10 attempts, though the last jump can still throw off a run when focus slips. A small sample, from one player. No verdict on the switchback yet, and **not passed yet**
 - [ ] All four courses joined into one run, with the rough Fork as it is (moved ahead of the finished Fork by Randall, 2026-12-27). It needs the splits, and the fade between courses that shows how far ahead of or behind your best you are. Not started. It starts once Bridge passes
 - [ ] With the courses joined into one run: does anyone pick the light? Then Randall picks the twist
 - [ ] Course 4, the finished Fork. Its big gap uses Ledge's shape, with a tier at stake
