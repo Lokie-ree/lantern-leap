@@ -9,6 +9,8 @@ extends TileMapLayer
 const TILE: float = 16.0
 ## Everything that has to be put back for a fresh run.
 const GROUP: String = "crumbles"
+## Drawn by tools/make_crumble_tiles.gd: the broken floor on top, and only its cracks underneath.
+const PICTURE: Texture2D = preload("res://art/crumble.png")
 
 @export_group("Countdown")
 ## Seconds from your first touch until the tile falls.
@@ -20,6 +22,8 @@ const GROUP: String = "crumbles"
 ## Seconds a fallen tile stays in sight, and how fast it speeds up, in tiles.
 @export var fall_time: float = 0.7
 @export var fall_gravity: float = 40.0
+## How fast the chunks of a fallen tile drift apart, in pixels per second.
+@export var scatter: float = 9.0
 
 ## Fixed steps left, for each tile you've touched.
 var _left: Dictionary[Vector2i, int] = {}
@@ -27,7 +31,6 @@ var _left: Dictionary[Vector2i, int] = {}
 var _falling: Dictionary[Vector2i, float] = {}
 var _painted: Array[Vector2i] = []
 var _source: int = 0
-var _atlas: Vector2i = Vector2i.ZERO
 var _player: Player
 ## Draws the glow and the falling tiles on top of the grid.
 var _effects: Node2D
@@ -41,7 +44,8 @@ func _ready() -> void:
 	_painted = get_used_cells()
 	if not _painted.is_empty():
 		_source = get_cell_source_id(_painted[0])
-		_atlas = get_cell_atlas_coords(_painted[0])
+	for cell: Vector2i in _painted:
+		set_cell(cell, _source, _part(cell))
 	var unshaded := CanvasItemMaterial.new()
 	unshaded.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
 	_effects = Node2D.new()
@@ -56,8 +60,13 @@ func regrow() -> void:
 	_falling.clear()
 	for cell: Vector2i in _painted:
 		if get_cell_source_id(cell) == -1:
-			set_cell(cell, _source, _atlas)
+			set_cell(cell, _source, _part(cell))
 	_effects.queue_redraw()
+
+
+## Which part of the picture a tile shows. It goes by where the tile sits, so cracks run on into the next one.
+func _part(cell: Vector2i) -> Vector2i:
+	return Vector2i(posmod(cell.x, int(PICTURE.get_width() / TILE)), 0)
 
 
 func _physics_process(_delta: float) -> void:
@@ -109,8 +118,22 @@ func _draw_effects() -> void:
 		# Brighter and shakier as the time runs out.
 		var gone: float = 1.0 - _left[cell] / float(_steps())
 		var off: float = shake * gone * (1.0 if _left[cell] % 4 < 2 else -1.0)
-		_effects.draw_rect(Rect2(cell * TILE + Vector2(off, 0.0), box), Color(ember, 0.2 + 0.5 * gone))
+		var at := Rect2(cell * TILE + Vector2(off, 0.0), box)
+		var cracks := Rect2(Vector2(_part(cell).x, 1.0) * TILE, box)
+		_effects.draw_texture_rect_region(PICTURE, at, cracks, Color(ember, 0.4 + 0.6 * gone))
 	for cell: Vector2i in _falling:
-		var age: float = _falling[cell]
-		var fallen: float = 0.5 * fall_gravity * TILE * age * age
-		_effects.draw_rect(Rect2(cell * TILE + Vector2(2.0, 2.0 + fallen), box - Vector2(4.0, 4.0)), Color(ember, 0.7 * (1.0 - age / fall_time)))
+		_draw_chunks(cell, _falling[cell])
+
+
+## A fallen tile breaks into four chunks. Each one falls like anything does, half of gravity times the time
+## squared, while it drifts away from the middle.
+func _draw_chunks(cell: Vector2i, age: float) -> void:
+	var fallen: float = 0.5 * fall_gravity * TILE * age * age
+	var chunk := Vector2(TILE, TILE) / 2.0
+	var left: float = 1.0 - age / fall_time
+	for corner: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(0, 1), Vector2(1, 1)] as Array[Vector2]:
+		var drift := Vector2((corner.x * 2.0 - 1.0) * (1.0 + corner.y), corner.y) * scatter * age
+		var at := Rect2(cell * TILE + corner * chunk + drift + Vector2(0.0, fallen), chunk)
+		var from := Vector2(_part(cell).x * TILE, 0.0) + corner * chunk
+		_effects.draw_texture_rect_region(PICTURE, at, Rect2(from, chunk), Color(1.0, 1.0, 1.0, left))
+		_effects.draw_texture_rect_region(PICTURE, at, Rect2(from + Vector2(0.0, TILE), chunk), Color(ember, left))
