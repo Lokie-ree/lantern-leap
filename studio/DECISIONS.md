@@ -4,6 +4,7 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-28 | Low Roof passes in slate. The lit edges look is dropped, and its PR closed without merging | It's beautiful, and slate replaces the older look | Randall |
 | 2026-12-28 | The tune fix passes: jumping along the bottom route no longer plays the skip's chord. Merge it, and Ledge's new look too | The odd tune is gone | Randall |
 | 2026-12-28 | The bridge of light passes, and with it all of Ledge's new look. Keep going with the other courses | Everything about Ledge now feels cohesive | Randall |
 | 2026-12-28 | Ledge passes with its new look: slate all the way through, and the stone gate. Only the bridge of light still needs redrawing | It looks perfect, and the bridge will complete the look of the course | Randall |
