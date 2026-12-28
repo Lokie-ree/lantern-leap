@@ -2,13 +2,13 @@ extends Node2D
 ## A scripted runner takes the rough Fork's routes from start to finish, times them, and checks the route
 ## label on the end screen. Run it after changing the player or the Fork:
 ## "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/fork_check.tscn
-## To run one part, add "-- top", "-- light", "-- safe", "-- falls" or "-- roof" to the end.
+## To run one part, add "-- top", "-- light", "-- safe", "-- falls", "-- crumble" or "-- roof" to the end.
 
 const TILE: float = 16.0
 const FORK: PackedScene = preload("res://scenes/courses/fork.tscn")
 const FULL: int = 30
 ## What to do and where, in order: jump at a tile and hold for some steps, or push left from a tile for some
-## steps. The runner holds right the rest of the time.
+## steps, or let go ("wait") from a tile for some steps. The runner holds right the rest of the time.
 const GAP_1: Array = [["jump", 14.55, 9]]
 const PIT: Array = [["jump", 24.45, 10]]
 const GAP_2: Array = [["jump", 32.55, FULL]]
@@ -64,6 +64,8 @@ func _checks(only: PackedStringArray) -> void:
 		await _check_safe()
 	if only.is_empty() or "falls" in only:
 		await _check_falls()
+	if only.is_empty() or "crumble" in only:
+		await _check_crumble()
 	if only.is_empty() or "roof" in only:
 		await _check_roof()
 
@@ -219,6 +221,25 @@ func _check_falls() -> void:
 	_check("Every fall still finishes", maxf(maxf(first, second), maxf(last, maxf(dipped, mashed))) < INF)
 
 
+## The crumbling bridge: how long you can let go on it, and what stopping costs.
+func _check_crumble() -> void:
+	var tiles := _course.get_node("Crumble") as Crumble
+	var whole: int = tiles.get_used_cells().size()
+	var longest: int = 0
+	for steps: int in range(1, 41):
+		if await _play(GAP_1 + PIT + GAP_2 + [["wait", 50.5, steps]], false, 58.0) == INF:
+			break
+		longest = steps
+	print("Longest you can let go on the crumbling bridge and stay up: %.2f s" % (longest / 60.0))
+	_check("A short slip is forgiven, stopping isn't", longest >= 3 and longest < 40)
+	var stopped: float = await _play(GAP_1 + PIT + GAP_2 + [["wait", 50.5, 40]] + DIP)
+	print("Stop on the crumbling bridge: %.2f s" % stopped)
+	_check("Stopping drops you to the middle and you still finish", stopped < INF and _label() == "tried the top" and "drop" in _heard)
+	_check("Some of the floor is gone", tiles.get_used_cells().size() < whole)
+	await _restart()
+	_check("A restart puts the whole floor back", tiles.get_used_cells().size() == whole)
+
+
 ## Plays a list of moves to the finish, or only as far as "until" on the top. Gives the time, or INF if the
 ## runner never got there.
 func _play(moves: Array, mash: bool = false, until: float = INF, hook: Array = HOOK) -> float:
@@ -226,16 +247,19 @@ func _play(moves: Array, mash: bool = false, until: float = INF, hook: Array = H
 	var next: int = 0
 	var hold: int = 0
 	var left: int = 0
+	var still: int = 0
 	var back: bool = false
 	var turned: int = -1
 	var climbed: int = -1
 	for step: int in 1500:
 		var x: float = _player.position.x / TILE
 		var feet: float = _player.position.y / TILE + 0.75
-		if left == 0 and next < moves.size() and x >= moves[next][1]:
+		if left == 0 and still == 0 and next < moves.size() and x >= moves[next][1]:
 			if moves[next][0] == "jump":
 				Input.action_release("jump")
 				hold = moves[next][2]
+			elif moves[next][0] == "wait":
+				still = moves[next][2]
 			else:
 				left = moves[next][2]
 			next += 1
@@ -269,7 +293,11 @@ func _play(moves: Array, mash: bool = false, until: float = INF, hook: Array = H
 			if turned > 90 and climbed < 0 or climbed > 200:
 				return INF
 		Input.action_release("move_right" if way < 0 else "move_left")
-		Input.action_press("move_left" if way < 0 else "move_right")
+		if still > 0:
+			still -= 1
+			Input.action_release("move_right")
+		else:
+			Input.action_press("move_left" if way < 0 else "move_right")
 		if hold > 0:
 			if not Input.is_action_pressed("jump"):
 				Input.action_press("jump")
