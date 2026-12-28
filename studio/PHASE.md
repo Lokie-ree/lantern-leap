@@ -122,7 +122,12 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
     - Questions for the playtest: at the trapdoor, do you ever choose to drop now that you reach it once per run? Does the switchback feel like a fair price? Do the first crumbling tiles teach "keep moving" with no text?
     - Playtest 2026-12-27: never chose to drop. The fast route was mastered in under 10 attempts, though the last jump can still throw off a run when focus slips. A small sample, from one player. No verdict on the switchback yet. **Pass for now, 2026-12-27.** No changes until it's been played inside the full run. If the trapdoor jump is still too easy there, make a miss cost more first
     - Left for the look-and-sound pass: painting it with tiles
-- [ ] **Next up:** all four courses joined into one run, with the rough Fork as it is (moved ahead of the finished Fork by Randall, 2026-12-27). It needs the splits, and the fade between courses that shows how far ahead of or behind your best you are. Not started
+- [ ] **Next up:** all four courses joined into one run, with the rough Fork as it is (moved ahead of the finished Fork by Randall, 2026-12-27). It needs the splits, and the fade between courses that shows how far ahead of or behind your best you are
+  - Built 2026-12-27: Ledge, Low Roof, Bridge, the Fork. The courses themselves haven't changed. The end screen shows all four splits with their medals, and restarting goes back to Ledge from anywhere
+  - The fade takes 1.7 s with the clock paused. It compares you with the same point in your best full run, as the Brief says. With no full run saved yet, it shows only your time so far. That second part is a starting choice, not a logged decision
+  - The scripted runner's best times on each course add up to 43.95 s: 9.03, 9.48, 11.27 and 14.17
+  - Checked by a scripted runner that plays each course's last few tiles (`tests/run_check.tscn`). Nobody has played a full run yet
+  - Questions for the playtest: do you want another run after a full one? At the big gaps, did being ahead or behind change what you tried? Does the switchback feel like a fair price?
 - [ ] With the courses joined into one run: does anyone pick the light? Then Randall picks the twist
 - [ ] Course 4, the finished Fork. Its big gap uses Ledge's shape, with a tier at stake
 
@@ -130,7 +135,6 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
 - Try the game on a real iPhone before the student playtest
 - If "crossing a bridge spends your light" passes on the Fork: Ledge's bridge gets the same look and sound as you cross. Its times don't change, because nothing after it needs light
 - If the safe line turns out too costly on the Fork, try these before going back to three lanterns: a slower middle tier, then a cheaper fourth lantern
-- Before the splits get built: decide what the fade between courses compares with, and what it shows on a first run
 - Prototype 4 starts after the student playtest. Students play v0.5
 - Ask at the v0.5 playtest: do the medal times feel fair?
 - Tune and juice: more punch for the bridge opening, landing the long jump and a new best
