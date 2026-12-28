@@ -1,7 +1,7 @@
 [gd_resource type="TileSet" format=3]
 
 [ext_resource type="Texture2D" path="res://art/cave_placeholder.png" id="1_nv7jy"]
-[ext_resource type="Texture2D" path="res://art/crumble_placeholder.png" id="2_crumb"]
+[ext_resource type="Texture2D" path="res://art/crumble.png" id="2_ouvky"]
 [ext_resource type="Texture2D" path="res://art/slate.png" id="3_ouvky"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_3pqy8"]
@@ -11,10 +11,17 @@ texture = ExtResource("1_nv7jy")
 1:0/0 = 0
 1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_crumb"]
-texture = ExtResource("2_crumb")
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_htuv4"]
+resource_name = "Crumbling floor"
+texture = ExtResource("2_ouvky")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ouvky"]
 resource_name = "Slate (art test)"
@@ -279,5 +286,5 @@ texture = ExtResource("3_ouvky")
 [resource]
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_3pqy8")
-sources/1 = SubResource("TileSetAtlasSource_crumb")
 sources/3 = SubResource("TileSetAtlasSource_ouvky")
+sources/1 = SubResource("TileSetAtlasSource_htuv4")
