@@ -138,7 +138,12 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
     - The best scripted line is still 14.17 s. The hop's window is 0.17 s with a very short press, 0.22 s with a short one and 0.47 s with a full one. Miss it and you drop to the middle
     - Question for the playtest: does that stretch feel finished now, or just busier?
     - Playtest 2026-12-27, two full runs on touch with this version. Lights on: 56.07 s (10.03, 11.92, 14.63, 19.48), tried the top. Then lights off: 47.62 s (9.87, 9.48, 11.27, 17.00), fast, with gold on Low Roof and Bridge. The dark looks better and may make it a little easier. The dark run came second, so some of that could be practice. To check, play the dark one first next time. The hop passes, and the game is starting to come together
-  - [ ] The bottom tier, where the middle's dip is now
+  - [ ] **The bottom tier** (round 1, built 2026-12-27), where the middle's dip was. Miss the middle's gap and you fall to the bottom: run right, climb back onto a long shelf, run left, and climb out onto the floor that leads to the finish. It's the gym's switchback with a longer shelf
+    - Timed by a scripted runner: 21.12 s, against 16.87 s through the middle and 14.17 s for the best line. The Brief wants about 21.7 s
+    - The middle's gap went from 5 tiles to 3. Under its low ceiling the 5-tile gap had a window of 0.15 s at best, which was fine when a miss cost 0.34 s but not when it costs about 4. It's now 0.25 to 0.38 s
+    - Both climbs work first time if you run to the wall and then jump back. Jump too early and it usually takes a second try, about 0.75 s
+    - The end screen can now say "safe", for a run that reached the bottom without getting past the tunnel entrance
+    - Question for the playtest: does the way back feel like a fair price, or a chore? (The same question is still open for Bridge)
   - [ ] Paint it with tiles
 
 ## For later sittings
