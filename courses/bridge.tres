@@ -11,4 +11,4 @@ version = 1
 notes = Array[int]([5, 0, 9, 5, 12])
 gold = 11.4
 silver = 12.2
-bronze = 13.0
+bronze = 13.6
