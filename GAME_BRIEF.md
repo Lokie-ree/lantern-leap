@@ -1,6 +1,6 @@
 # Lantern Leap (Prototype 3): Game Brief
 
-**Approved by Randall, 2026-12-18 (Phase 1 locked). Reopened the same day as a logged decision to add course depth (see Locked decisions). Re-approved 2026-12-21 after the outside review: time rules, piece gym, open twist. Planning closed; build next. Numbers and plans that the build had overtaken were cleaned up 2026-12-26.** Approving this locks the Features list (7 items) and the core scope fence. Jump feel, timings, camera offset and room layouts stay open to tune inside Godot.
+**Approved by Randall, 2026-12-18 (Phase 1 locked). Reopened the same day as a logged decision to add course depth (see Locked decisions). Re-approved 2026-12-21 after the outside review: time rules, piece gym, open twist. Numbers and plans that the build had overtaken were cleaned up 2026-12-26, and again 2026-12-29 with all four courses built.** Approving this locks the Features list (7 items) and the core scope fence. Jump feel, timings, camera offset and room layouts stay open to tune inside Godot.
 
 Randall's third Godot prototype, the final entry in the Lantern trilogy (Lantern Drift → Lantern Echo → Lantern Leap), and the first half of the beginner capstone. Prototype 4 turns this same game into a finished package with course select, pause, settings, real audio and a polished title (Randall, 2026-12-18). Both halves are designed backward from the final course, the Fork.
 
@@ -35,9 +35,9 @@ Run and jump through a dark cave. Every course teaches one trick, and its shortc
 | Course | Trick it teaches | Shortcut it hides |
 | --- | --- | --- |
 | 1. Ledge | Running jump: a wide gap you only clear at full speed | A wider gap near the end: jump it, light a bridge over it (trial), or take the hook underneath |
-| 2. Low Roof | Short hop: a rock ceiling with a hanging entrance lip over a gap. Hold jump too long and you clip the lip, kill your momentum, and drop to the slow floor below. No spikes, no new hazard | A running jump straight into a low tunnel of short hops |
-| 3. Bridge | Crumbling tiles: keep moving | A crumbling bridge you enter with a running jump, with a low rock mid-bridge to short-hop under |
-| 4. The Fork | All three, back to back | The whole top route. Its big gap is as wide as Ledge's, with a tier at stake and no hook underneath |
+| 2. Low Roof | Short hop: a rock ceiling with a hanging entrance lip over a gap. Hold jump too long and you clip the lip, kill your momentum, and drop to the slow floor below. No spikes, no new hazard | The half-press: a gap under a low roof that needs a jump held about half as long as a full one |
+| 3. Bridge | Crumbling tiles: keep moving | The trapdoor: jump a 7-tile gap at full speed off crumbling tiles, or stop and let them drop you into a safe, slower tunnel |
+| 4. The Fork | All three, back to back | The whole top route. Its big gap is as wide as Ledge's, with a tier at stake and no hook underneath. A last gap near the finish needs light, or the hook under it |
 
 Each shortcut chains the new trick with the earlier ones, so the Fork isn't a jump from single tricks to a triple combo (the Lantern Drift L2/L3 trap).
 
@@ -47,13 +47,22 @@ Design rule from Echo: **depth comes from many small choices of line, not one bi
 2. **One visible skip per course.** You can see it from the top route, but it's hard to land (for example, a full-speed, edge-perfect, full-hold long jump over a whole section). Knowing it spreads, but doing it doesn't. Each skip gets tuned so it doesn't break the medal times.
 3. **Three tiers on the Fork.** Top (fast, risky), middle (a couple of seconds slower, forgiving), bottom (safe). A miss drops you one tier, so failure is graded. The best route depends on how consistent you are.
 
-**The Fork is many small decisions, not one** (Randall, 2026-12-26). Four lanterns each ask for a lesson from an earlier course, and any three light the bridge over the big gap: one high over the first gap, one in a nook you turn back for, one past the low rock on the crumbling bridge, and one in a pocket between two rocks.
+**The Fork is many small decisions, not one** (Randall, 2026-12-26). Four lanterns each ask for a lesson from an earlier course: one high over the first gap, one in a nook you turn back for, one past the low rock on the crumbling bridge, and one in a pocket between two rocks. The bridge over the big gap needs all four and spends them as you cross. The last bridge needs three, so jumping the big gap keeps your light for it. (On trial since 2026-12-26 and kept as built 2026-12-27. It used to be any three for the big bridge.)
 
 **Before painting any course, check that the obvious first move isn't the best one.**
 
 The first drawings and beat sheets are out of date: their slow spots and skips saved no time, so don't build from their coordinates. Each course gets painted from pieces timed in the gym.
 
-**Times.** Ledge is measured: 9.03 s with the long jump, about 9.4 s with the light, 9.87 s through the hook. Everything else is a target until it's built and timed (Randall, 2026-12-21): Low Roof and Bridge about 8 to 12 s each, and on the Fork, the top about 13.5 s landing the big gap, the light about 0.5 s slower, the middle tier about 3 s slower and the bottom about 8 s slower (one switchback). The rough Fork is timed: 13.70 s with the long jump, 14.17 s with the light at its cheapest, and 16.88 s after a fall. Run length is an outcome, not a target.
+**Times,** measured by the scripted runners in `tests/` (2026-12-29):
+
+| Course | Best line | Other ways through |
+| --- | --- | --- |
+| Ledge | 9.03 s with the long jump | 9.32 to 9.53 s with the light, 9.87 s through the hook |
+| Low Roof | 9.48 s | 10.45 to 10.80 s after one fall |
+| Bridge | 11.27 s | 11.93 to 12.17 s letting the trapdoor drop you, 13.30 s missing its jump |
+| The Fork | 14.17 s with three lanterns, the long jump and the last bridge | 16.87 s after a fall to the middle, 21.12 s by the bottom |
+
+The best lines add up to 43.95 s. Run length is an outcome, not a target.
 
 ## Measuring stick (Randall 2026-12-18, measured in the game 2026-12-22)
 Everything in tiles (16 px) and seconds. Tuning can change these, but course sizes are always chosen relative to the jump, so a jump change resizes gaps by the same math.
@@ -75,8 +84,8 @@ Everything in tiles (16 px) and seconds. Tuning can change these, but course siz
 | Running-jump gap | 5 tiles | Needs about 64% of top speed; a standing jump fails |
 | Visible skip | Sized by take-off window, ~7 to 8 tiles | Ledge's is 8 tiles with the far side 1 lower, about 0.07 s. The Fork uses the same gap, so it's harder because a miss costs a tier, not because the window is tighter. It only counts as a skip if it cuts out distance or a stop |
 | Low tunnel | 3 tiles tall | A short hop fits; a full jump bonks |
-| Gap between tiers | 4 tiles or more, 6 on the rough Fork | Higher than a full jump, so a miss is a one-way drop. 6 leaves room to pass under the pit. You can always see the tier below you |
-| Course length | Ledge is 80 tiles; the others ~70 to 100, and the Fork's top ~120 | From the 8 to 12 s courses and the ~13.5 s fast Fork |
+| Gap between tiers | 4 tiles or more, 6 on the Fork | Higher than a full jump, so a miss is a one-way drop. 6 leaves room to pass under the pit. You can always see the tier below you |
+| Course length | Ledge 80 tiles, Low Roof 84, Bridge 100, the Fork 122 | About 9 to 11 s each for the first three, and about 14 s for the Fork |
 
 **Time rules (2026-12-20, from checking the outside review):** time = horizontal distance ÷ speed, and jumping doesn't slow you down. So:
 - **A route is slower only if it's longer** (a switchback, or a hook that turns you back left) **or forces a stop** (a bonk, a mistimed wall or pit). Stepping stones don't slow an expert; they're a rhythm and precision test only (gaps of 2+ tiles, or they can be run over).
@@ -111,7 +120,7 @@ Every sound tells the player something, so a good run *sounds* different from a 
 | New best | Echo's new-record moment, reused |
 
 ## Title screen and end screen
-Plain versions in this prototype. Prototype 4 polishes them.
+Plain in layout, and painted to match the courses (2026-12-28). Prototype 4 polishes them.
 - **Between courses** (Randall, 2026-12-26): the short fade shows how far ahead of or behind your best run you are, such as "0.4 ahead". It's what makes the light a real choice later in a run: protect a lead, or jump to catch up.
 - **Title:** the dark, *Lantern Leap*, your best total, and "tap to begin". On a touch screen, a first tap lights a lantern and turns on full screen and sound, and a second one begins (Randall, 2026-12-26).
 - **End screen,** in this order of size: total time (biggest), then `NEW BEST` or how far off your best you were, then the Fork route (Safe, Middle, Tried the top, or Fast; see the rule below), then each course's split with a small medal, then your overall medal and the courses holding it back, then run number and input used. Rivals and your own best drove replay in Echo, and early feedback on this Brief agreed, so medals stay small. Ignores input for its first second so jumping across the finish line never skips it. "Go again" skips the title.
@@ -141,9 +150,10 @@ Plain versions in this prototype. Prototype 4 polishes them.
 | `move_left`, `move_right` | Drag on the left half (the stick appears under your thumb) | A/D, arrow keys | Left stick, D-pad |
 | `jump` (hold for higher) | Touch and hold the right half | Space, W, Up | A / Cross |
 | `confirm` (begin, go again) | Tap the right half | Enter, Space | A / Cross |
-| `restart` | Small target in a top corner | R | Start / Options |
+| `restart` | Small target in the top right corner | R | Start / Options |
+| `lights` (the dark switch) | Small target in the top left corner | L | Y / Triangle |
 
-`jump` is the one new action. Touch needs press and release on the right half, so a tap is a short hop.
+`jump` and `lights` are the new actions. Touch needs press and release on the right half, so a tap is a short hop.
 
 **Feel safeguards, all inputs:** jump buffering (a jump pressed just before landing fires on landing) next to coyote time. Movement snaps to full directional input past a small deadzone (no analog slow-walk on glass), paired with a short, snappy run-up acceleration (~0.25–0.4 s, tuned by building) so a running jump feels distinct from a standstill jump. Top speed has a clear visual tell.
 
@@ -167,6 +177,8 @@ Plain versions in this prototype. Prototype 4 polishes them.
 That's all seven. Anything new goes to the parking lot.
 
 ## Build order
+Steps 1 to 6 are done (2026-12-28). What's left before v0.5 is in `studio/PHASE.md`.
+
 1. **Repo setup.** One public repo, `lantern-leap` (public OK'd by Randall, 2026-12-21), for Lantern Leap covering both halves, tagged v0.5 at the end of prototype 3 and v1.0 at the end of prototype 4.
 2. **The player in one test room:** running, jumping and animation. Check touch hold-to-jump (short hop vs. full jump) on Android and iPhone before painting Course 1. Stop and rethink if jumping doesn't feel good. Then the piece gym: build each slow spot and skip once, time it, and keep only pieces that pass the time rules.
 3. **Course 1 painted with tiles,** with the camera following.

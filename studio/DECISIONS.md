@@ -4,6 +4,8 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-29 | Keep the README and the other docs up to date as the game changes | The README is the first thing a player, collaborator or learner sees in the repo | Randall |
+| 2026-12-29 | From now to the end of the break, only polish, and staying true to the Brief | The game already feels much better, and it's simple to understand with no tutorial | Randall |
 | 2026-12-29 | **One medal rule for every course:** gold is the hardest line with no mistakes, silver means you never fell, bronze means you fell once. Your overall medal is the lowest of the four, and course medals are collected across runs, not all in one | Gold should feel fair but not too easy, and a medal should mean the same thing on every course. It also gives leaderboards and collections something to build on later | Randall |
 | 2026-12-29 | Ledge's third lantern moves in front of the tall rock | A clean run with the light was slower than a run with a fall, so there was no reason to go for it, and no medal time could fix that | Randall |
 | 2026-12-29 | Ledge's medals get looser: silver 9.90 and bronze 10.40, with gold still 9.10. The course doesn't change, and neither do Low Roof, Bridge or the Fork | On the other three courses, bronze forgives about one fall, and Ledge's didn't. This replaces the Brief's starting rule for Ledge, where bronze was a clean run through the hook | Randall |
