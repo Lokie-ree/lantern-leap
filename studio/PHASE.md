@@ -174,9 +174,14 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
 1. **Next, Phase 3:** a juice session on sound, not a tuning one (Randall, 2026-12-28). Not every run should sound or feel the same. One small PR each, 2 tune rounds each:
    - [ ] A tune for each course, on the same lantern chime. First draft, in half steps from the chime's first note: Ledge 0 4 7 9 12, Low Roof -3 0 -1 0 4, Bridge 5 0 9 5 12, the Fork 7 11 14 12. Question for the playtest: after a few runs in the light, can you tell which course you're on with your eyes closed?
      - Round 1 built 2026-12-28. The notes are in each course's file in `courses/`. No times change, and the scripted runners hear all four tunes in order, with a hole where a lantern was skipped (`tests/fork_check.tscn -- light`)
-     - First playtest 2026-12-29, two runs on touch (best 54.48): the tunes all sound different, but can't be matched to a course yet. A tune per course may not be what keeps players going. Not passed or failed: the question asks for a few more runs
-   - [ ] The gate plays back your run: only the notes you lit, holes included, before you choose to go again. Question: does it make you think of something to try?
-   - [ ] Footsteps, landings and crumbling tiles vary slightly each time
+     - First playtest 2026-12-29, two runs on touch (best 54.48): the tunes all sound different, but can't be matched to a course yet. A tune per course may not be what keeps players going. Merged 2026-12-29, with no pass or fail given: the question asks for a few more runs
+   - [ ] **On hold behind level tuning (2026-12-29).** The gate plays back your run: only the notes you lit, holes included, before you choose to go again. Question: does it make you think of something to try?
+   - [ ] **On hold behind level tuning (2026-12-29).** Footsteps, landings and crumbling tiles vary slightly each time
+   - [ ] **Level tuning before v0.5** (added 2026-12-29, see the decision log), one small PR each:
+     - [ ] Ledge's medals, round 1, 2026-12-29: silver 9.50 to 9.90 (a clean run through the hook, 9.87 s) and bronze 9.90 to 10.40 (a fall at the first gap, 10.28 s). Gold stays at 9.10. The course hasn't changed, so saved bests stay. Question for the playtest: over 10 runs, does each medal feel earned?
+     - Low Roof stays as it is for now. Playtest 2026-12-29, the course on its own (`#roof`), 10 runs on controller, 6 in the light and 4 in the dark: gold 3 or 4 times, and a clean 9.48 s on the first run and the last. It doesn't seem unfair, only a very tight window that takes focus
+     - Watch with students: do they keep falling at the hanging lip? The dips before it teach a short hop, but a short hop at that 5-tile gap has a window of only 0.07 s. If several do, make the gap 4 tiles. Timed on a copy: the window becomes 0.15 s, and a clean run is still 9.48 s
+     - Bridge and the Fork stay as they are
    - Left for the student playtest: which sounds are only decoration, or annoying
 2. Phase 4, the twist: invite players into the dark after a finished run
 3. Try it on a controller, all the way through, and on an iPhone if one's around. It works on an iPad (played 2026-12-28)
@@ -221,6 +226,7 @@ A skip passes if it saves at least 0.5 s against the way around it. A tier passe
 | --- | --- | --- |
 | Screen fill | 1 | **Keep**, 2026-12-22 |
 | Ledge's wide gap | 2 | **Keep**, 2026-12-25 |
+| Ledge's medal times | 1 | Waiting for Randall's 10 runs |
 | The rough Fork's choice at the gap | 1 | **Keep** as it is, 2026-12-27, without a playtest of round 1. No more rounds before students play, unless something is broken |
 
 ## Passed gates

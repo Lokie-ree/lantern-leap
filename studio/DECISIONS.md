@@ -4,6 +4,8 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-29 | Ledge's medals get looser: silver 9.90 and bronze 10.40, with gold still 9.10. The course doesn't change, and neither do Low Roof, Bridge or the Fork | On the other three courses, bronze forgives about one fall, and Ledge's didn't. This replaces the Brief's starting rule for Ledge, where bronze was a clean run through the hook | Randall |
+| 2026-12-29 | Look at level tuning before any more sound or juice, and before students play v0.5 | The game feels good on every device, but a weak early course would hurt the Fork, which the others are designed to lead into | Randall |
 | 2026-12-28 | The sound's story: in the light you learn the song, in the dark the song is your map. Build it in this order: a tune for each course, the gate playing back your run, then small variations. Sounds that are only decoration, or annoying, get looked at in the student playtest | It fits the Question and the twist. The first version was about landing a melody, not about what the sound has to say. Lanterns guide and teach as much as sounds do | Randall |
 | 2026-12-28 | Next is a juice session on sound, not a tuning one | A new player's tune got closer to a practiced one as they improved, which works. But the sound was designed earlier than planned, and not all runs should sound or feel the same | Randall |
 | 2026-12-28 | **The twist is the dark:** learn it in the light, then run it in the dark. The light that opens bridges stays in the courses, but isn't the twist | A new player said they'd try the dark after mastering the light. It also gives lanterns a job, because each one helps you see | Randall |
