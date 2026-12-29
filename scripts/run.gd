@@ -22,6 +22,8 @@ var save_path: String = "user://lantern_leap_save.json"
 var joined: bool = false
 ## The courses you've finished on this run, in fixed steps. Its size is also which course you're on, from 0.
 var splits: Array[int] = []
+## Which of those splits beat an earlier best on their course.
+var beaten: Array[bool] = []
 ## True while the dark switch is on. Kept here so it stays how you left it from one course to the next.
 var lights_out: bool = false
 ## False once the dark switch has been flipped partway through this run. Such a run sets no best.
@@ -64,6 +66,7 @@ func _input(event: InputEvent) -> void:
 ## Back at the start line: forget the splits, and which inputs were used.
 func reset() -> void:
 	splits.clear()
+	beaten.clear()
 	counts = true
 	_inputs.clear()
 
@@ -80,11 +83,12 @@ func inputs_label() -> String:
 
 
 ## Call this when you finish a course on a whole run. "clean" is false if the dark switch was flipped on it.
-func add_split(steps: int, dark: bool, clean: bool) -> void:
+func add_split(steps: int, dark: bool, clean: bool, new_best: bool = false) -> void:
 	if splits.is_empty():
 		_started_dark = dark
 	counts = counts and clean and dark == _started_dark
 	splits.append(steps)
+	beaten.append(new_best)
 
 
 func is_over() -> bool:
@@ -165,14 +169,6 @@ func overall_medal(dark: bool) -> CourseData.Medal:
 	for course: CourseData in COURSES:
 		lowest = mini(lowest, medal(course, dark)) as CourseData.Medal
 	return lowest
-
-
-## The courses holding your overall medal back: the ones still at the lowest medal. None once it's gold.
-func holding_back(dark: bool) -> Array[CourseData]:
-	var lowest: CourseData.Medal = overall_medal(dark)
-	if lowest == CourseData.Medal.GOLD:
-		return []
-	return COURSES.filter(func(course: CourseData) -> bool: return medal(course, dark) == lowest)
 
 
 ## Call this when you finish a course. A faster time saves right away, even if you quit the run later.

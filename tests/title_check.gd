@@ -29,7 +29,7 @@ func _ready() -> void:
 		Run.add_split(steps, false, true)
 	Run.finish_run()
 	title = await _open_title()
-	_check("Your best run shows", (title.get_node("%Best") as Label).text == "best 44.00" and title.get_node("%Best").visible)
+	_check("Your best run shows", (title.get_node("%Best") as Label).text == "Best 44.00" and title.get_node("%Best").visible)
 	await _take_picture("title_best")
 	await _begin("Space", _key(KEY_SPACE))
 	await _open_title()

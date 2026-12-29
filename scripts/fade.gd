@@ -40,7 +40,7 @@ func to_next_course(beaten: String) -> void:
 		_gap.text = gap_text(gap)
 		_gap.add_theme_color_override("font_color", ahead_color if gap < -0.001 else behind_color)
 	_course_best.visible = beaten != ""
-	_course_best.text = "new best on %s" % beaten
+	_course_best.text = "New best on %s" % beaten
 	_cover.modulate.a = 0.0
 	busy = true
 	show()
@@ -64,7 +64,7 @@ func stop() -> void:
 ## A gap below zero is time in hand.
 static func gap_text(gap: float) -> String:
 	if is_zero_approx(gap):
-		return "level with your best"
+		return "Level with your best"
 	return "%.2f %s" % [absf(gap), "ahead" if gap < 0.0 else "behind"]
 
 

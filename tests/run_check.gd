@@ -49,7 +49,7 @@ func _first_run() -> void:
 	_check("The last course ends the run, with no fade", end.visible and not Fade.busy)
 	_check("The total is the sum of the splits", (end.get_node("%Total") as Label).text == "44.00")
 	_check("Four splits, in order", _columns(end) == ["Ledge 9.00", "Low Roof 10.00", "Bridge 11.00", "The Fork 14.00"])
-	_check("The overall medal is the lowest of the four", _overall(end) == "overall silver   gold needs Low Roof")
+	_check("The overall medal is the lowest of the four", _overall(end) == "Silver")
 	_check("It's one run, not four", Run.count == 1)
 	_check("It's saved as your best", Run.best_after(4, false) == 2640)
 	await _wait(end.guard_steps + 5)
@@ -62,12 +62,12 @@ func _first_run() -> void:
 func _second_run() -> void:
 	await _finish(516)
 	await _wait(60)
-	_check("0.40 faster on Ledge is 0.40 ahead, and a new best there", _shown("Gap") == "0.40 ahead" and _shown("CourseBest") == "new best on Ledge")
+	_check("0.40 faster on Ledge is 0.40 ahead, and a new best there", _shown("Gap") == "0.40 ahead" and _shown("CourseBest") == "New best on Ledge")
 	await _take_picture("fade_ahead")
 	await _cross(1)
 	await _finish(624)
 	await _wait(60)
-	_check("Losing exactly that much makes you level", _shown("Gap") == "level with your best")
+	_check("Losing exactly that much makes you level", _shown("Gap") == "Level with your best")
 	await _take_picture("fade_level")
 	await _cross(2)
 	await _finish(690)
@@ -77,7 +77,8 @@ func _second_run() -> void:
 	await _cross(3)
 	await _finish(780)
 	var end := _course().get_node("EndScreen") as EndScreen
-	_check("A fast Fork wins it back", "NEW BEST   0.50 faster" == (end.get_node("%Verdict") as Label).text)
+	_check("A fast Fork wins it back", "New best   0.50 faster" == (end.get_node("%Verdict") as Label).text)
+	_check("Only the courses that beat a best are amber", Run.beaten == ([true, false, false, true] as Array[bool]))
 	await _wait(end.guard_steps + 5)
 	await _take_picture("end_best")
 	await _press("confirm")
@@ -131,7 +132,7 @@ func _dark_runs() -> void:
 	await _finish(840)
 	var end := _course().get_node("EndScreen") as EndScreen
 	_check("The end screen says so, and nothing's saved", "doesn't count" in (end.get_node("%Verdict") as Label).text and Run.best_after(4, true) == -1)
-	_check("It says nothing about an overall medal either", _overall(end) == "")
+	_check("Each course's time still counts on its own, so the overall medal shows", _overall(end) == "Silver")
 
 
 ## Starts near the finish with this much on the clock, and runs across the line. The clock ends on "steps".

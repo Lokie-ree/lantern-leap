@@ -3,12 +3,12 @@
 [ext_resource type="Script" path="res://scripts/medal_lantern.gd" id="1"]
 
 [node name="Split" type="VBoxContainer"]
-custom_minimum_size = Vector2(84, 0)
-theme_override_constants/separation = 0
+custom_minimum_size = Vector2(128, 0)
+theme_override_constants/separation = -3
 
 [node name="Lantern" type="Control" parent="."]
 texture_filter = 1
-custom_minimum_size = Vector2(0, 36)
+custom_minimum_size = Vector2(0, 39)
 layout_mode = 2
 mouse_filter = 2
 script = ExtResource("1")
@@ -23,13 +23,13 @@ horizontal_alignment = 1
 [node name="Time" type="Label" parent="."]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.75, 0.8, 0.9, 1)
-theme_override_font_sizes/font_size = 14
+theme_override_font_sizes/font_size = 16
 text = "9.10"
 horizontal_alignment = 1
 
 [node name="Medal" type="Label" parent="."]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.8, 0.9, 1)
+theme_override_colors/font_color = Color(0.55, 0.61, 0.72, 1)
 theme_override_font_sizes/font_size = 12
-text = "gold"
+text = "Best: gold"
 horizontal_alignment = 1

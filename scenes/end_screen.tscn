@@ -1,90 +1,168 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/end_screen.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/end_cave.gd" id="2"]
 
 [node name="EndScreen" type="CanvasLayer"]
 layer = 10
 script = ExtResource("1")
 
-[node name="Shade" type="ColorRect" parent="."]
+[node name="Back" type="CanvasLayer" parent="."]
+layer = 8
+
+[node name="Shade" type="ColorRect" parent="Back"]
+unique_name_in_owner = true
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-color = Color(0.027, 0.039, 0.071, 0.95)
+color = Color(0.03, 0.04, 0.07, 1)
 
-[node name="Middle" type="CenterContainer" parent="."]
+[node name="Cave" type="CanvasLayer" parent="."]
+layer = 9
+script = ExtResource("2")
+
+[node name="Words" type="Control" parent="."]
 texture_filter = 2
+layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 
-[node name="Lines" type="VBoxContainer" parent="Middle"]
-layout_mode = 2
-theme_override_constants/separation = 1
+[node name="Splits" type="HBoxContainer" parent="Words"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 12.0
+theme_override_constants/separation = 0
+alignment = 1
 
-[node name="Total" type="Label" parent="Middle/Lines"]
+[node name="Middle" type="CenterContainer" parent="Words"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 86.0
+offset_bottom = -104.0
+mouse_filter = 2
+
+[node name="Lines" type="VBoxContainer" parent="Words/Middle"]
+layout_mode = 2
+theme_override_constants/separation = -9
+
+[node name="Total" type="Label" parent="Words/Middle/Lines"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9, 0.93, 1, 1)
-theme_override_font_sizes/font_size = 46
-text = "9.10"
+theme_override_font_sizes/font_size = 50
+text = "49.62"
 horizontal_alignment = 1
 
-[node name="Verdict" type="Label" parent="Middle/Lines"]
+[node name="Verdict" type="Label" parent="Words/Middle/Lines"]
 unique_name_in_owner = true
-layout_mode = 2
-theme_override_font_sizes/font_size = 18
-text = "NEW BEST"
-horizontal_alignment = 1
-
-[node name="Route" type="Label" parent="Middle/Lines"]
-unique_name_in_owner = true
-visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0.75, 0.8, 0.9, 1)
 theme_override_font_sizes/font_size = 16
-text = "tried the top"
+text = "New best   3.41 faster"
 horizontal_alignment = 1
 
-[node name="Gap" type="Control" parent="Middle/Lines"]
-custom_minimum_size = Vector2(0, 8)
+[node name="Corners" type="HBoxContainer" parent="Words"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -89.0
+offset_bottom = -55.0
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="Left" type="CenterContainer" parent="Words/Corners" groups=["end_corner"]]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="Splits" type="HBoxContainer" parent="Middle/Lines"]
+[node name="OverallPair" type="VBoxContainer" parent="Words/Corners/Left"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 8
-alignment = 1
+theme_override_constants/separation = -1
 
-[node name="Overall" type="Label" parent="Middle/Lines"]
-unique_name_in_owner = true
-visible = false
+[node name="OverallLabel" type="Label" parent="Words/Corners/Left/OverallPair"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.8, 0.9, 1)
-theme_override_font_sizes/font_size = 14
-text = "overall silver   gold needs Ledge, The Fork"
+theme_override_colors/font_color = Color(0.55, 0.61, 0.72, 1)
+theme_override_font_sizes/font_size = 12
+text = "Overall"
 horizontal_alignment = 1
 
-[node name="RunLine" type="Label" parent="Middle/Lines"]
+[node name="Overall" type="Label" parent="Words/Corners/Left/OverallPair"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.8, 0.9, 1)
+theme_override_font_sizes/font_size = 12
+text = "Bronze"
+horizontal_alignment = 1
+
+[node name="Gate" type="Control" parent="Words/Corners" groups=["end_between"]]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Right" type="CenterContainer" parent="Words/Corners" groups=["end_corner"]]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="RoutePair" type="VBoxContainer" parent="Words/Corners/Right"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = -1
+
+[node name="RouteLabel" type="Label" parent="Words/Corners/Right/RoutePair"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.61, 0.72, 1)
+theme_override_font_sizes/font_size = 12
+text = "Fork route"
+horizontal_alignment = 1
+
+[node name="Route" type="Label" parent="Words/Corners/Right/RoutePair"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.8, 0.9, 1)
+theme_override_font_sizes/font_size = 12
+text = "Tried the top"
+horizontal_alignment = 1
+
+[node name="Rock" type="HBoxContainer" parent="Words"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -29.0
+offset_bottom = -11.0
+theme_override_constants/separation = 0
+alignment = 1
+
+[node name="RunLine" type="Label" parent="Words/Rock" groups=["end_corner"]]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.55, 0.61, 0.72, 1)
 theme_override_font_sizes/font_size = 12
-text = "run 12   keyboard"
+text = "Run 26"
 horizontal_alignment = 1
 
-[node name="Gap2" type="Control" parent="Middle/Lines"]
-custom_minimum_size = Vector2(0, 4)
+[node name="Again" type="Label" parent="Words/Rock" groups=["end_between"]]
+unique_name_in_owner = true
 layout_mode = 2
-mouse_filter = 2
+theme_override_colors/font_color = Color(0.75, 0.8, 0.9, 1)
+theme_override_font_sizes/font_size = 12
+text = "Jump to go again"
+horizontal_alignment = 1
 
-[node name="Again" type="Label" parent="Middle/Lines"]
+[node name="InputLine" type="Label" parent="Words/Rock" groups=["end_corner"]]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.55, 0.61, 0.72, 1)
-theme_override_font_sizes/font_size = 14
-text = "jump to go again"
+theme_override_font_sizes/font_size = 12
+text = "Touch"
 horizontal_alignment = 1

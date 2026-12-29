@@ -49,3 +49,8 @@ static func _beats(seconds: float, target: float) -> bool:
 ## "gold", "silver", "bronze", or nothing at all.
 static func medal_name(medal: Medal) -> String:
 	return "" if medal == Medal.NONE else (Medal.keys()[medal] as String).to_lower()
+
+
+## The same for the end screen: "Gold", "Silver", "Bronze" or "No medal yet".
+static func medal_label(medal: Medal) -> String:
+	return "No medal yet" if medal == Medal.NONE else medal_name(medal).capitalize()

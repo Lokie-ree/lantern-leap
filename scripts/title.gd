@@ -53,7 +53,7 @@ func _ready() -> void:
 	var best: int = Run.best(_alone, false) if _alone != null else Run.best_after(Run.COURSES.size(), false)
 	_best.visible = best != -1 and not _to_gym
 	if best != -1:
-		_best.text = "best %.2f" % Run.in_seconds(best)
+		_best.text = "Best %.2f" % Run.in_seconds(best)
 	asleep = DisplayServer.is_touchscreen_available()
 
 
@@ -90,9 +90,9 @@ func _wake() -> void:
 func _show_prompt() -> void:
 	_begin.modulate.a = 1.0
 	if asleep:
-		_begin.text = "tap to light the lantern"
+		_begin.text = "Tap to light the lantern"
 	else:
-		_begin.text = "tap to begin" if DisplayServer.is_touchscreen_available() else "press jump to begin"
+		_begin.text = "Tap to begin" if DisplayServer.is_touchscreen_available() else "Press jump to begin"
 
 
 ## True if the page's address ends in # and this word, or the game was started with it.
