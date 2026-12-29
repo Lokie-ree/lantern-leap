@@ -184,8 +184,9 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
        - A simulated player about 35 ms off on each press gets gold on about 40% of runs on Ledge, 45% on Low Roof, 87% on Bridge and 20% on the Fork. All four in one run is about 3%, so golds are collected across runs. Rough numbers, not people
        - Every silver time has been beaten on touch
        - Playtest 2026-12-29: much better, and merged. Whether each medal feels earned is still a question for students
-     - [ ] **An overall medal,** built 2026-12-29: the lowest of your four course medals, collected across runs. One line on the end screen names it, and the courses to improve for the next one up. It's worked out from the saved bests, so nothing new is saved, and the dark has a set of its own
+     - [x] **An overall medal,** built 2026-12-29: the lowest of your four course medals, collected across runs. One line on the end screen names it, and the courses to improve for the next one up. It's worked out from the saved bests, so nothing new is saved, and the dark has a set of its own
        - Question for the playtest: after a full run, does it make you want to go back for one course?
+       - Playtest 2026-12-29, two full runs on touch: 47.40 in the light (overall bronze) and 49.92 in the dark (no overall medal yet). It feels much better, and it leaves best scores to improve in both modes. Whether students go back for one course is still a question for them
      - Low Roof stays as it is for now. Playtest 2026-12-29, the course on its own (`#roof`), 10 runs on controller, 6 in the light and 4 in the dark: gold 3 or 4 times, and a clean 9.48 s on the first run and the last. It doesn't seem unfair, only a very tight window that takes focus
      - Watch with students: do they keep falling at the hanging lip? The dips before it teach a short hop, but a short hop at that 5-tile gap has a window of only 0.07 s. If several do, make the gap 4 tiles. Timed on a copy: the window becomes 0.15 s, and a clean run is still 9.48 s
      - Bridge and the Fork stay as they are
