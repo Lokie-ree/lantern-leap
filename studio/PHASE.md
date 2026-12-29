@@ -178,12 +178,12 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
    - [ ] **On hold behind level tuning (2026-12-29).** The gate plays back your run: only the notes you lit, holes included, before you choose to go again. Question: does it make you think of something to try?
    - [ ] **On hold behind level tuning (2026-12-29).** Footsteps, landings and crumbling tiles vary slightly each time
    - [ ] **Level tuning before v0.5** (added 2026-12-29, see the decision log), one small PR each:
-     - [ ] **Medals mean the same thing on every course** (merged 2026-12-29): gold is the hardest line with no mistakes, silver means you never fell, and bronze means you fell once. Gold, silver and bronze: Ledge 9.10, 9.70, 10.60. Low Roof 9.60, 10.30, 11.30. Bridge 11.40, 12.20, 13.60. The Fork 14.40, 16.50, 17.50
+     - [x] **Medals mean the same thing on every course** (merged 2026-12-29): gold is the hardest line with no mistakes, silver means you never fell, and bronze means you fell once. Gold, silver and bronze: Ledge 9.10, 9.70, 10.60. Low Roof 9.60, 10.30, 11.30. Bridge 11.40, 12.20, 13.60. The Fork 14.40, 16.50, 17.50
        - Ledge round 1 only loosened its medals. Playtest 2026-12-29, 5 runs in the light: gold for the long jump feels deserved, but there was no reason to go for the light, because a run with a fall earned a better medal than a clean run with the light
        - Ledge round 2: its third lantern moved from behind the tall rock to in front of it. Turning back for it took about 10.1 s. Now you stay low to touch it, jump late and climb over, for 9.32 to 9.53 s. The long jump is still 9.03 s and the only gold. Ledge is on version 2, so old bests for it and for full runs stop counting
        - A simulated player about 35 ms off on each press gets gold on about 40% of runs on Ledge, 45% on Low Roof, 87% on Bridge and 20% on the Fork. All four in one run is about 3%, so golds are collected across runs. Rough numbers, not people
        - Every silver time has been beaten on touch
-       - Questions for the playtest: is the light worth going for now? Does each medal feel earned?
+       - Playtest 2026-12-29: much better, and merged. Whether each medal feels earned is still a question for students
      - [ ] **An overall medal,** built 2026-12-29: the lowest of your four course medals, collected across runs. One line on the end screen names it, and the courses to improve for the next one up. It's worked out from the saved bests, so nothing new is saved, and the dark has a set of its own
        - Question for the playtest: after a full run, does it make you want to go back for one course?
      - Low Roof stays as it is for now. Playtest 2026-12-29, the course on its own (`#roof`), 10 runs on controller, 6 in the light and 4 in the dark: gold 3 or 4 times, and a clean 9.48 s on the first run and the last. It doesn't seem unfair, only a very tight window that takes focus
@@ -233,7 +233,7 @@ A skip passes if it saves at least 0.5 s against the way around it. A tier passe
 | --- | --- | --- |
 | Screen fill | 1 | **Keep**, 2026-12-22 |
 | Ledge's wide gap | 2 | **Keep**, 2026-12-25 |
-| Ledge's medal times and its light | 2 | Waiting for Randall's playtest, then keep, cut or park |
+| Ledge's medal times and its light | 2 | **Keep**, 2026-12-29 |
 | The rough Fork's choice at the gap | 1 | **Keep** as it is, 2026-12-27, without a playtest of round 1. No more rounds before students play, unless something is broken |
 
 ## Passed gates
