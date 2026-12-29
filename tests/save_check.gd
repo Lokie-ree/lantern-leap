@@ -60,6 +60,21 @@ func _ready() -> void:
 		Run._best_run = {"courses": Run._version(), "lit": JSON.parse_string(splits)}
 		_check("Damaged best run, no best: %s" % splits, Run.best_after(4, false) == -1)
 
+	Run._courses = {}
+	var golds: Array[int] = []
+	for course: CourseData in Run.COURSES:
+		golds.append(floori(course.gold * 60.0))
+	for i: int in 3:
+		Run.finish_course(Run.COURSES[i], false, golds[i])
+	_check("Three golds and no Fork is no overall medal, and the Fork is what's missing", Run.overall_medal(false) == CourseData.Medal.NONE and Run.holding_back(false) == [Run.COURSES[3]])
+	Run.finish_course(Run.COURSES[3], false, floori(Run.COURSES[3].bronze * 60.0))
+	_check("The overall medal is the lowest of the four", Run.overall_medal(false) == CourseData.Medal.BRONZE and EndScreen.overall_line(false) == "overall bronze   silver needs The Fork")
+	Run.finish_course(Run.COURSES[3], false, golds[3])
+	Run.finish_course(Run.COURSES[0], false, 900)
+	Run.read_save()
+	_check("Four golds from different runs add up to gold, and a slow run later doesn't take it away", Run.overall_medal(false) == CourseData.Medal.GOLD and Run.holding_back(false).is_empty() and EndScreen.overall_line(false) == "overall gold")
+	_check("The dark has medals of its own", Run.overall_medal(true) == CourseData.Medal.NONE and EndScreen.overall_line(true) == "overall medal in the dark   bronze needs every course")
+
 	for damage: String in ["","{\"courses\": {\"led", "[1, 2]", "{\"courses\": 5}", "{\"courses\": {\"ledge\": 5}}", "{\"courses\": {\"ledge\": {\"version\": 1, \"lit\": \"fast\"}}}", "{\"courses\": {\"ledge\": {\"version\": 1, \"lit\": -3}}}"]:
 		var file: FileAccess = FileAccess.open(Run.save_path, FileAccess.WRITE)
 		file.store_string(damage)

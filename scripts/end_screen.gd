@@ -36,6 +36,7 @@ var _on: bool = false
 @onready var _verdict: Label = %Verdict
 @onready var _route: Label = %Route
 @onready var _splits: HBoxContainer = %Splits
+@onready var _overall: Label = %Overall
 @onready var _run: Label = %RunLine
 @onready var _again: Label = %Again
 
@@ -48,8 +49,9 @@ func _ready() -> void:
 
 ## "splits" has one time for each course, and "best" is the best total you had when you started this run, or -1
 ## for none. Both are in fixed steps. A run that doesn't count (the dark switch was flipped partway) sets no
-## best. "route" is empty on a course without tiers.
-func show_run(courses: Array[CourseData], splits: Array[int], best: int, counts: bool, route: String = "") -> void:
+## best. "route" is empty on a course without tiers. "overall" is the line about your overall medal, and it's
+## empty on a course played on its own.
+func show_run(courses: Array[CourseData], splits: Array[int], best: int, counts: bool, route: String = "", overall: String = "") -> void:
 	_steps = 0
 	var seconds: float = Run.in_seconds(Run.sum(splits))
 	var before: float = Run.in_seconds(best) if best != -1 else -1.0
@@ -59,6 +61,8 @@ func show_run(courses: Array[CourseData], splits: Array[int], best: int, counts:
 	_verdict.add_theme_color_override("font_color", new_best_color if beaten else quiet_color)
 	_route.text = route
 	_route.visible = route != ""
+	_overall.text = overall
+	_overall.visible = overall != ""
 	for old: Node in _splits.get_children():
 		old.free()
 	for i: int in splits.size():
@@ -80,6 +84,23 @@ func _fade_in() -> void:
 	for part: Control in [_shade, _middle]:
 		part.modulate.a = 0.0
 		create_tween().tween_property(part, "modulate:a", 1.0, fade_time)
+
+
+## Your overall medal, and the courses to improve for the next one up.
+static func overall_line(dark: bool) -> String:
+	var medal: CourseData.Medal = Run.overall_medal(dark)
+	var line: String = "overall medal"
+	if medal != CourseData.Medal.NONE:
+		line = "overall %s" % CourseData.medal_name(medal)
+	if dark:
+		line += " in the dark"
+	if medal == CourseData.Medal.GOLD:
+		return line
+	var titles: PackedStringArray = []
+	for course: CourseData in Run.holding_back(dark):
+		titles.append(course.title)
+	var which: String = "every course" if titles.size() == Run.COURSES.size() else ", ".join(titles)
+	return "%s   %s needs %s" % [line, CourseData.medal_name((medal + 1) as CourseData.Medal), which]
 
 
 func _make_split(course: CourseData, seconds: float) -> Node:
