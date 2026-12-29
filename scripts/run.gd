@@ -152,6 +152,29 @@ func best(course: CourseData, dark: bool) -> int:
 	return _whole(_entry(course).get(_way(dark)), -1)
 
 
+## The medal your best on this course earns. Bests save as you go, so medals add up across runs.
+func medal(course: CourseData, dark: bool) -> CourseData.Medal:
+	var steps: int = best(course, dark)
+	return CourseData.Medal.NONE if steps == -1 else course.medal_for(in_seconds(steps))
+
+
+## Your overall medal: the lowest of your four. Nothing extra is saved, because it follows from your bests, like
+## a value you work out while rendering in React instead of keeping it in state. Lit and dark are kept apart.
+func overall_medal(dark: bool) -> CourseData.Medal:
+	var lowest: CourseData.Medal = CourseData.Medal.GOLD
+	for course: CourseData in COURSES:
+		lowest = mini(lowest, medal(course, dark)) as CourseData.Medal
+	return lowest
+
+
+## The courses holding your overall medal back: the ones still at the lowest medal. None once it's gold.
+func holding_back(dark: bool) -> Array[CourseData]:
+	var lowest: CourseData.Medal = overall_medal(dark)
+	if lowest == CourseData.Medal.GOLD:
+		return []
+	return COURSES.filter(func(course: CourseData) -> bool: return medal(course, dark) == lowest)
+
+
 ## Call this when you finish a course. A faster time saves right away, even if you quit the run later.
 ## Returns true if it beat an earlier best. Your first time doesn't count: there was nothing to beat.
 func finish_course(course: CourseData, dark: bool, steps: int) -> bool:

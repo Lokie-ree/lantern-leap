@@ -190,7 +190,7 @@ func _finish() -> void:
 		if Run.is_over():
 			best = Run.best_so_far()
 			beaten = Run.finish_run()
-			_end.show_run(Run.COURSES, Run.splits, best, Run.counts, route_name(route()))
+			_end.show_run(Run.COURSES, Run.splits, best, Run.counts, route_name(route()), EndScreen.overall_line(_dark.on) if Run.counts else "")
 		else:
 			Fade.to_next_course(data.title if beaten else "")
 	Sfx.play("new_best" if beaten else "finish")

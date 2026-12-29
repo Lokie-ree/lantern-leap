@@ -49,6 +49,7 @@ func _first_run() -> void:
 	_check("The last course ends the run, with no fade", end.visible and not Fade.busy)
 	_check("The total is the sum of the splits", (end.get_node("%Total") as Label).text == "44.00")
 	_check("Four splits, in order", _columns(end) == ["Ledge 9.00", "Low Roof 10.00", "Bridge 11.00", "The Fork 14.00"])
+	_check("The overall medal is the lowest of the four", _overall(end) == "overall silver   gold needs Low Roof")
 	_check("It's one run, not four", Run.count == 1)
 	_check("It's saved as your best", Run.best_after(4, false) == 2640)
 	await _wait(end.guard_steps + 5)
@@ -130,6 +131,7 @@ func _dark_runs() -> void:
 	await _finish(840)
 	var end := _course().get_node("EndScreen") as EndScreen
 	_check("The end screen says so, and nothing's saved", "doesn't count" in (end.get_node("%Verdict") as Label).text and Run.best_after(4, true) == -1)
+	_check("It says nothing about an overall medal either", _overall(end) == "")
 
 
 ## Starts near the finish with this much on the clock, and runs across the line. The clock ends on "steps".
@@ -193,6 +195,11 @@ func _columns(end: EndScreen) -> Array[String]:
 	for column: Node in end.get_node("%Splits").get_children():
 		found.append("%s %s" % [(column.get_node("Course") as Label).text, (column.get_node("Time") as Label).text])
 	return found
+
+
+func _overall(end: EndScreen) -> String:
+	var label := end.get_node("%Overall") as Label
+	return label.text if label.visible else ""
 
 
 func _press(action: String) -> void:
