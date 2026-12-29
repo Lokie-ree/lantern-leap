@@ -19,8 +19,8 @@ Small 2D Godot run-and-jump racer, the last of the Lantern trilogy (Drift, Echo,
 | `move_left`, `move_right` | Drag on the left half | A/D, arrow keys | Left stick, D-pad |
 | `jump` (hold for higher) | Touch and hold the right half | Space, W, Up | A / Cross |
 | `confirm` (begin, go again) | Tap the right half (anywhere on the title) | Enter, Space | A / Cross |
-| `restart` | Small target in a top corner | R | Start / Options |
-| `lights` (trial: the dark switch) | Small target in the top left corner | L | Y / Triangle |
+| `restart` | Small target in the top right corner | R | Start / Options |
+| `lights` (the dark switch) | Small target in the top left corner | L | Y / Triangle |
 
 - Movement snaps to full speed input past a small deadzone. No analog slow-walk.
 - A new action needs all three in the same change. A change that adds or alters input isn't done until it's been tried on all three.
@@ -131,7 +131,7 @@ Randall is the **Director** and makes every creative call. Claude works in three
 1. **Brief:** Question, learning goal, pillars, Features (7 or fewer), Out of scope. Gate: Randall approves the brief. The Features list is then locked.
 2. **Core slice:** the smallest playable loop with a way to win and a way to lose. Gate: it runs, and Randall can say whether the core is fun.
 3. **Tune and juice:** numbers and feel only, no new features. Gate: tuning budget spent, or Randall says "good enough".
-4. **One twist:** only the twist Randall picks. For Lantern Leap, that happens once the courses are joined into one run. Gate: Randall's own playtest (no student playtests over the break).
+4. **One twist:** only the twist Randall picks. For Lantern Leap, that's the dark: learn it in the light, then run it in the dark. Gate: Randall's own playtest (no student playtests over the break).
 5. **Finish:** title, end screen, Play Again, and a "what I learned" note. Gate: the done checklist in `studio/PHASE.md`.
 A gate passes only when Randall plays it and says "pass". Never start the next phase before that. (Phase 1 has nothing to play, so its gate is Randall approving the brief.)
 
@@ -149,4 +149,5 @@ A gate passes only when Randall plays it and says "pass". Never start the next p
 - Each new piece gets a phone check before it goes into a course: set the gym's `first` to it, rebuild the web version, push the branch, and send Randall the pull request's Vercel preview link with `#gym` on the end. The preview asks for a Vercel sign-in, which can drop the `#gym`, so the link may need opening twice.
 - Every call Randall makes goes in `studio/DECISIONS.md` the same day (date, decision, why). Don't re-open a logged decision unless Randall asks.
 - Update `studio/PHASE.md` at the end of each sitting.
+- Keep `README.md` current: it's the first thing a visitor sees. When a change affects what players see, the controls, how to run the game or what's finished, update the README in the same PR. Keep tricks and shortcuts out of it, because the game teaches them without words. Its screenshots live in `docs/`, which Godot skips.
 - Players can read this repo. Before logging a playtest, paraphrase anything that judges or singles out a person. No names, initials, or relatives. The same goes for the Brief and every other file here.

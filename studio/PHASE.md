@@ -196,7 +196,7 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
 4. Finish: the "what I learned" note, the done checklist, and the v0.5 tag. Then no more changes before January 5
 
 **Known gaps:**
-- Every time logged since the courses were joined comes from one experienced player. How hard it is for a new player isn't known
+- Only one new player has tried full runs, so how hard it is for most new players isn't known
 - Only one player has tried full runs in the dark, so how it feels to anyone else isn't known
 - `AnimationPlayer` is part of the learning goal, and nothing uses it yet
 - It isn't known whether the game opens on the school's network and devices
@@ -206,11 +206,9 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
 - If "crossing a bridge spends your light" passes on the Fork: Ledge's bridge gets the same look and sound as you cross. Its times don't change, because nothing after it needs light
 - If the safe line turns out too costly on the Fork, try these before going back to three lanterns: a slower middle tier, then a cheaper fourth lantern
 - Prototype 4 starts after the student playtest. Students play v0.5
-- Ask at the v0.5 playtest: do the medal times feel fair?
+- Ask at the v0.5 playtest: do the medal times feel fair, now that they mean the same thing on every course?
 - Tune and juice: minor polish on the joined run. Ask Randall which parts (2026-12-27)
-- Proposed, not decided: ease the start of Low Roof in its own small change, after the Fork (2026-12-27)
 - Tune and juice: more punch for the bridge opening, landing the long jump and a new best
-- Tune and juice, if time permits: the title and end screens look very plain (Randall, 2026-12-26)
 - An idea for the polish list, not a decision: show how many lanterns you lit on the end screen (2026-12-27)
 - Once courses are linked, playtest builds count restarts and which course they happen in. If people keep restarting at the Fork, the choices are a cheaper miss, or a restart that goes back to the current course (that one changes the Brief)
 
