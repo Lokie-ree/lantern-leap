@@ -22,7 +22,7 @@ The game has no tutorial, so this page won't give away the tricks or the shortcu
 
 ## Times and medals
 - **Your bests are saved on your device,** for each course and for the whole run. The light and the dark have separate bests. If you switch between them partway through a run, that run doesn't count.
-- **A medal means the same thing on every course.** Gold is the hardest route with no mistakes, silver means you never fell, and bronze means you fell once.
+- **Medals go by your time, and mean the same thing on every course.** A gold time takes the hardest route with no mistakes. Silver is for a run where you never fall, and bronze leaves room for one fall.
 - **Your overall medal is the lowest of your four.** Course medals add up across runs, so you don't need four golds in one go.
 
 ## Where it stands
