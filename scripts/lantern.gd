@@ -14,6 +14,8 @@ const LIGHT: float = 0.8
 const PICTURES: Texture2D = preload("res://art/lanterns.png")
 const CHAIN: Texture2D = preload("res://art/lantern_chain.png")
 const GLOW: Texture2D = preload("res://art/glow.png")
+## The note of a lantern that isn't part of a tune, as in the piece gym.
+const NO_NOTE: int = -100
 const PICTURE_SIZE: Vector2 = Vector2(11.0, 14.0)
 ## From the lantern's top left corner to the middle of its glass.
 const GLASS: Vector2 = Vector2(5.0, 9.0)
@@ -46,8 +48,8 @@ const GLASS: Vector2 = Vector2(5.0, 9.0)
 @export var from_above: bool = false
 
 var lit: bool = false
-## Its place in the course's tune, counted from 1. 0 means it has none, as in the piece gym.
-var note: int = 0
+## Its note in the course's tune, in half steps from the chime's own note. The course sets it.
+var note: int = NO_NOTE
 var _dark: bool = false
 var _light: PointLight2D
 var _sparks: CPUParticles2D

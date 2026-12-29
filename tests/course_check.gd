@@ -82,7 +82,7 @@ func _on_sound(sound: String) -> void:
 		_heard.append(sound)
 
 
-## The numbers of the lanterns you heard, in order.
+## The lantern notes you heard, in order, in half steps.
 func _notes() -> Array[int]:
 	var notes: Array[int] = []
 	for sound: String in _heard:
@@ -109,7 +109,7 @@ func _check_lit() -> void:
 	var lit: float = await _best_lit()
 	print("Lit, braking behind the rock: %.2f s, notes %s" % [lit, _notes()])
 	print("Heard: ", ", ".join(_heard))
-	_check("Every note plays in order, with the final chord", _notes() == [1, 2, 3, 4, 5] and "whole_tune" in _heard)
+	_check("Every note plays in order, with the final chord", _notes() == _course.data.notes and "whole_tune" in _heard)
 	_check("The bridge's chord plays once", _heard.count("skip") == 1)
 	_check("Stepping down off the bridge doesn't sound like a fall", not "drop" in _heard)
 	_check("A clean lit run earns gold", _course.medal == CourseData.Medal.GOLD)

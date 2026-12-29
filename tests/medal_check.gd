@@ -1,6 +1,6 @@
 extends Node
-## Checks every course file in courses/: its medal times are in order, its scene exists, and that scene
-## points back at it. Run it after changing a course file:
+## Checks every course file in courses/: its medal times are in order, its scene exists and points back at it,
+## and its tune has a note for every lantern and is unlike the other courses' tunes. Run it after changing a course file:
 ## "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --path . res://tests/medal_check.tscn
 
 const FOLDER: String = "res://courses/"
@@ -8,6 +8,7 @@ const FOLDER: String = "res://courses/"
 const TICK: float = 0.01
 
 var _failed: bool = false
+var _tunes: Array[Array] = []
 
 
 func _ready() -> void:
@@ -30,12 +31,20 @@ func _check_course(file: String) -> void:
 	_check("%s: a time right on the line earns the medal" % file, _medals(data, 0.0) == [CourseData.Medal.GOLD, CourseData.Medal.SILVER, CourseData.Medal.BRONZE])
 	_check("%s: a hundredth slower earns the next one down" % file, _medals(data, TICK) == [CourseData.Medal.SILVER, CourseData.Medal.BRONZE, CourseData.Medal.NONE])
 	_check("%s: a difference too small to see doesn't count" % file, _medals(data, TICK * 0.4) == _medals(data, 0.0))
+	_check("%s: every note is one the chime can play" % file, data.notes.all(func(note: int) -> bool: return note >= Sfx.LOWEST_NOTE and note <= Sfx.HIGHEST_NOTE))
+	_check("%s: no other course has its tune" % file, not data.notes in _tunes)
+	_tunes.append(data.notes)
 	var there: bool = ResourceLoader.exists(data.scene)
 	_check("%s: its scene exists" % file, there)
 	if there:
 		var course := (load(data.scene) as PackedScene).instantiate() as Course
 		_check("%s: its scene uses this file" % file, course != null and course.data == data)
 		if course != null:
+			var lanterns: int = 0
+			for lantern: Node in course.get_node("Lanterns").get_children():
+				if lantern is Lantern and not (lantern as Lantern).steady:
+					lanterns += 1
+			_check("%s: one note for each lantern (%d)" % [file, lanterns], lanterns > 0 and data.notes.size() == lanterns)
 			course.free()
 
 

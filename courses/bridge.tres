@@ -8,6 +8,7 @@ title = "Bridge"
 scene = "res://scenes/courses/bridge.tscn"
 trick = "Keep moving"
 version = 1
+notes = Array[int]([5, 0, 9, 5, 12])
 gold = 11.4
 silver = 12.2
 bronze = 13.0
