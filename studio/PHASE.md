@@ -171,7 +171,11 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
 - **Broken:** nothing. **Watch with students:** whether they find the short hop on their own. Change it only if several don't. **Polish:** the dark is hard to find, and sound (below). **For v1.0:** practicing one course, and more courses
 
 **Order to v0.5:**
-1. **Next, Phase 3:** a juice session on sound, not a tuning one (Randall, 2026-12-28). Not every run should sound or feel the same. Plan first, then small changes
+1. **Next, Phase 3:** a juice session on sound, not a tuning one (Randall, 2026-12-28). Not every run should sound or feel the same. One small PR each, 2 tune rounds each:
+   - [ ] A tune for each course, on the same lantern chime. First draft, in half steps from the chime's first note: Ledge 0 4 7 9 12, Low Roof -3 0 -1 0 4, Bridge 5 0 9 5 12, the Fork 7 11 14 12. Question for the playtest: after a few runs in the light, can you tell which course you're on with your eyes closed?
+   - [ ] The gate plays back your run: only the notes you lit, holes included, before you choose to go again. Question: does it make you think of something to try?
+   - [ ] Footsteps, landings and crumbling tiles vary slightly each time
+   - Left for the student playtest: which sounds are only decoration, or annoying
 2. Phase 4, the twist: invite players into the dark after a finished run
 3. Try it on a controller, all the way through, and on an iPhone if one's around. It works on an iPad (played 2026-12-28)
 4. Finish: the "what I learned" note, the done checklist, and the v0.5 tag. Then no more changes before January 5

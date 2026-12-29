@@ -95,13 +95,16 @@ Everything in tiles (16 px) and seconds. Tuning can change these, but course siz
 
 ## Sounds (made in code, as in Echo)
 Every sound tells the player something, so a good run *sounds* different from a sloppy one.
+
+**The story** (Randall, 2026-12-28): in the light you learn the song, and in the dark the song is your map. Lanterns guide and teach as much as the sounds do. A missed lantern leaves a hole in the tune, which hints at a way you haven't reached. Once you know a course's tune, the last note you heard tells you where you are.
+
 | Sound | What it tells you |
 | --- | --- |
 | Footsteps that speed up, plus a low lantern hum at top speed | You've hit full speed (the sound half of the speed tell) |
 | Jump: a full jump and a short hop sound different | Which jump you actually did |
 | Landing: a soft thump if you land running, a heavier thud if you land stopped | Whether you kept your speed |
 | Bonk | You held jump too long under rock |
-| Lantern flare: a warm chime that steps up a note with each lantern in a row | A clean top route plays a rising scale; a miss breaks it. Spectators can hear a good run |
+| Lantern flare: a warm chime, one note per lantern. Each course has its own tune (planned 2026-12-28; until it's built, all four climb the same scale) | Which course you're on and how far along. A miss leaves a hole. Spectators can hear a good run |
 | Drop: a falling whoosh | You lost a tier |
 | Crumble: crackle, then gone | Keep moving |
 | Skip landed: its own chord | You did the hard thing |
