@@ -1,8 +1,8 @@
 # Lantern Leap: current phase
 
-**Phase:** 2 of 5, Core slice. Started 2026-12-21, **passed 2026-12-25**. The rest of the core gets built next (see "Next" below)
-**Sittings used:** 6 of 6 (3 planned, 2 added 2026-12-22 and 1 added 2026-12-25, see the decision log)
-**Gate:** Randall plays Course 1 and says "pass". The twist was due at this gate too, and now waits until the courses are joined into one run.
+**Phase:** 3 of 5, Tune and juice. Next up, not started. Phase 2 (the core slice and all four courses) is built, painted and joined, 2026-12-28
+**Sittings used:** 0 of 3 for this phase. Phase 2 used 6
+**Gate:** the juice list is done, or Randall says "good enough"
 **Rule:** only what's on this list. New ideas go to the parking lot in `GAME_BRIEF.md`.
 
 ## This phase's list
@@ -131,7 +131,7 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
   - Questions for the playtest: do you want another run after a full one? At the big gaps, did being ahead or behind change what you tried? Does the switchback feel like a fair price?
 - [x] **A fix: the odd tune on the bottom route.** Reported from a playtest of Low Roof, 2026-12-27. Jumping along the floor under a skip played the chord meant for landing the skip itself, on all four courses. Now only a jump from the top route plays it. No times change. **Pass, 2026-12-28**
 - [x] **A fix: the stutter on the first switch to dark. Pass, 2026-12-28.** Reported from a playtest, 2026-12-28, on every course. The browser was building its shaders the first time a light touched something. Now the title builds them all while the game loads. In a fresh Chrome on the computer, the longest frame at the first switch went from 324 ms to 7 ms, and loading takes about a second longer. Not measured on a phone
-- [ ] With the courses joined into one run: does anyone pick the light? Then Randall picks the twist
+- [x] Pick the twist. **Picked 2026-12-28:** learn it in the light, then run it in the dark
 - [x] Course 4, the finished Fork. Its big gap uses Ledge's shape, with a tier at stake. Built in small pieces, each waiting for a pass:
   - [x] **The crumbling bridge. Pass 2026-12-27.** Built 2026-12-27: the eight tiles under the low rock now fall 0.35 s after you touch them, where the rough version had plain floor
     - Running through costs nothing: the best scripted line is still 14.17 s. Let go of the stick for more than about 0.18 s and you drop to the middle, which finishes in 17.67 s. The third lantern hangs just past the low rock, over the crumbling tiles
@@ -162,18 +162,27 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
 ## Where it stands, 8 days before students play (2026-12-28)
 **Built:** all four courses, painted and joined, with splits, medals, saved bests and the Fork's route label.
 
-**Proposed order to v0.5, not decided:**
-1. Watch new players first. Fix only what's broken or what stops more than one of them
-2. Paint the title and end screens (moved first by Randall, 2026-12-28). **Merged 2026-12-28.** The title is a dark cave that wakes up when its lantern catches. On the end screen each course has a lantern, and its medal decides how it burns: warm for gold, cool for silver, dim for bronze, unlit for none
-3. Pick the twist. Two candidates are already in the game: light that opens bridges, and the dark switch
-4. Try it on a controller, all the way through. It works on an iPad (played 2026-12-28), but not tried on an iPhone. The art looks less crisp on the iPad's larger screen, which waits for a later polish pass
-5. Finish: the "what I learned" note, the done checklist, and the v0.5 tag. Then no more changes before January 5
+**First new player, full runs, 2026-12-28** (watched, nothing explained):
+- Over 100 s at first, about 70 s within 10 runs, mostly on the lowest route. Never stuck, shrugged off misses, and felt each course was a step harder than the last
+- Went for time, not lanterns. Liked the crumbling tiles, and noticed the ahead-or-behind message between courses
+- After about 5 runs, hadn't noticed there are two kinds of jump. They seem to have used long presses only
+- Had to be shown the dark switch. It looked daunting, and they'd try it after mastering the courses in the light
+- You could hear them improve: the tune got closer to a practiced player's. But not every run should sound or feel the same
+- **Broken:** nothing. **Watch with students:** whether they find the short hop on their own. Change it only if several don't. **Polish:** the dark is hard to find, and sound (below). **For v1.0:** practicing one course, and more courses
 
-**Next sitting starts here:** what new players did on their first full runs. Where did each one get stuck or go quiet? Did they start another run without being asked? Did anyone find the dark switch on their own? Sort what comes up into broken, polish and parked before changing anything
+**Order to v0.5:**
+1. **Next, Phase 3:** a juice session on sound, not a tuning one (Randall, 2026-12-28). Not every run should sound or feel the same. One small PR each, 2 tune rounds each:
+   - [ ] A tune for each course, on the same lantern chime. First draft, in half steps from the chime's first note: Ledge 0 4 7 9 12, Low Roof -3 0 -1 0 4, Bridge 5 0 9 5 12, the Fork 7 11 14 12. Question for the playtest: after a few runs in the light, can you tell which course you're on with your eyes closed?
+   - [ ] The gate plays back your run: only the notes you lit, holes included, before you choose to go again. Question: does it make you think of something to try?
+   - [ ] Footsteps, landings and crumbling tiles vary slightly each time
+   - Left for the student playtest: which sounds are only decoration, or annoying
+2. Phase 4, the twist: invite players into the dark after a finished run
+3. Try it on a controller, all the way through, and on an iPhone if one's around. It works on an iPad (played 2026-12-28)
+4. Finish: the "what I learned" note, the done checklist, and the v0.5 tag. Then no more changes before January 5
 
 **Known gaps:**
 - Every time logged since the courses were joined comes from one experienced player. How hard it is for a new player isn't known
-- The playtest question needs players who finish with "tried the top". If most new players finish "safe" or "middle", the session won't answer it
+- Only one player has tried full runs in the dark, so how it feels to anyone else isn't known
 - `AnimationPlayer` is part of the learning goal, and nothing uses it yet
 - It isn't known whether the game opens on the school's network and devices
 
@@ -217,7 +226,7 @@ A skip passes if it saves at least 0.5 s against the way around it. A tier passe
 - **Phase 1, Brief:** approved by Randall 2026-12-18, reopened the same day to add course depth, and re-approved 2026-12-21
 
 ## Done checklist (prototype 3, checked in Finish)
-- [ ] The Question's test is ready to run: the Fork route label shows on the end screen (the answer comes from the first student session after the break)
+- [ ] The Question's test is ready to run: a tally sheet for first time, best time, went again unasked, and what they'd do differently (the answer comes from the first student session after the break)
 - [ ] Every Feature is built, or cut with a reason
 - [ ] Godot headless check passes with no errors
 - [ ] Everything works on touch, keyboard and controller

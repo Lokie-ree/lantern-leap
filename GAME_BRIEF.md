@@ -16,11 +16,11 @@ This one comes first, because learning is the point of this prototype. Each conc
 **Reused on purpose,** for more reps with them in a new kind of game: the autoloads (`Run`, `Sfx`, `Touch`), Input Map actions, a state machine (now the player's idle, run, jump and fall), scene instancing, save and load, and fixed steps.
 
 ## Question (one bet to check at the playtest)
-Will seeing a faster route you miss or can't pull off yet make players go again?
+If nobody explains anything, will players keep finding faster ways through, and go again to try them?
 
-**Because** the lantern trail shows exactly how far up they got, and the next unlit lantern is right there. At the playtest, watch whether players point at where their trail ended.
+**Because** the first new player to try full runs (2026-12-28) mostly finished on the lowest route, went from over 100 s to about 70 s within 10 runs with no coaching, and asked for more courses. The first version of this Question only counted players who missed the Fork's top route, so it would have missed that.
 
-**Checked at the first student session after the break, on v0.5** (Randall, 2026-12-26: prototype 4 now waits until after it)**.** It's a yes if at least 3 of 5 students who finish a run with **"Tried the top"** on the Fork start another run right away, without being asked. A shared PC keeps one save file, so this is counted by hand (a whiteboard tally). Players on their own phones can show their end screen instead.
+**Checked at the first student session after the break, on v0.5.** It's a yes if at least 3 of 5 students start another run without being asked, and can then name one thing they'll do differently. Ask only after they've started again, and write down what they say: their explanation matters as much as the count. Counted by hand, along with each player's first and best time.
 
 ## One-line pitch
 Run and jump through a dark cave. Every course teaches one trick, and its shortcut asks for that trick chained with the ones before it. The Fork asks for all of them.
@@ -95,13 +95,16 @@ Everything in tiles (16 px) and seconds. Tuning can change these, but course siz
 
 ## Sounds (made in code, as in Echo)
 Every sound tells the player something, so a good run *sounds* different from a sloppy one.
+
+**The story** (Randall, 2026-12-28): in the light you learn the song, and in the dark the song is your map. Lanterns guide and teach as much as the sounds do. A missed lantern leaves a hole in the tune, which hints at a way you haven't reached. Once you know a course's tune, the last note you heard tells you where you are.
+
 | Sound | What it tells you |
 | --- | --- |
 | Footsteps that speed up, plus a low lantern hum at top speed | You've hit full speed (the sound half of the speed tell) |
 | Jump: a full jump and a short hop sound different | Which jump you actually did |
 | Landing: a soft thump if you land running, a heavier thud if you land stopped | Whether you kept your speed |
 | Bonk | You held jump too long under rock |
-| Lantern flare: a warm chime that steps up a note with each lantern in a row | A clean top route plays a rising scale; a miss breaks it. Spectators can hear a good run |
+| Lantern flare: a warm chime, one note per lantern. Each course has its own tune (planned 2026-12-28; until it's built, all four climb the same scale) | Which course you're on and how far along. A miss leaves a hole. Spectators can hear a good run |
 | Drop: a falling whoosh | You lost a tier |
 | Crumble: crackle, then gone | Keep moving |
 | Skip landed: its own chord | You did the hard thing |
@@ -159,7 +162,7 @@ Plain versions in this prototype. Prototype 4 polishes them.
 4. A `Camera2D` that follows you, looks ahead, keeps you in the lower third so the fast route shows, and stops at course edges
 5. Four courses built backward from the Fork, where a miss drops you to the safe route
 6. Title screen, one clock for the whole run, whole-run restart, and an end screen (with a 1-second input guard) showing splits, medals, best, run number, input used, and the Fork route (Safe, Middle, Tried the top, or Fast); bests saved
-7. **The twist (Phase 4): open, decided once the courses are joined into one run** (Randall, 2026-12-25; it was going to be the core slice gate). The ghost from Echo isn't a new twist, so it's no longer the default; it's one candidate in the Parking lot. The twist gets picked once the core loop is playable, from what the core shows, and it must fit the scope fence (no new moves, nothing from prototype 4's list)
+7. **The twist (Phase 4): learn it in the light, then run it in the dark** (Randall, 2026-12-28). In the dark you only see what your lantern reaches: furthest while you run flat out, and each lantern you light widens what you see when you slow down. Same courses, with separate bests. The dark itself is already built. What's left is inviting players into it once they've finished a run, because the switch is easy to miss
 
 That's all seven. Anything new goes to the parking lot.
 
@@ -180,9 +183,9 @@ That's all seven. Anything new goes to the parking lot.
 - **Shortcuts:** chained across courses.
 - **Repo:** one repo, tagged v0.5 (prototype 3) and v1.0 (prototype 4).
 - **Clock:** one continuous clock for the whole run (single-course practice waits for prototype 4).
-- **Question test:** replay after a "Tried the top" finish, counted by hand (Randall, 2026-12-18).
+- **Question test:** another run without being asked, plus one thing they'll do differently, counted by hand (Randall, 2026-12-28). It replaces the 2026-12-18 test, which only counted "Tried the top" finishes.
 - **Course depth (logged decision, 2026-12-18):** all three layers: flow, one visible skip per course, and three tiers on the Fork. Reason: Echo's lesson that the obvious move must not be the best one, and players enjoy hunting for a faster way through. Features unchanged; the cut order grew.
-- **The twist is open (logged decision, Randall 2026-12-21).** The ghost is a reuse from Echo, not a new twist, so Feature 7 now gets decided after the core slice gate, once the core loop can be played. Moved again 2026-12-25: it waits until the courses are joined into one run. The Features list stays at 7.
+- **The twist is the dark (logged decision, Randall 2026-12-28).** It was left open on 2026-12-21 until the courses could be played as one run. The light that opens bridges stays in the courses, but isn't the twist. The Features list stays at 7.
 - **Slow spots and skips get tested as pieces in Godot first (logged decision, Randall 2026-12-21).** The outside review and the box sim showed the paper stones and skips save no time. The step 2 test room becomes a piece gym: it locks the hitbox, jump, coyote time and air acceleration, then builds each slow spot (switchback, hook, recessed pit) and each skip once and times it against the time rules. The courses get painted from tested pieces.
 
 ## Open to tune inside Godot (not locked by this Brief)
@@ -194,7 +197,7 @@ That's all seven. Anything new goes to the parking lot.
 ## Keep
 - **Running and jumping,** as built and measured. They "feel great" (2026-12-25)
 - **Sound from the first playable room.** It made Ledge "10 times more playable" (2026-12-22)
-- **Ledge's wide gap,** with both rocks, the bridge of light and the hook (2026-12-25). Whether the light is the twist is still open
+- **Ledge's wide gap,** with both rocks, the bridge of light and the hook (2026-12-25). The light stays as part of the course, and isn't the twist (2026-12-28)
 
 ## Avoid
 - A miss that restarts the course
@@ -212,7 +215,7 @@ That's all seven. Anything new goes to the parking lot.
 - 2026-12-18 (early feedback on this Brief): beating a friend's time is a stronger reason to go again than medals. This raises the shared-device leaderboard for prototype 4's Brief.
 - 2026-12-18 (early feedback on this Brief): the "light to light" look, adopted the same day (see The look).
 - 2026-12-21: twist candidate, the Echo ghost per course (position plus animation, showing your best run's route). Was Feature 7's default until the twist was reopened.
-- 2026-12-25: twist candidate, your light opens the way. Each lantern grows your light, and enough of it turns a bridge solid. On trial in Ledge.
+- 2026-12-25: twist candidate, your light opens the way. Each lantern grows your light, and enough of it turns a bridge solid. It stays in Ledge and the Fork, but wasn't picked (2026-12-28).
 - 2026-12-27: for a future game, your light is your speed. Each lantern makes you run faster, and a fall costs you some of it. Tried only with a scripted runner on a copy of Ledge, at 0.5 tiles/s per lantern: taking every lantern always won, and the wide gap got much easier. So it needs courses designed around it from the start.
 - 2026-12-27: well after v0.5, mix the small pieces (crumbling tiles, switchback, half-press and the rest) in creative ways, and play with the quirks each one adds.
 

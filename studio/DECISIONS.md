@@ -4,6 +4,10 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-28 | The sound's story: in the light you learn the song, in the dark the song is your map. Build it in this order: a tune for each course, the gate playing back your run, then small variations. Sounds that are only decoration, or annoying, get looked at in the student playtest | It fits the Question and the twist. The first version was about landing a melody, not about what the sound has to say. Lanterns guide and teach as much as sounds do | Randall |
+| 2026-12-28 | Next is a juice session on sound, not a tuning one | A new player's tune got closer to a practiced one as they improved, which works. But the sound was designed earlier than planned, and not all runs should sound or feel the same | Randall |
+| 2026-12-28 | **The twist is the dark:** learn it in the light, then run it in the dark. The light that opens bridges stays in the courses, but isn't the twist | A new player said they'd try the dark after mastering the light. It also gives lanterns a job, because each one helps you see | Randall |
+| 2026-12-28 | **A new Question:** if nobody explains anything, will players keep finding faster ways through, and go again to try them? It's a yes if 3 of 5 students start another run unasked and can name one thing they'll do differently | The old one only counted players who missed the Fork's top route, and a new player who mostly finished low got hooked anyway. What students say in their own words will be the most useful feedback, and will feed courses after v1.0 | Randall |
 | 2026-12-28 | Merge the painted title and end screens | New players see the finished look on their first full runs | Randall |
 | 2026-12-28 | Paint the title and end screens now, before new players try the full run | It gives them something else to react to | Randall |
 | 2026-12-28 | The painted art looks less crisp on a tablet's larger screen than on a phone. Save it for a later tune-and-juice pass | Getting more eyes on the full run comes first | Randall |
