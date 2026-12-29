@@ -40,7 +40,7 @@ script = ExtResource("3_pstno")
 pass_size = Vector2(1.2, 1.2)
 
 [node name="Fast3" type="Area2D" parent="Lanterns" unique_id=722571328]
-position = Vector2(360, -13)
+position = Vector2(323, -10)
 script = ExtResource("3_pstno")
 pass_size = Vector2(1.2, 1.2)
 

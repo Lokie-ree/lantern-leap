@@ -53,7 +53,7 @@ Design rule from Echo: **depth comes from many small choices of line, not one bi
 
 The first drawings and beat sheets are out of date: their slow spots and skips saved no time, so don't build from their coordinates. Each course gets painted from pieces timed in the gym.
 
-**Times.** Ledge is measured: 9.03 s with the long jump, 9.10 s with the light, 9.87 s through the hook. Everything else is a target until it's built and timed (Randall, 2026-12-21): Low Roof and Bridge about 8 to 12 s each, and on the Fork, the top about 13.5 s landing the big gap, the light about 0.5 s slower, the middle tier about 3 s slower and the bottom about 8 s slower (one switchback). The rough Fork is timed: 13.70 s with the long jump, 14.17 s with the light at its cheapest, and 16.88 s after a fall. Run length is an outcome, not a target.
+**Times.** Ledge is measured: 9.03 s with the long jump, about 9.4 s with the light, 9.87 s through the hook. Everything else is a target until it's built and timed (Randall, 2026-12-21): Low Roof and Bridge about 8 to 12 s each, and on the Fork, the top about 13.5 s landing the big gap, the light about 0.5 s slower, the middle tier about 3 s slower and the bottom about 8 s slower (one switchback). The rough Fork is timed: 13.70 s with the long jump, 14.17 s with the light at its cheapest, and 16.88 s after a fall. Run length is an outcome, not a target.
 
 ## Measuring stick (Randall 2026-12-18, measured in the game 2026-12-22)
 Everything in tiles (16 px) and seconds. Tuning can change these, but course sizes are always chosen relative to the jump, so a jump change resizes gaps by the same math.
@@ -192,7 +192,7 @@ That's all seven. Anything new goes to the parking lot.
 - Jump height, gravity, run-up acceleration, coyote time, and jump-buffer window
 - Camera vertical offset and look-ahead distance
 - Crumble tile countdown duration
-- Exact tile layouts, Course 2's hanging entrance lip height and width, and medal times. **Medal rule:** gold = Randall's best clean run on that course on controller (the most common way to race), bronze = a clean safe-route run, silver halfway between. Check that silver is reachable on touch.
+- Exact tile layouts, Course 2's hanging entrance lip height and width, and medal times. **Medal rule (Randall, 2026-12-29):** gold = the hardest line with no mistakes, silver = you never fell, bronze = you fell once. The overall medal is the lowest of your four course medals, and course medals are collected across runs.
 
 ## Keep
 - **Running and jumping,** as built and measured. They "feel great" (2026-12-25)

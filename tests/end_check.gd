@@ -39,7 +39,7 @@ func _ready() -> void:
 	await _finish(540)
 	_check("A faster run is a NEW BEST", "NEW BEST" in _verdict() and "1.33 faster" in _verdict())
 	_check("Run 2 lists its own inputs, not the last run's", _run_line() == "run 2   controller + touch")
-	_check("The medal shows", (_split("Medal") as Label).text == "bronze" and (_split("Lantern") as MedalLantern).medal == CourseData.Medal.BRONZE)
+	_check("The medal shows", (_split("Medal") as Label).text == "silver" and (_split("Lantern") as MedalLantern).medal == CourseData.Medal.SILVER)
 	_check("A course on its own has one split", _end.get_node("%Splits").get_child_count() == 1)
 	await _go_again("Space", _key(KEY_SPACE))
 	await _finish(540)
