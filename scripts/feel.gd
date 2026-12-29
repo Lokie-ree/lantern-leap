@@ -75,7 +75,7 @@ func _on_dropped() -> void:
 ## In a course every lantern has its own note, so one you skip leaves a hole in the tune.
 func _on_lantern_lit(note: int) -> void:
 	_in_a_row += 1
-	Sfx.play_lantern(note if note > 0 else _in_a_row)
+	Sfx.play_lantern(note if note != Lantern.NO_NOTE else Sfx.SCALE[mini(_in_a_row, Sfx.SCALE.size()) - 1])
 
 
 func _on_placed() -> void:

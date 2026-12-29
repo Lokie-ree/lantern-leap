@@ -51,7 +51,7 @@ var _lost_middle: bool = false
 ## True if the dark switch was flipped mid-run. Such a run sets no best.
 var _mixed: bool = false
 var _was_dark: bool = false
-## The lanterns you have to reach, from left to right. Each one plays its own note.
+## The lanterns you have to reach, from left to right. Each one plays its note from data.notes.
 var _tune: Array[Lantern] = []
 var _gate: Gate
 
@@ -164,8 +164,8 @@ func _write_tune() -> void:
 		if lantern != null and not lantern.steady:
 			_tune.append(lantern)
 	_tune.sort_custom(func(a: Lantern, b: Lantern) -> bool: return a.position.x < b.position.x)
-	for i: int in _tune.size():
-		_tune[i].note = i + 1
+	for i: int in mini(_tune.size(), data.notes.size()):
+		_tune[i].note = data.notes[i]
 
 
 ## First in line among the children, so it's drawn behind the rock and the runner.

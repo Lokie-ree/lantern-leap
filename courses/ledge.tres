@@ -8,6 +8,7 @@ title = "Ledge"
 scene = "res://scenes/courses/ledge.tscn"
 trick = "Running jump"
 version = 1
+notes = Array[int]([0, 4, 7, 9, 12])
 gold = 9.1
 silver = 9.5
 bronze = 9.9

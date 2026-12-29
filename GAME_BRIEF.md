@@ -104,7 +104,7 @@ Every sound tells the player something, so a good run *sounds* different from a 
 | Jump: a full jump and a short hop sound different | Which jump you actually did |
 | Landing: a soft thump if you land running, a heavier thud if you land stopped | Whether you kept your speed |
 | Bonk | You held jump too long under rock |
-| Lantern flare: a warm chime, one note per lantern. Each course has its own tune (planned 2026-12-28; until it's built, all four climb the same scale) | Which course you're on and how far along. A miss leaves a hole. Spectators can hear a good run |
+| Lantern flare: a warm chime, one note per lantern. Each course has its own tune (2026-12-28) | Which course you're on and how far along. A miss leaves a hole. Spectators can hear a good run |
 | Drop: a falling whoosh | You lost a tier |
 | Crumble: crackle, then gone | Keep moving |
 | Skip landed: its own chord | You did the hard thing |

@@ -8,6 +8,7 @@ title = "Low Roof"
 scene = "res://scenes/courses/low_roof.tscn"
 trick = "Short hop"
 version = 1
+notes = Array[int]([-3, 0, -1, 0, 4])
 gold = 9.6
 silver = 10.5
 bronze = 11.0

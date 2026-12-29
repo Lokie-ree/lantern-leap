@@ -1,7 +1,7 @@
 # Lantern Leap: current phase
 
-**Phase:** 3 of 5, Tune and juice. Next up, not started. Phase 2 (the core slice and all four courses) is built, painted and joined, 2026-12-28
-**Sittings used:** 0 of 3 for this phase. Phase 2 used 6
+**Phase:** 3 of 5, Tune and juice. Started 2026-12-28. Phase 2 (the core slice and all four courses) is built, painted and joined, 2026-12-28
+**Sittings used:** 1 of 3 for this phase. Phase 2 used 6
 **Gate:** the juice list is done, or Randall says "good enough"
 **Rule:** only what's on this list. New ideas go to the parking lot in `GAME_BRIEF.md`.
 
@@ -173,6 +173,7 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
 **Order to v0.5:**
 1. **Next, Phase 3:** a juice session on sound, not a tuning one (Randall, 2026-12-28). Not every run should sound or feel the same. One small PR each, 2 tune rounds each:
    - [ ] A tune for each course, on the same lantern chime. First draft, in half steps from the chime's first note: Ledge 0 4 7 9 12, Low Roof -3 0 -1 0 4, Bridge 5 0 9 5 12, the Fork 7 11 14 12. Question for the playtest: after a few runs in the light, can you tell which course you're on with your eyes closed?
+     - Round 1 built 2026-12-28, waiting for its playtest. The notes are in each course's file in `courses/`. No times change, and the scripted runners hear all four tunes in order, with a hole where a lantern was skipped (`tests/fork_check.tscn -- light`)
    - [ ] The gate plays back your run: only the notes you lit, holes included, before you choose to go again. Question: does it make you think of something to try?
    - [ ] Footsteps, landings and crumbling tiles vary slightly each time
    - Left for the student playtest: which sounds are only decoration, or annoying

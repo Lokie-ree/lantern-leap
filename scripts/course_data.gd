@@ -16,6 +16,9 @@ enum Medal { NONE, BRONZE, SILVER, GOLD }
 @export var trick: String = ""
 ## Raise this by 1 whenever the course gets easier or harder. Bests from other versions stop counting.
 @export var version: int = 1
+## The course's tune: one note for each lantern you have to reach, from left to right. Each is a number of
+## half steps from the lantern chime's own note, so 0 is the chime, 12 is an octave up and -3 is a little below.
+@export var notes: Array[int] = []
 @export_group("Medal times (seconds, this or faster)")
 @export var gold: float = 0.0
 @export var silver: float = 0.0

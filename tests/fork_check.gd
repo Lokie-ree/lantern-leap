@@ -87,6 +87,14 @@ func _check_top() -> void:
 	_check("The hook and the drop to the finish still read as fast", _label() == "fast" and not "drop" in _heard)
 
 
+## True if you heard the Fork's notes in order, without the one you skipped (counted from 1, 0 for none).
+func _tune_plays(skipped: int = 0) -> bool:
+	var written: Array = _course.data.notes.map(func(note: int) -> String: return "lantern_%d" % note)
+	if skipped > 0:
+		written.remove_at(skipped - 1)
+	return _heard.filter(func(sound: String) -> bool: return sound.begins_with("lantern_")) == written
+
+
 ## Every set of three lanterns, then the long jump and the last bridge, each in one continuous run.
 func _check_light() -> void:
 	var best: float = INF
@@ -99,6 +107,7 @@ func _check_light() -> void:
 		print("Three lanterns, skipping lantern %d, long jump, last bridge: %.2f s from %d take-off steps" % [skipped, time, jumps.size()])
 		_check("Three lanterns leave the big bridge dark and light the last one", _player.light == 3 and not _bridge.is_open and _last_bridge.is_open and _label() == "fast")
 		_check("The pocket doesn't spoil the long jump", jumps.size() >= 2 and jumps.size() <= 5)
+		_check("The tune has a hole where that lantern was", _tune_plays(skipped))
 	print("The best line: %.2f s" % best)
 	await _play(_lantern_run([2]))
 	_check("Three lanterns and no jump drops you to the middle", _course.route() == Course.Route.TRIED_THE_TOP)
@@ -112,6 +121,7 @@ func _check_safe() -> void:
 	print("All four lanterns, across the big bridge, hook: %.2f s" % time)
 	_check("Crossing the big bridge spends your light, and the last one goes dark", _bridge.spent and _player.light == 0 and not _last_bridge.is_open)
 	_check("You can hear it go", "spent" in _heard)
+	_check("Its own tune plays, in order", _tune_plays())
 	_check("The safe line reads as fast", _label() == "fast")
 	var kept: Array[float] = []
 	for late: int in 20:

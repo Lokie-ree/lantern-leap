@@ -66,7 +66,7 @@ func _physics_process(_delta: float) -> void:
 		_light(_open_first_course)
 	else:
 		_busy = true
-		Sfx.play_lantern(2)
+		Sfx.play_lantern(Sfx.SCALE[1])
 		_open_first_course()
 
 
@@ -75,7 +75,7 @@ func _light(next: Callable) -> void:
 	_busy = true
 	_lit = true
 	_cave.light()
-	Sfx.play_lantern(1)
+	Sfx.play_lantern(Sfx.SCALE[0])
 	_begin.modulate.a = 0.0
 	var tween: Tween = create_tween()
 	tween.tween_interval(light_time)

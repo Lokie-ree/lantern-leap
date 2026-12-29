@@ -4,7 +4,10 @@ extends Node
 ## from a sloppy one.
 
 const Tone = preload("res://scripts/tone.gd")
-## The lantern scale, in half steps up from the first note: do re mi fa so la ti do, and on up.
+## The lowest and highest lantern notes, in half steps from the chime's own note. A course's tune stays inside.
+const LOWEST_NOTE: int = -12
+const HIGHEST_NOTE: int = 24
+## The plain scale: do re mi fa so la ti do, and on up. The title and the piece gym climb it.
 const SCALE: Array[int] = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19, 21, 23, 24]
 
 ## Every sound says its name as it plays, so a check can listen in.
@@ -55,10 +58,11 @@ func _ready() -> void:
 	# Dry and high as it cracks, low and heavy as it goes. Running flat out, they chase each other.
 	_add("crackle", Tone.thud(420.0, 260.0, 0.07, 5000.0, 0.85), crackle_db)
 	_add("crumble", Tone.thud(110.0, 45.0, 0.24, 1100.0, 0.75), crumble_db)
-	# One chime, played higher and higher: speeding a sound up raises its pitch.
+	# One chime, played at different speeds: faster is higher. Twelve half steps make an octave, which is
+	# twice the speed, so each half step multiplies the speed by the twelfth root of 2.
 	var chime: AudioStreamWAV = Tone.echo(523.0, 523.0, 0.55, 2, 0.17, 0.3)
-	for i: int in SCALE.size():
-		_add("lantern_%d" % (i + 1), chime, lantern_db, pow(2.0, SCALE[i] / 12.0))
+	for half_steps: int in range(LOWEST_NOTE, HIGHEST_NOTE + 1):
+		_add("lantern_%d" % half_steps, chime, lantern_db, pow(2.0, half_steps / 12.0))
 	_add("skip", Tone.chord([392.0, 523.0, 659.0, 784.0, 1047.0] as Array[float], 1.0, 0.025), skip_db)
 	# The lantern chime sliding down and dying: the opposite of lighting one.
 	_add("spent", Tone.echo(784.0, 196.0, 0.5, 2, 0.14, 0.35), spent_db)
@@ -77,9 +81,9 @@ func play(sound: String) -> void:
 	played.emit(sound)
 
 
-## The chime for one note of the scale, counted from 1.
-func play_lantern(note: int) -> void:
-	play("lantern_%d" % clampi(note, 1, SCALE.size()))
+## The lantern chime, this many half steps above its own note (or below, if it's negative).
+func play_lantern(half_steps: int) -> void:
+	play("lantern_%d" % clampi(half_steps, LOWEST_NOTE, HIGHEST_NOTE))
 
 
 ## Say every frame whether you're at top speed. It swells and dies away on its own.
