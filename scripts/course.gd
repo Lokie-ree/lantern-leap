@@ -85,7 +85,11 @@ func _ready() -> void:
 	_write_tune()
 	_build_gate()
 	if _gate_show != null:
-		_gate_show.cast(_player, _camera, _dark, _gate, _tune)
+		var bridges: Array[LightBridge] = []
+		for bridge: LightBridge in [_bridge, _last_bridge]:
+			if bridge != null:
+				bridges.append(bridge)
+		_gate_show.cast(_player, _camera, _dark, _gate, _tune, bridges, get_node_or_null("Crumble") as Crumble)
 		_gate_show.over.connect(func() -> void: _next.call())
 	_was_dark = _dark.on
 	_player.hands_off = Fade.busy
@@ -141,7 +145,7 @@ func _pay_for_bridge() -> void:
 		_player.light = 0
 		if _last_bridge != null:
 			_last_bridge.close()
-		Sfx.play("spent")
+		_play_big("spent")
 
 
 func _feet() -> Vector2:
@@ -230,7 +234,14 @@ func _on_landed(from: Vector2) -> void:
 	# The far side is never higher than the near one, so climbing up out of the hook isn't either.
 	var from_top: bool = from.y < miss_depth * TILE and _player.position.y >= from.y - 1.0
 	if across and from_top and _player.position.y <= from.y + skip_drop * TILE + 1.0:
-		Sfx.play("skip")
+		_play_big("skip")
+
+
+## A sound big enough to hear again when the gate plays your run back.
+func _play_big(sound: String) -> void:
+	Sfx.play(sound)
+	if _gate_show != null:
+		_gate_show.remember(sound)
 
 
 ## Each note grows your light and a miss shrinks it. Enough of it turns the bridge solid.

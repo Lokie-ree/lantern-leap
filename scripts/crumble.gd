@@ -6,6 +6,9 @@ extends TileMapLayer
 ## A TileMapLayer is a grid you can change while the game runs, like setting one cell of a 2D array in React
 ## state: erase a cell and both its picture and its collision are gone.
 
+## A tile let go.
+signal fell(cell: Vector2i)
+
 const TILE: float = 16.0
 ## Everything that has to be put back for a fresh run.
 const GROUP: String = "crumbles"
@@ -73,7 +76,7 @@ func _physics_process(_delta: float) -> void:
 	for cell: Vector2i in _left.keys():
 		_left[cell] -= 1
 		if _left[cell] <= 0:
-			_drop(cell)
+			drop(cell)
 	if _player == null:
 		_player = get_tree().get_first_node_in_group(Player.GROUP) as Player
 	if _player != null and _player.is_on_floor():
@@ -91,11 +94,13 @@ func _touch(feet: Rect2) -> void:
 			Sfx.play("crackle")
 
 
-func _drop(cell: Vector2i) -> void:
+## Lets a tile go right now. The gate calls it too, when it plays your run back.
+func drop(cell: Vector2i) -> void:
 	_left.erase(cell)
 	erase_cell(cell)
 	_falling[cell] = 0.0
 	Sfx.play("crumble")
+	fell.emit(cell)
 
 
 func _steps() -> int:

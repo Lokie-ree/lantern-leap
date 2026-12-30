@@ -18,6 +18,8 @@ signal over
 const TILE: float = 16.0
 ## What your run is called on the Tape.
 const RUN: StringName = &"run"
+## The seconds between two calls made in the same fixed step. Far too short to notice.
+const HAIR: float = 0.0002
 
 @export_group("Your run")
 ## Seconds the whole run takes when it's played back, however long it really took.
@@ -27,19 +29,24 @@ const RUN: StringName = &"run"
 @export_group("The view (tiles)")
 ## How much of the course you see once the view has pulled back, from left to right.
 @export var view_from: float = -2.0
-@export var view_to: float = 83.0
+## How far past the gate the view reaches.
+@export var view_past: float = 3.0
 ## The height the view is centered on. Below zero is above the floor.
 @export var view_middle: float = -0.5
-## Where the painted rock stops, far under the course. A tall screen, like a tablet's, looks higher up instead of
-## past it.
-@export var rock_ends: float = 20.0
-## How much bigger the lanterns and the shadow get, so they still read from this far away.
+## How much bigger the lanterns and the shadow get, so they still read from this far away. It's for a view as wide
+## as swell_view, and a longer course gets more.
 @export var swell: float = 2.6
+@export var swell_view: float = 85.0
+## The rock overhead fades into the dark over this many tiles, so you never see where the painting stops.
+@export var fade_above: float = 12.0
 @export_group("The shadow")
 @export var trail_color: Color = Color(1.0, 0.72, 0.3)
 ## How wide its glow is, in pixels.
 @export var glow: float = 46.0
 @export_range(0.0, 1.0, 0.05) var glow_strength: float = 0.75
+## How big the shadow is next to the runner, and how wide its trail is, in pixels.
+@export var shadow_size: float = 2.4
+@export var trail_width: float = 6.0
 
 ## True from the finish until the show is over.
 var playing: bool = false
@@ -55,6 +62,13 @@ var _dark: Dark
 var _gate: Gate
 ## The lanterns of the tune, from left to right.
 var _tune: Array[Lantern] = []
+## The bridges of light, and what each one looked like when we last wrote it down.
+var _bridges: Array[LightBridge] = []
+var _bridge_states: Array[Array] = []
+## The floor that falls, or null on a course without any.
+var _crumble: Crumble
+## All the painted rock, in tiles.
+var _rock: Rect2
 ## Your run as an animation, and which of its tracks is which.
 var _run: Animation
 var _where: int
@@ -86,12 +100,17 @@ func _ready() -> void:
 
 
 ## The course hands over everyone who's in the show.
-func cast(player: Player, camera: FollowCamera, dark: Dark, gate: Gate, tune: Array[Lantern]) -> void:
+func cast(player: Player, camera: FollowCamera, dark: Dark, gate: Gate, tune: Array[Lantern], bridges: Array[LightBridge], crumble: Crumble) -> void:
 	_player = player
 	_camera = camera
 	_dark = dark
 	_gate = gate
 	_tune = tune
+	_bridges = bridges
+	_crumble = crumble
+	_rock = Rect2((get_parent().get_node("Rock") as TileMapLayer).get_used_rect())
+	if _crumble != null:
+		_crumble.fell.connect(func(cell: Vector2i) -> void: _call_at(_clock, &"_let_go", [cell]))
 	_player.landed.connect(_on_landed)
 	_player.dropped.connect(_on_dropped)
 
@@ -105,6 +124,9 @@ func begin() -> void:
 	_passed.clear()
 	_passed.resize(_tune.size())
 	_passed.fill(-1.0)
+	_bridge_states.clear()
+	for bridge: LightBridge in _bridges:
+		_bridge_states.append(bridge.state())
 	_run = Animation.new()
 	_where = _add_track("Shadow:position")
 	_pose = _add_track("Shadow:animation")
@@ -127,6 +149,16 @@ func record(delta: float) -> void:
 			_call_at(_clock, &"_light", [i])
 		elif _passed[i] < 0.0 and _player.position.x > _tune[i].position.x:
 			_passed[i] = _clock
+	for i: int in _bridges.size():
+		var state: Array = _bridges[i].state()
+		if state != _bridge_states[i]:
+			_bridge_states[i] = state
+			_call_at(_clock, &"_change_bridge", [i] + state)
+
+
+## The course calls this for its big sounds.
+func remember(sound: String) -> void:
+	_call_at(_clock, &"_repeat", [sound])
 
 
 ## Every lantern in the tune lit. The course plays its deep chord at the end of the show, not before it.
@@ -138,7 +170,7 @@ func perform() -> void:
 	for i: int in _tune.size():
 		if not _heard[i]:
 			_call_at(maxf(_passed[i], 0.0), &"_miss", [i])
-	_run.length = _clock + 0.01
+	_run.length = _clock + 0.05
 	var library := AnimationLibrary.new()
 	library.add_animation(RUN, _run)
 	if _tape.has_animation_library(&""):
@@ -172,11 +204,16 @@ func stop() -> void:
 	_dark.set_physics_process(true)
 
 
-## The "curtain" animation calls this once the stage is dark enough: every lantern goes out.
+## The "curtain" animation calls this once the stage is dark enough: every lantern goes out, the bridges of light
+## fade, and fallen floor grows back. Your run does it all again.
 func _lights_down() -> void:
 	_dark.stage_lights(true)
 	for lantern: Lantern in _tune:
 		lantern.put_out()
+	for bridge: LightBridge in _bridges:
+		bridge.close()
+	if _crumble != null:
+		_crumble.regrow()
 
 
 ## Once the curtain is up. Playing the tape faster squeezes your run into play_time.
@@ -184,12 +221,14 @@ func _roll() -> void:
 	_tape.play(RUN, -1.0, _run.length / play_time)
 	_tape.advance(0.0)
 	_last_spot = _shadow.position
+	_shadow.scale = Vector2.ONE * shadow_size * _distance()
+	_trail.width = trail_width * _distance()
 	_shadow.reset_physics_interpolation()
 	_shadow.show()
 	_shadow.play()
 
 
-## Your run calls these four, at the moments they happened to you.
+## Your run calls these, at the moments they happened to you.
 func _light(i: int) -> void:
 	_tune[i].catch_fire()
 	Sfx.play_lantern(_tune[i].note)
@@ -205,6 +244,24 @@ func _land() -> void:
 
 func _fall() -> void:
 	Sfx.play("drop")
+
+
+func _let_go(cell: Vector2i) -> void:
+	_crumble.drop(cell)
+
+
+## The bridge plays its own chord as it turns solid.
+func _change_bridge(i: int, light: int, open: bool, spent: bool) -> void:
+	if spent:
+		_bridges[i].spend()
+	elif not open and _bridges[i].is_open:
+		_bridges[i].close()
+	else:
+		_bridges[i].feed(light)
+
+
+func _repeat(sound: String) -> void:
+	Sfx.play(sound)
 
 
 ## The "bow" animation starts with this: the shadow reaches the gate and becomes you again.
@@ -236,6 +293,10 @@ func _on_dropped() -> void:
 
 func _call_at(time: float, method: StringName, args: Array = []) -> void:
 	if _run != null and not _staged:
+		# A track holds one key at any moment, and a second would replace it. So things that happen together line up
+		# a hair apart.
+		while _run.track_find_key(_calls, time, Animation.FIND_MODE_APPROX) != -1:
+			time += HAIR
 		_run.track_insert_key(_calls, time, {"method": method, "args": args})
 
 
@@ -265,25 +326,48 @@ func _process(_delta: float) -> void:
 		queue_redraw()
 
 
+## How many tiles wide the pulled-back view is.
+func _view_width() -> float:
+	return _gate.position.x / TILE + view_past - view_from
+
+
+## 1 on a course as long as Ledge, and more on a longer one, which gets seen from further away.
+func _distance() -> float:
+	return _view_width() / swell_view
+
+
 func _set_stage() -> void:
 	if _camera == null:
 		return
 	var screen: Vector2 = get_viewport_rect().size
-	var wide: float = screen.x / ((view_to - view_from) * TILE)
+	var wide: float = screen.x / (_view_width() * TILE)
 	var half_height: float = screen.y / wide / TILE / 2.0
-	var middle := Vector2((view_from + view_to) / 2.0, minf(view_middle, rock_ends - half_height)) * TILE
+	# A tall screen, like a tablet's, looks higher up instead of past the bottom of the rock.
+	var middle := Vector2(view_from + _view_width() / 2.0, minf(view_middle, _rock.end.y - half_height)) * TILE
 	# Multiplying the zoom a little each step looks even. Adding to it would rush at the end.
 	_camera.zoom = Vector2.ONE * pow(wide, pulled_back)
 	# The view's middle moves in step with how much wider it gets, so the course slides in from the side.
 	var share: float = (1.0 / _camera.zoom.x - 1.0) / (1.0 / wide - 1.0)
 	_camera.position = _from.lerp(middle, share) if pulled_back > 0.0 else _camera.position
 	for lantern: Lantern in _tune:
-		lantern.scale = Vector2.ONE * lerpf(1.0, swell, pulled_back)
+		lantern.scale = Vector2.ONE * lerpf(1.0, swell * _distance(), pulled_back)
 	_dark.dim(pulled_back)
 
 
 ## A warm glow behind the shadow, so a dark figure shows against a dark cave.
 func _draw() -> void:
+	_draw_dark_above()
 	if _shadow.visible:
-		var reach := Vector2.ONE * glow
+		var reach := Vector2.ONE * glow * _distance()
 		draw_texture_rect(Player.GLOW, Rect2(_shadow.position - reach, reach * 2.0), false, Color(trail_color, glow_strength))
+
+
+## The same color as the background, solid at the top of the rock and clear by the time it's near the course.
+func _draw_dark_above() -> void:
+	var solid := Color(Dark.sky(_dark.on), pulled_back)
+	var clear := Color(solid, 0.0)
+	var top: Rect2 = Rect2(_rock.position, Vector2(_rock.size.x, fade_above))
+	var corners := PackedVector2Array([top.position, Vector2(top.end.x, top.position.y), top.end, Vector2(top.position.x, top.end.y)])
+	for i: int in corners.size():
+		corners[i] *= TILE
+	draw_polygon(corners, PackedColorArray([solid, solid, clear, clear]))

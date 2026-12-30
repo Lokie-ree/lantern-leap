@@ -106,6 +106,11 @@ func feed(light: int) -> void:
 	_refresh()
 
 
+## Everything about it that a replay has to copy: its light, and whether it's solid or spent.
+func state() -> Array:
+	return [_light, is_open, spent]
+
+
 ## True if a runner whose feet are here has gone far enough onto the bridge to be crossing it.
 func holds(feet: Vector2) -> bool:
 	var along: float = (feet.x - global_position.x) / TILE

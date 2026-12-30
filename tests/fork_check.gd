@@ -1,6 +1,6 @@
 extends Node2D
 ## A scripted runner takes the rough Fork's routes from start to finish, times them, and checks the route
-## label on the end screen. Run it after changing the player or the Fork:
+## label the end screen gets. Run it after changing the player or the Fork:
 ## "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/fork_check.tscn
 ## To run one part, add "-- top", "-- light", "-- safe", "-- falls", "-- crumble", "-- bottom" or "-- roof" to the end.
 
@@ -388,8 +388,7 @@ func _restart() -> void:
 
 
 func _label() -> String:
-	var line := _course.get_node("EndScreen/%Route") as Label
-	return line.text.to_lower() if (_course.get_node("EndScreen/%RoutePair") as Control).visible else ""
+	return Course.route_name(_course.route()) if _course.finished else ""
 
 
 func _check(label: String, ok: bool) -> void:

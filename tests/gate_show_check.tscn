@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" path="res://tests/gate_show_check.gd" id="1"]
 
-[node name="GateShowCheck" type="Node2D"]
+[node name="GateShowCheck" type="Node"]
 script = ExtResource("1")

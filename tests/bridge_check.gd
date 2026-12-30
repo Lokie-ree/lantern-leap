@@ -100,7 +100,7 @@ func _check_top() -> void:
 	_tell("Clean along the top", clean)
 	print("Heard: ", ", ".join(_heard.filter(func(sound: String) -> bool: return not sound in ["step", "crackle", "crumble"])))
 	_check("A clean run along the top finishes in 8 to 12 s", clean >= 8.0 and clean <= 12.0)
-	_check("It lights every lantern", "whole_tune" in _heard)
+	_check("It lights every lantern", _course._gate_show.is_whole())
 	var tune: Array = _heard.filter(func(sound: String) -> bool: return sound.begins_with("lantern_"))
 	_check("Its own tune plays, in order", tune == _course.data.notes.map(func(note: int) -> String: return "lantern_%d" % note))
 	_check("It earns gold", _course.medal == CourseData.Medal.GOLD)
