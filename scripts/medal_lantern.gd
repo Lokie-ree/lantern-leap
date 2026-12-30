@@ -31,6 +31,11 @@ const RING: Vector2 = Vector2(4.0, 0.0)
 var medal: CourseData.Medal = CourseData.Medal.NONE:
 	set(value):
 		medal = value
+		burn = 1.0
+## How much of its flame is left. At 0 it's out, whatever its medal.
+var burn: float = 1.0:
+	set(value):
+		burn = value
 		queue_redraw()
 
 var _picture: int = 0
@@ -58,6 +63,11 @@ func light_color() -> Color:
 	return Color.TRANSPARENT
 
 
+## The flame dies. Setting the medal again lights it.
+func put_out(seconds: float) -> void:
+	create_tween().tween_property(self, "burn", 0.0, seconds)
+
+
 func _last() -> int:
 	return roundi(PICTURES.get_width() / PICTURE_SIZE.x) - 1
 
@@ -65,7 +75,7 @@ func _last() -> int:
 func _draw() -> void:
 	var picture: int = 0
 	var tint: Color = Color.WHITE
-	match medal:
+	match medal if burn > 0.0 else CourseData.Medal.NONE:
 		CourseData.Medal.GOLD:
 			_draw_glow(gold, gold_glow)
 			picture = 1 + _picture
@@ -85,4 +95,4 @@ func _draw() -> void:
 
 
 func _draw_glow(color: Color, strength: float) -> void:
-	draw_texture_rect(Lantern.GLOW, Rect2(size / 2.0 - Vector2.ONE * glow, Vector2.ONE * glow * 2.0), false, Color(color, strength))
+	draw_texture_rect(Lantern.GLOW, Rect2(size / 2.0 - Vector2.ONE * glow, Vector2.ONE * glow * 2.0), false, Color(color, strength * burn))

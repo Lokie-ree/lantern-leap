@@ -51,6 +51,11 @@ func _ready() -> void:
 	_check("The lantern keeps your best medal", (_split("Medal") as Label).text == "Best: silver")
 	await _go_again("Controller A", _button(JOY_BUTTON_A))
 	await _finish(520)
+	await _flip("L", _key(KEY_L))
+	await _flip("Controller Y", _button(JOY_BUTTON_Y))
+	await _flip("A tap in the top left corner", _tap_at(Touch.lights_inset))
+	_end._steps = 0  # that took more than the first second, so start it over
+	_check("A course on its own never puts the lights out by itself", not Run.dark_shown and not Touch.calling)
 	await _go_again("A tap on the right half", _tap(0.75))
 	await _restart_early()
 
@@ -93,6 +98,15 @@ func _restart_early() -> void:
 	_check("Restarting early keeps the results away", _all_shown(false) and not _course.finished)
 
 
+## The dark switch shows the other cave, and comes back.
+func _flip(label: String, events: Array[InputEvent]) -> void:
+	var total: String = (_end.get_node("%Total") as Label).text
+	await _press(events)
+	_check("%s shows the dark, where there's no time yet" % label, Run.lights_out and (_end.get_node("%Total") as Label).text == "" and _all_shown(true))
+	await _press(events)
+	_check("%s again brings this run back" % label, not Run.lights_out and total != "" and (_end.get_node("%Total") as Label).text == total and (_split("Time") as Label).text == total)
+
+
 ## The same press twice: inside the first second it does nothing, and after it a new run is ready.
 func _go_again(label: String, events: Array[InputEvent]) -> void:
 	await _press(events)
@@ -130,10 +144,17 @@ func _button(index: JoyButton) -> Array[InputEvent]:
 
 ## "across" is how far over the screen the finger lands, from 0 to 1.
 func _tap(across: float) -> Array[InputEvent]:
+	return _tap_at(get_viewport().get_visible_rect().size * Vector2(across, 0.6))
+
+
+## A finger down and up again, at this spot on the game's own screen.
+func _tap_at(spot: Vector2) -> Array[InputEvent]:
 	var events: Array[InputEvent] = []
+	# Real taps arrive in the window's pixels.
+	var at: Vector2 = get_viewport().get_screen_transform() * spot
 	for down: bool in [true, false]:
 		var event := InputEventScreenTouch.new()
-		event.position = Vector2(get_window().size) * Vector2(across, 0.6)
+		event.position = at
 		event.pressed = down
 		events.append(event)
 	return events

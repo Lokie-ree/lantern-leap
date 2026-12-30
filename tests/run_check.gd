@@ -52,10 +52,11 @@ func _first_run() -> void:
 	_check("The overall medal is the lowest of the four", _overall(end) == "Silver")
 	_check("It's one run, not four", Run.count == 1)
 	_check("It's saved as your best", Run.best_after(4, false) == 2640)
-	await _wait(end.guard_steps + 5)
 	await _take_picture("end_first")
+	await _lights_go_out(end)
 	await _press("confirm")
 	await _wait(5)
+	_check("The glow stays behind on the end screen", not Touch.calling)
 	_check("Go again skips the title and starts a new run", _course().data == Run.COURSES[0] and Run.splits.is_empty() and _course().steps == 0 and not _course().running)
 
 
@@ -80,6 +81,7 @@ func _second_run() -> void:
 	_check("A fast Fork wins it back", "New best   0.50 faster" == (end.get_node("%Verdict") as Label).text)
 	_check("Only the courses that beat a best are amber", Run.beaten == ([true, false, false, true] as Array[bool]))
 	await _wait(end.guard_steps + 5)
+	_check("The dark only shows itself once, but the switch still glows", (end.get_node("%Total") as Label).text != "" and not end._revealing and Touch.calling)
 	await _take_picture("end_best")
 	await _press("confirm")
 	await _wait(5)
@@ -133,6 +135,25 @@ func _dark_runs() -> void:
 	var end := _course().get_node("EndScreen") as EndScreen
 	_check("The end screen says so, and nothing's saved", "doesn't count" in (end.get_node("%Verdict") as Label).text and Run.best_after(4, true) == -1)
 	_check("Each course's time still counts on its own, so the overall medal shows", _overall(end) == "Silver")
+
+
+## Four medals in the light, for the first time ever, so the dark shows itself.
+func _lights_go_out(end: EndScreen) -> void:
+	_check("The switch doesn't glow before you've seen the dark", not Touch.calling and not Run.dark_shown)
+	await _until(end, end.wait_steps + end.read_steps + end.out_steps * 2 + 1)
+	await _press("confirm")
+	_check("A press doesn't skip it", end.visible and _course().finished)
+	await _until(end, end.wait_steps + end.read_steps + end.out_steps * 4 + 1)
+	_check("Then it's all dark, with four unlit lanterns and no times", (end.get_node("%Total") as Label).text == "" and _columns(end) == ["Ledge ", "Low Roof ", "Bridge ", "The Fork "])
+	_check("The switch glows, and it's remembered", Touch.calling and Run.dark_shown)
+	await _take_picture("end_dark")
+	await _until(end, end.wait_steps + end.read_steps + end.out_steps * 4 + end.dark_steps + 2)
+	_check("The lights come back with your run, still in the light", (end.get_node("%Total") as Label).text == "44.00" and not Run.lights_out)
+
+
+func _until(end: EndScreen, step: int) -> void:
+	while end._steps < step:
+		await _wait(1)
 
 
 ## Starts near the finish with this much on the clock, and runs across the line. The clock ends on "steps".

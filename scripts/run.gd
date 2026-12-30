@@ -32,6 +32,10 @@ var counts: bool = true
 var _started_dark: bool = false
 ## Every run started on this device, saved. Unfinished ones count too.
 var count: int = 0
+## True once the end screen has shown you the dark, saved. It only happens once.
+var dark_shown: bool = false
+## The kind of device that was used last.
+var latest_input: String = ""
 ## One entry per course: {"version": 1, "lit": 546, "dark": 592}. Times are in fixed steps.
 var _courses: Dictionary = {}
 ## Your best runs, with every split, so you can be compared partway through:
@@ -59,6 +63,8 @@ func _input(event: InputEvent) -> void:
 		kind = "controller"
 	elif event is InputEventJoypadMotion and absf((event as InputEventJoypadMotion).axis_value) > 0.2:
 		kind = "controller"
+	if kind != "":
+		latest_input = kind
 	if kind != "" and not _inputs.has(kind):
 		_inputs.append(kind)
 
@@ -205,18 +211,25 @@ static func _whole(value: Variant, fallback: int) -> int:
 	return fallback
 
 
+## The end screen has shown the dark, so it never has to again.
+func remember_dark() -> void:
+	dark_shown = true
+	_write_save()
+
+
 func _write_save() -> void:
 	var file: FileAccess = FileAccess.open(save_path, FileAccess.WRITE)
 	if file == null:
 		push_warning("Couldn't write the save file (error %d)" % FileAccess.get_open_error())
 		return
-	file.store_string(JSON.stringify({"runs": count, "courses": _courses, "best_run": _best_run}))
+	file.store_string(JSON.stringify({"runs": count, "courses": _courses, "best_run": _best_run, "dark_shown": dark_shown}))
 	file.close()
 
 
 ## Reads the save file again. A missing or damaged one just means no bests yet.
 func read_save() -> void:
 	count = 0
+	dark_shown = false
 	_courses = {}
 	_best_run = {}
 	if not FileAccess.file_exists(save_path):
@@ -225,6 +238,7 @@ func read_save() -> void:
 	if json.parse(FileAccess.get_file_as_string(save_path)) != OK or not json.data is Dictionary:
 		return
 	count = _whole(json.data.get("runs"), 0)
+	dark_shown = json.data.get("dark_shown") is bool and json.data["dark_shown"]
 	var courses: Variant = json.data.get("courses")
 	if courses is Dictionary:
 		_courses = courses

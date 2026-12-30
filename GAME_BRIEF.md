@@ -128,6 +128,7 @@ Plain in layout, and painted to match the courses (2026-12-28). Prototype 4 poli
   - **Middle:** the total, the biggest thing on the screen, and under it "New best" or how far off your best you were.
   - **Corners:** your overall medal on the left, and the Fork route (Safe, Middle, Tried the top, or Fast; see the rule below) on the right. On the rock below them, the run number and the input used, with "Jump to go again" between.
   - **Type, on the title too:** three sizes of text under the title's name (the total, then times and the line under the total, then everything else). Every line starts with a capital and nothing is in all caps. Labels are quieter than their answers. Amber words only mean a new best.
+  - **The invite into the dark** (Randall, 2026-12-29): the first time you have at least bronze on all four courses in the light, the lanterns go out one by one and leave you in the dark with four new, unlit ones. Nothing says why. The light comes back by itself, and it only happens once. From then on the half-moon switch glows on this screen, with its key or button under it if you're not on touch. The switch works here at any time: it shows the other cave, with your bests and medals there. Going again starts in whichever one you're looking at.
   - Rivals and your own best drove replay in Echo, so the times come first. The screen ignores input for its first second so jumping across the finish line never skips it. "Go again" skips the title.
 
 ## Win and lose
@@ -177,7 +178,7 @@ Plain in layout, and painted to match the courses (2026-12-28). Prototype 4 poli
 4. A `Camera2D` that follows you, looks ahead, keeps you in the lower third so the fast route shows, and stops at course edges
 5. Four courses built backward from the Fork, where a miss drops you to the safe route
 6. Title screen, one clock for the whole run, whole-run restart, and an end screen (with a 1-second input guard) showing splits, medals, best, run number, input used, and the Fork route (Safe, Middle, Tried the top, or Fast); bests saved
-7. **The twist (Phase 4): learn it in the light, then run it in the dark** (Randall, 2026-12-28). In the dark you only see what your lantern reaches: furthest while you run flat out, and each lantern you light widens what you see when you slow down. Same courses, with separate bests. The dark itself is already built. What's left is inviting players into it once they've finished a run, because the switch is easy to miss
+7. **The twist (Phase 4): learn it in the light, then run it in the dark** (Randall, 2026-12-28). In the dark you only see what your lantern reaches: furthest while you run flat out, and each lantern you light widens what you see when you slow down. Same courses, with separate bests. The dark itself is already built. The end screen invites players in once they have a medal on every course in the light, because the switch is easy to miss
 
 That's all seven. Anything new goes to the parking lot.
 

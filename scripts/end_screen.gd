@@ -9,6 +9,10 @@ extends CanvasLayer
 ## The rules for type: three sizes (the total, then times, then everything else), every line starts with a
 ## capital, labels are quieter than what they label, and amber words only ever mean a new best.
 ##
+## The dark switch works here too: it shows the other cave, with the bests and medals you have there. The first
+## time all four lanterns are lit in the light, they go out by themselves, so you see there's another set. It
+## doesn't say why. That's the game's twist, and finding it is part of the fun.
+##
 ## Three sheets lie on top of each other: a plain backdrop, the painted cave, and the words. Hiding a
 ## CanvasLayer doesn't hide another one inside it, so they're shown and hidden together here.
 
@@ -28,6 +32,19 @@ const SHORTEST: float = 288.0
 @export var guard_steps: int = 60
 ## Seconds the results take to fade in over the course.
 @export var fade_time: float = 0.35
+@export_group("The lights go out (fixed steps, once ever)")
+## How long you get to read your time first.
+@export var read_steps: int = 90
+## From one lantern going out to the next, and from the last one to the cave going dark.
+@export var out_steps: int = 22
+## How long the dark stays.
+@export var dark_steps: int = 130
+## Seconds each flame takes to die.
+@export var out_time: float = 0.3
+## The note each lantern leaves behind, in half steps from the chime. They fall, the way lighting them climbs.
+@export var out_notes: Array[int] = [12, 9, 4, 0]
+## The note as the lights come back.
+@export var back_note: int = 12
 @export_group("Layout")
 ## How wide a course's column gets, in pixels, and the most of the screen it may take.
 @export var column_width: float = 128.0
@@ -43,6 +60,18 @@ const SHORTEST: float = 288.0
 var _steps: int = 0
 ## True from the finish until the next run.
 var _on: bool = false
+## This run, kept so the switch can come back to it.
+var _courses: Array[CourseData] = []
+var _times: Array[int] = []
+var _beaten: Array[bool] = []
+var _best: int = -1
+var _counts: bool = true
+var _ran_dark: bool = false
+var _way: String = ""
+## Which way the dark switch was when we last looked.
+var _switch: bool = false
+## True while the lanterns go out by themselves.
+var _revealing: bool = false
 
 @onready var _back: CanvasLayer = $Back
 @onready var _shade: ColorRect = %Shade
@@ -84,37 +113,80 @@ func prepare() -> void:
 ## (the dark switch was flipped partway) sets no best. "route" is empty on a course without tiers.
 func show_run(courses: Array[CourseData], splits: Array[int], beaten: Array[bool], best: int, counts: bool, dark: bool, route: String = "") -> void:
 	_steps = 0
-	var seconds: float = Run.in_seconds(Run.sum(splits))
-	var before: float = Run.in_seconds(best) if best != -1 else -1.0
-	_total.text = "%.2f" % seconds
-	_verdict.text = _compare(seconds, before, counts, dark)
-	_color(_verdict, counts and before >= 0.0 and seconds < before)
-	_route.text = _first_capital(route)
-	_route_pair.visible = route != ""
-	# A course on its own has no overall medal.
-	_overall.text = CourseData.medal_label(Run.overall_medal(dark))
-	_overall_pair.visible = courses.size() == Run.COURSES.size()
+	_courses = courses
+	_times = splits
+	_beaten = beaten
+	_best = best
+	_counts = counts
+	_ran_dark = dark
+	_way = route
+	_switch = Run.lights_out
+	_revealing = not dark and not Run.dark_shown and _is_whole_run() and Run.overall_medal(false) != CourseData.Medal.NONE
 	for old: Node in _splits.get_children():
 		old.free()
-	var lights: Array[Color] = []
-	for i: int in splits.size():
-		var split: Control = _make_split(courses[i], Run.in_seconds(splits[i]), beaten[i], dark)
-		_splits.add_child(split)
-		lights.append((split.get_node("Lantern") as MedalLantern).light_color())
-	_run.text = "Run %d" % Run.count
-	_input_line.text = _first_capital(Run.inputs_label())
+	for course: CourseData in courses:
+		_splits.add_child(SPLIT.instantiate())
 	_again.modulate.a = 0.0
-	# Dark sets this to match, so the backdrop is the same sky the course had.
-	_shade.color = RenderingServer.get_default_clear_color()
-	_cave.light(lights, dark)
+	_show_cave(dark)
 	_arrange()
 	_on = true
+
+
+## Shows the lit cave or the dark one. The one you just ran has this run's times. The other has your bests there,
+## and if you've never been, there's nothing but four unlit lanterns.
+func _show_cave(dark: bool) -> void:
+	var this_run: bool = dark == _ran_dark
+	var total: int = Run.sum(_times) if this_run else _best_total(dark)
+	_total.text = _clock(total)
+	if this_run:
+		var seconds: float = Run.in_seconds(total)
+		var before: float = Run.in_seconds(_best) if _best != -1 else -1.0
+		_verdict.text = _compare(seconds, before, _counts, dark)
+		_color(_verdict, _counts and before >= 0.0 and seconds < before)
+	else:
+		_verdict.text = "" if total == -1 else "Your best in the %s" % ("dark" if dark else "light")
+		_color(_verdict, false)
+	_overall.text = CourseData.medal_label(Run.overall_medal(dark))
+	# A course on its own has no overall medal.
+	_overall_pair.visible = this_run and _is_whole_run()
+	_route.text = _first_capital(_way)
+	_route_pair.visible = this_run and _way != ""
+	_run.text = "Run %d" % Run.count if this_run else ""
+	_input_line.text = _first_capital(Run.inputs_label()) if this_run else ""
+	var lights: Array[Color] = []
+	for i: int in _courses.size():
+		var time: int = _times[i] if this_run else Run.best(_courses[i], dark)
+		var split: Node = _splits.get_child(i)
+		_fill_split(split, _courses[i], time, this_run and _beaten[i], dark)
+		lights.append((split.get_node("Lantern") as MedalLantern).light_color())
+	_shade.color = Dark.sky(dark)
+	_cave.light(lights, dark, total != -1)
+
+
+func _is_whole_run() -> bool:
+	return _courses.size() == Run.COURSES.size()
+
+
+func _best_total(dark: bool) -> int:
+	return Run.best_after(_courses.size(), dark) if _is_whole_run() else Run.best(_courses[0], dark)
+
+
+## A time as it's shown, or nothing if there isn't one.
+static func _clock(steps: int) -> String:
+	return "" if steps == -1 else "%.2f" % Run.in_seconds(steps)
 
 
 ## Puts the results away, even if they were still waiting to come up.
 func put_away() -> void:
 	_on = false
+	_revealing = false
+	Touch.calling = false
 	_set_shown(false)
+
+
+## Going back to the start loads another scene, and the symbols live outside it.
+func _exit_tree() -> void:
+	Touch.calling = false
 
 
 func _set_shown(shown: bool) -> void:
@@ -125,6 +197,7 @@ func _set_shown(shown: bool) -> void:
 ## A CanvasLayer has no color of its own to fade, so what's on it fades instead.
 func _fade_in() -> void:
 	_set_shown(true)
+	Touch.calling = Run.dark_shown
 	for part: CanvasItem in [_shade, _cave.floor_art(), _words]:
 		part.modulate.a = 0.0
 		create_tween().tween_property(part, "modulate:a", 1.0, fade_time)
@@ -153,17 +226,19 @@ func _arrange_cave() -> void:
 	_cave.arrange(_words.size, lanterns)
 
 
-## The time is this run's. The lantern is your best medal on the course, whichever run it came from.
-func _make_split(course: CourseData, seconds: float, beaten: bool, dark: bool) -> Control:
+## The lantern is your best medal on the course, whichever run it came from. "time" is -1 if there isn't one.
+func _fill_split(split: Node, course: CourseData, time: int, beaten: bool, dark: bool) -> void:
 	var medal: CourseData.Medal = Run.medal(course, dark)
-	var split: Control = SPLIT.instantiate()
 	(split.get_node("Course") as Label).text = course.title
-	(split.get_node("Time") as Label).text = "%.2f" % seconds
+	(split.get_node("Time") as Label).text = _clock(time)
 	_color(split.get_node("Time") as Label, beaten)
 	var label: String = CourseData.medal_label(medal)
-	(split.get_node("Medal") as Label).text = label if medal == CourseData.Medal.NONE else "Best: " + label.to_lower()
+	if time == -1:
+		label = ""
+	elif medal != CourseData.Medal.NONE:
+		label = "Best: " + label.to_lower()
+	(split.get_node("Medal") as Label).text = label
 	(split.get_node("Lantern") as MedalLantern).medal = medal
-	return split
 
 
 ## "controller + touch" becomes "Controller + touch".
@@ -195,8 +270,48 @@ func _physics_process(_delta: float) -> void:
 	_steps += 1
 	if _steps == wait_steps:
 		_fade_in()
+	_follow_switch()
+	if _revealing:
+		_reveal(_steps - wait_steps - read_steps)
+		return
 	if _steps < guard_steps:
 		return
 	_again.modulate.a = 1.0
 	if Input.is_action_just_pressed("confirm") or Input.is_action_just_pressed("jump"):
 		go_again.emit()
+
+
+## The course's Dark node turns the switch, on every device. This only looks at which way it is.
+func _follow_switch() -> void:
+	if Run.lights_out == _switch:
+		return
+	_switch = Run.lights_out
+	if _revealing:
+		# You found it yourself, so there's nothing left to show.
+		_revealing = false
+		_call_from_the_dark()
+	_show_cave(_switch)
+
+
+## The lanterns go out one by one, then the whole cave, and after a while it all comes back.
+func _reveal(step: int) -> void:
+	var lanterns: int = _splits.get_child_count()
+	if step >= 0 and step < lanterns * out_steps and step % out_steps == 0:
+		var i: int = step / out_steps
+		(_splits.get_child(i).get_node("Lantern") as MedalLantern).put_out(out_time)
+		_cave.put_out(i, out_time)
+		Sfx.play_lantern(out_notes[i])
+	elif step == lanterns * out_steps:
+		Sfx.play("spent")
+		_show_cave(true)
+		_call_from_the_dark()
+	elif step == lanterns * out_steps + dark_steps:
+		Sfx.play_lantern(back_note)
+		_show_cave(false)
+		_revealing = false
+
+
+## From now on the switch glows here, so you know where the dark is.
+func _call_from_the_dark() -> void:
+	Run.remember_dark()
+	Touch.calling = visible

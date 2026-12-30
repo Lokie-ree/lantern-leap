@@ -22,6 +22,17 @@ extends CanvasLayer
 ## Distance from the top left corner. Only shows in rooms that have a dark switch.
 @export var lights_inset: Vector2 = Vector2(24, 24)
 
+@export_group("Calling (the end screen, once you've seen the dark)")
+@export var calling_ink: Color = Color(1.0, 0.72, 0.3)
+@export_range(0.0, 1.0, 0.05) var calling_glow: float = 0.35
+@export var calling_reach: float = 26.0
+## The key's name under each symbol, for anyone without a touch screen.
+@export var key_size: int = 12
+@export var key_drop: float = 26.0
+
+## True while the dark switch glows and both symbols show on every device, not only on touch screens.
+var calling: bool = false
+
 var _stick_finger: int = -1
 var _stick_home: Vector2 = Vector2.ZERO
 var _stick_now: Vector2 = Vector2.ZERO
@@ -37,6 +48,7 @@ func _ready() -> void:
 	_measure()
 	get_viewport().size_changed.connect(_measure)
 	_canvas = Node2D.new()
+	_canvas.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR  # for the key names
 	_canvas.draw.connect(_draw_controls)
 	add_child(_canvas)
 
@@ -153,7 +165,7 @@ func _draw_controls() -> void:
 	if _is_upright():
 		_draw_turn_phone()
 		return
-	if not DisplayServer.is_touchscreen_available() or _tap_anywhere():
+	if _tap_anywhere() or not (DisplayServer.is_touchscreen_available() or calling):
 		return
 	var at: Vector2 = _restart_at()
 	_canvas.draw_arc(at, restart_radius, 0.6, TAU - 0.3, 24, ink, 1.5, true)
@@ -161,11 +173,35 @@ func _draw_controls() -> void:
 	_canvas.draw_colored_polygon([tip + Vector2(-5, 0), tip + Vector2(3, 2), tip + Vector2(1, -6)], ink)
 	if _has_dark_switch():
 		# Half light, half dark.
-		_canvas.draw_arc(lights_inset, restart_radius, 0.0, TAU, 32, ink, 1.5, true)
-		_canvas.draw_arc(lights_inset, restart_radius / 2.0, PI / 2.0, PI * 1.5, 16, ink, restart_radius, false)
+		var color: Color = calling_ink if calling else ink
+		if calling:
+			var box := Rect2(lights_inset - Vector2.ONE * calling_reach, Vector2.ONE * calling_reach * 2.0)
+			_canvas.draw_texture_rect(Lantern.GLOW, box, false, Color(calling_ink, calling_glow))
+		_canvas.draw_arc(lights_inset, restart_radius, 0.0, TAU, 32, color, 1.5, true)
+		_canvas.draw_arc(lights_inset, restart_radius / 2.0, PI / 2.0, PI * 1.5, 16, color, restart_radius, false)
+	if calling:
+		_draw_keys()
 	if _stick_finger != -1:
 		_canvas.draw_arc(_stick_home, stick_radius + 12.0, 0.0, TAU, 48, ink, 1.0, true)
 		_canvas.draw_circle(_stick_now, 12.0, ink)
+
+
+## Which key or button each symbol is, for the device you used last. A finger just taps the symbol.
+func _draw_keys() -> void:
+	var names: Array[String] = []
+	match Run.latest_input:
+		"keyboard":
+			names = ["L", "R"]
+		"controller":
+			names = ["Y", "Start"]
+		_:
+			return
+	var font: Font = ThemeDB.fallback_font
+	for i: int in 2:
+		var at: Vector2 = [lights_inset, _restart_at()][i]
+		var width: float = font.get_string_size(names[i], HORIZONTAL_ALIGNMENT_LEFT, -1, key_size).x
+		var color: Color = calling_ink if i == 0 else Color(ink, 0.6)
+		_canvas.draw_string(font, at + Vector2(-width / 2.0, key_drop), names[i], HORIZONTAL_ALIGNMENT_LEFT, -1, key_size, color)
 
 
 func _draw_turn_phone() -> void:

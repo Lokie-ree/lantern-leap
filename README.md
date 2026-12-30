@@ -26,7 +26,7 @@ The game has no tutorial, so this page won't give away the tricks or the shortcu
 - **Your overall medal is the lowest of your four.** Course medals add up across runs, so you don't need four golds in one go.
 
 ## Where it stands
-All four courses are built, painted and joined into one run, with a tune for each course, saved bests and medals. You can already switch to the dark. Still to come before v0.5 is an invitation to try it once you've finished a run.
+All four courses are built, painted and joined into one run, with a tune for each course, saved bests and medals. The end screen shows your best medal on each course, in the light and in the dark. Still to come before v0.5 are a few finishing touches and one more round of playtesting.
 
 After that, v1.0 is planned to add course select, a pause menu, settings and fuller audio. [studio/PHASE.md](studio/PHASE.md) has the current list.
 

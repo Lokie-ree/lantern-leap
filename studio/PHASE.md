@@ -191,11 +191,13 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
      - Watch with students: do they keep falling at the hanging lip? The dips before it teach a short hop, but a short hop at that 5-tile gap has a window of only 0.07 s. If several do, make the gap 4 tiles. Timed on a copy: the window becomes 0.15 s, and a clean run is still 9.48 s
      - Bridge and the Fork stay as they are
    - Left for the student playtest: which sounds are only decoration, or annoying
-   - [ ] **The end screen, at the title's level** (added 2026-12-29, see the decision log): the same cave with the gate lit, the medals as hanging lanterns, and the text in mirrored pairs. Round 1 built 2026-12-29 from mockups Randall passed. No times or medals change
+   - [x] **The end screen, at the title's level** (added 2026-12-29, see the decision log): the same cave with the gate lit, the medals as hanging lanterns, and the text in mirrored pairs. Round 1 built 2026-12-29 from mockups Randall passed. No times or medals change
      - Question for the playtest: right after a run, do you find your time first, and then what to chase next?
      - Playtest 2026-12-29, two full runs on touch: 51.33 in the light and a first full run in the dark on this build, 49.45. Merged. The middle felt a little jumbled, and everything else had enough room
-     - Round 2 built 2026-12-29: the total went from size 50 to 40, so there's now an even gap of about 19 pixels between it and the medals above, and between the line under it and the gate below. Before, the gaps were 16 and 12
-2. Phase 4, the twist: invite players into the dark after a finished run
+     - Round 2, 2026-12-29: the total went from size 50 to 40, so there's now an even gap of about 19 pixels between it and the medals above, and between the line under it and the gate below. Before, the gaps were 16 and 12. **Really clean, pass, 2026-12-29**
+2. Phase 4, the twist: invite players into the dark
+   - [ ] **The lights go out** (built 2026-12-29): with a medal on every course in the light, the end screen's lanterns go out one by one, and after about two seconds of dark it all comes back. Once ever. After that the switch glows there, and it shows your bests in the other cave. `#lights` on the end of the web address plays the moment with made-up medals and a save of its own
+     - Question for the playtest: without being told anything, do they try the switch, or start a run in the dark?
 3. Try it on a controller, all the way through, and on an iPhone if one's around. It works on an iPad (played 2026-12-28)
 4. Finish: the "what I learned" note, the done checklist, and the v0.5 tag. Then no more changes before January 5
 

@@ -41,14 +41,24 @@ func _make_light(color: Color, energy: float, reach: float) -> PointLight2D:
 
 
 ## One color for each lantern on the end screen. A clear one means it has no medal, so it gives no light.
-func light(colors: Array[Color], dark: bool) -> void:
+## "gate_lit" is false for a cave you haven't run through yet.
+func light(colors: Array[Color], dark: bool, gate_lit: bool) -> void:
 	_dim.color = ambient_dark if dark else ambient
 	_runner_light.enabled = dark
 	for i: int in COURSES:
 		_medal_lights[i].enabled = i < colors.size() and colors[i].a > 0.0
 		if _medal_lights[i].enabled:
 			_medal_lights[i].color = colors[i]
-	_gate.shine()
+			_medal_lights[i].energy = medal_light
+	if gate_lit:
+		_gate.shine()
+	else:
+		_gate.go_dark()
+
+
+## One lantern's light dies away on the rock.
+func put_out(i: int, seconds: float) -> void:
+	create_tween().tween_property(_medal_lights[i], "energy", 0.0, seconds)
 
 
 ## Fits the cave to the screen, and each light to the lantern it belongs to.
