@@ -32,7 +32,7 @@ The game has no tutorial, so this page won't give away the tricks or the shortcu
 - **Your overall medal is the lowest of your four.** Course medals add up across runs, so you don't need four golds in one go.
 
 ## Where it stands
-The game is finished enough to play from start to end: four painted courses, a tune for each, saved bests and medals, in the light and in the dark. What's left before v0.5 is final checks, and then students play it. After that, v1.0 is planned to add course select, a pause menu, settings and fuller audio.
+The game is finished enough to play from start to end: four painted courses, a tune for each, saved bests and medals, in the light and in the dark. What's left before v0.5 is one last idea for the dark and the final checks. Then students play it. After that, v1.0 is planned to add course select, a pause menu, settings and fuller audio.
 
 ## Run it yourself
 1. Get [Godot 4.7.2](https://github.com/godotengine/godot/releases/tag/4.7.2-stable), the standard version. It's free, and the game doesn't use C#.
