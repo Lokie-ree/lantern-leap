@@ -10,6 +10,10 @@ extends Node2D
 const LIGHTS: StringName = &"dark_lights"
 const TILE: float = 16.0
 const TEXTURE_SIZE: int = 256
+## Which things a light falls on, one bit each: the cave, and the runner. The runner has its own bit, set on its
+## sprite in player.tscn, so a guide's strong light beside you doesn't bleach you white.
+const CAVE: int = 1
+const RUNNER: int = 2
 ## The background in the dark. It isn't dimmed with the rest, so it gets its own color. It matches unlit rock,
 ## or you'd see every gap as an outline.
 const SKY := Color(0.0065, 0.009, 0.0155)
@@ -33,6 +37,8 @@ const SKY := Color(0.0065, 0.009, 0.0155)
 ## The share of top speed that counts as running flat out.
 @export_range(0.0, 1.0, 0.05) var flat_out: float = 0.95
 @export var light_color: Color = Color(1.0, 0.86, 0.66)
+## How far you see at the most while your best run guides you, however fast you go. The rest of the light is its.
+@export var reach_guided: float = 5.0
 
 @export_group("The gate's performance")
 ## What's left of the colors when the cave goes dim to play your run back. Brighter than the dark, so you can
@@ -42,6 +48,8 @@ const SKY := Color(0.0065, 0.009, 0.0155)
 var on: bool = false
 ## 0 = just your lantern, 1 = the longest reach.
 var fill: float = 0.0
+## True while a Guide goes ahead of you with the big light.
+var guided: bool = false
 
 var _target: Player
 var _modulate: CanvasModulate
@@ -70,8 +78,9 @@ func _physics_process(delta: float) -> void:
 	else:
 		fill = maxf(fill - delta / drain_time, 0.0)
 	position = _target.position
-	var slow: float = minf(reach_slow + reach_per_note * _target.light, reach_fast)
-	_light.texture_scale = lerpf(slow, reach_fast, smoothstep(0.0, 1.0, fill)) * TILE * 2.0 / TEXTURE_SIZE
+	var most: float = reach_guided if guided else reach_fast
+	var slow: float = minf(reach_slow + reach_per_note * _target.light, most)
+	_light.texture_scale = lerpf(slow, most, smoothstep(0.0, 1.0, fill)) * TILE * 2.0 / TEXTURE_SIZE
 
 
 func _exit_tree() -> void:
@@ -125,4 +134,5 @@ static func make_light(color: Color, energy: float) -> PointLight2D:
 	light.texture = texture
 	light.color = color
 	light.energy = energy
+	light.range_item_cull_mask = CAVE | RUNNER
 	return light

@@ -10,6 +10,7 @@
 [ext_resource type="Resource" path="res://courses/ledge.tres" id="8_ledge"]
 [ext_resource type="PackedScene" path="res://scenes/end_screen.tscn" id="9_end"]
 [ext_resource type="PackedScene" path="res://scenes/gate_show.tscn" id="10_show"]
+[ext_resource type="PackedScene" path="res://scenes/guide.tscn" id="11_guide"]
 
 [sub_resource type="CanvasItemMaterial" id="glow"]
 light_mode = 1
@@ -89,6 +90,8 @@ steady = true
 position = Vector2(1032, 48)
 script = ExtResource("3_pstno")
 steady = true
+
+[node name="Guide" parent="." instance=ExtResource("11_guide")]
 
 [node name="Player" type="CharacterBody2D" parent="." unique_id=239288797 instance=ExtResource("4_nx0d7")]
 material = SubResource("glow")

@@ -68,6 +68,8 @@ var _next: Callable
 @onready var _last_bridge: LightBridge = get_node_or_null("LastBridge") as LightBridge
 ## Only courses whose gate plays your run back have one.
 @onready var _gate_show: GateShow = get_node_or_null("GateShow") as GateShow
+## Only a course where your best run lights the dark has one.
+@onready var _guide: Guide = get_node_or_null("Guide") as Guide
 @onready var _start: Vector2 = _player.position
 @onready var _miss_drop: float = _player.miss_drop
 @onready var _half_height: float = (_player.get_node("Shape") as CollisionShape2D).shape.get_rect().size.y / 2.0
@@ -93,6 +95,7 @@ func _ready() -> void:
 		_gate_show.over.connect(func() -> void: _next.call())
 	_was_dark = _dark.on
 	_player.hands_off = Fade.busy
+	_call_guide()
 	_show()
 
 
@@ -121,11 +124,22 @@ func _physics_process(delta: float) -> void:
 		_pay_for_bridge()
 		if _gate_show != null:
 			_gate_show.record(delta)
+		if _guide != null:
+			_guide.record(_player)
 		if _player.position.x >= finish * TILE:
 			running = false
 			finished = true
 			_finish()
+	if _guide != null and not finished:
+		_guide.follow(steps, _dark.on)
 	_show()
+
+
+## Your best run so far waits at the start line, ready to go when you do.
+func _call_guide() -> void:
+	if _guide != null:
+		_guide.prepare(data)
+		_dark.guided = _guide.leads()
 
 
 func _follow_route() -> void:
@@ -200,6 +214,8 @@ func _finish() -> void:
 	_hud.hide()
 	var best: int = Run.best(data, _dark.on)
 	var beaten: bool = not _mixed and Run.finish_course(data, _dark.on, steps)
+	if _guide != null:
+		_guide.finish(not _mixed and not _dark.on)
 	if not Run.joined:
 		_next = _end.show_run.bind([data] as Array[CourseData], [steps] as Array[int], [beaten] as Array[bool], best, not _mixed, _dark.on, route_name(route()))
 	else:
@@ -292,6 +308,7 @@ func _restart() -> void:
 	for bridge: LightBridge in [_bridge, _last_bridge]:
 		if bridge != null:
 			bridge.close()
+	_call_guide()
 	_show()
 
 

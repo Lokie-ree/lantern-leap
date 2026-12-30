@@ -21,6 +21,7 @@ script = ExtResource("1")
 shape = SubResource("body")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
+light_mask = 2
 sprite_frames = ExtResource("2")
 animation = &"idle"
 
