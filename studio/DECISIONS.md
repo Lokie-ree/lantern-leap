@@ -4,6 +4,8 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-30 | **Trim the docs, and make them more helpful to anyone new to the repo** | They had grown long, and things get missed in long docs | Randall |
+| 2026-12-30 | **The gate's show passes on Low Roof, Bridge and the Fork,** so all four courses have it | All four moments feel helpful and special, and may help newer players spot their own mistakes much faster | Randall |
 | 2026-12-30 | **Put the gate's show on Low Roof, Bridge and the Fork too** | Ledge's was too good to have on one course only, and players can spare about 12 more seconds a run | Randall |
 | 2026-12-30 | **Ledge's gate performing your run passes** in round 1. Merge it | It's the wildest moment in the game so far, and it landed on the first try | Randall |
 | 2026-12-30 | **The gate performs your run,** on Ledge first. The game records each run as an animation, and the cave plays it back in about two seconds, missed lanterns included. This takes "the gate plays back your run" off hold and makes it bolder. Course previews, a ghost and the title song made from the same recording wait for v1.0 | `AnimationPlayer` was a learning goal nothing used yet, and a wilder idea was wanted that helps finish v0.5 and leads into v1.0 | Randall |
