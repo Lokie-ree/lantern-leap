@@ -63,72 +63,25 @@ For a runtime smoke test that runs about 2 seconds of gameplay logic:
 
 A change counts as done only when the output has **no** `SCRIPT ERROR`, `Parse Error`, or `ERROR:` lines. If any appear, fix them and run again before reporting back.
 
-After any change to the player, also measure the jump. It must end with `JUMP CHECK PASSED`, because every course is sized from these numbers:
+Then run every check whose row matches what you changed, putting its name in place of `jump_check`:
 
 ```
 "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/jump_check.tscn
 ```
 
-After any change to the player or a piece, time the pieces too. It must end with `PIECE CHECK PASSED`. Add `-- gap`, `-- lip`, `-- hook`, `-- half`, `-- back`, `-- crumble`, `-- trap` or `-- pit` to time just one:
-
-```
-"C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/piece_check.tscn
-```
-
-After any change to the player or a course, time every route through it. It must end with `COURSE CHECK PASSED`. Add `-- lit`, `-- forward`, `-- jump`, `-- dark` or `-- early` to time just one:
-
-```
-"C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/course_check.tscn
-```
-
-The Fork has its own check. It must end with `FORK CHECK PASSED`. Add `-- top`, `-- light`, `-- safe`, `-- falls`, `-- crumble`, `-- bottom` or `-- roof` to run one part:
-
-```
-"C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/fork_check.tscn
-```
-
-Low Roof has its own too. It must end with `ROOF CHECK PASSED`. Add `-- gaps`, `-- top` or `-- falls` to run one part:
-
-```
-"C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/roof_check.tscn
-```
-
-So does Bridge. It must end with `BRIDGE CHECK PASSED`. Add `-- gaps`, `-- top`, `-- drop`, `-- miss` or `-- falls` to run one part:
-
-```
-"C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/bridge_check.tscn
-```
-
-After changing a course file in `courses/`, check it. It must end with `MEDAL CHECK PASSED`:
-
-```
-"C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --path . res://tests/medal_check.tscn
-```
-
-After changing the title, the end screen or any input, check beginning and going again on all three. They must end with `TITLE CHECK PASSED` and `END CHECK PASSED`:
-
-```
-"C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/title_check.tscn
-"C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/end_check.tscn
-```
-
-After changing `scripts/run.gd`, check that saving still works. It must end with `SAVE CHECK PASSED`:
-
-```
-"C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --path . res://tests/save_check.tscn
-```
-
-After changing `scripts/run.gd`, `scripts/fade.gd` or `scripts/course.gd`, play whole runs from the title to the end screen. It must end with `RUN CHECK PASSED`:
-
-```
-"C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/run_check.tscn
-```
-
-After changing `scripts/gate_show.gd`, `scripts/lantern.gd`, `scripts/light_bridge.gd`, `scripts/crumble.gd` or any course, check that the gate plays back what you did. It must end with `GATE SHOW CHECK PASSED`. Add `-- ledge`, `-- roof`, `-- bridge` or `-- fork` to check just one:
-
-```
-"C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/gate_show_check.tscn
-```
+| Check | Run it after changing | Must end with | Add to run one part |
+| --- | --- | --- | --- |
+| `jump_check` | The player. Every course is sized from these numbers | `JUMP CHECK PASSED` | |
+| `piece_check` | The player or a piece | `PIECE CHECK PASSED` | `-- gap`, `lip`, `hook`, `half`, `back`, `crumble`, `trap`, `pit` |
+| `course_check` (Ledge) | The player or Ledge | `COURSE CHECK PASSED` | `-- lit`, `forward`, `jump`, `dark`, `early` |
+| `roof_check` (Low Roof) | The player or Low Roof | `ROOF CHECK PASSED` | `-- gaps`, `top`, `falls` |
+| `bridge_check` | The player or Bridge | `BRIDGE CHECK PASSED` | `-- gaps`, `top`, `drop`, `miss`, `falls` |
+| `fork_check` | The player or the Fork | `FORK CHECK PASSED` | `-- top`, `light`, `safe`, `falls`, `crumble`, `bottom`, `roof` |
+| `medal_check` | A file in `courses/` | `MEDAL CHECK PASSED` | |
+| `title_check` and `end_check` | The title, the end screen or any input | `TITLE CHECK PASSED`, `END CHECK PASSED` | |
+| `save_check` | `scripts/run.gd` | `SAVE CHECK PASSED` | |
+| `run_check` (whole runs, title to end screen) | `scripts/run.gd`, `fade.gd` or `course.gd` | `RUN CHECK PASSED` | |
+| `gate_show_check` | `scripts/gate_show.gd`, `lantern.gd`, `light_bridge.gd`, `crumble.gd` or any course | `GATE SHOW CHECK PASSED` | `-- ledge`, `roof`, `bridge`, `fork` |
 
 ## Studio rules (how we work)
 Randall is the **Director** and makes every creative call. Claude works in three named hats and says which one is talking:
@@ -157,6 +110,6 @@ A gate passes only when Randall plays it and says "pass". Never start the next p
 - One change per branch and PR. Propose → Randall signs off → build → verify headless → Randall playtests.
 - Each new piece gets a phone check before it goes into a course: set the gym's `first` to it, rebuild the web version, push the branch, and send Randall the pull request's Vercel preview link with `#gym` on the end. The preview asks for a Vercel sign-in, which can drop the `#gym`, so the link may need opening twice.
 - Every call Randall makes goes in `studio/DECISIONS.md` the same day (date, decision, why). Don't re-open a logged decision unless Randall asks.
-- Update `studio/PHASE.md` at the end of each sitting.
+- Update `studio/PHASE.md` at the end of each sitting. It holds only what's left to do and what to watch for, on about one page. When an item is finished, move it to `studio/PLAYTESTS.md` with its numbers and playtest notes, and carry any question that's still open into PHASE.md's student list.
 - Keep `README.md` current: it's the first thing a visitor sees. When a change affects what players see, the controls, how to run the game or what's finished, update the README in the same PR. Keep tricks and shortcuts out of it, because the game teaches them without words. Its screenshots live in `docs/`, which Godot skips.
 - Players can read this repo. Before logging a playtest, paraphrase anything that judges or singles out a person. No names, initials, or relatives. The same goes for the Brief and every other file here.
