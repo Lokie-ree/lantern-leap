@@ -4,6 +4,8 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-30 | **Ledge's gate performing your run passes** in round 1. Merge it | It's the wildest moment in the game so far, and it landed on the first try | Randall |
+| 2026-12-30 | **The gate performs your run,** on Ledge first. The game records each run as an animation, and the cave plays it back in about two seconds, missed lanterns included. This takes "the gate plays back your run" off hold and makes it bolder. Course previews, a ghost and the title song made from the same recording wait for v1.0 | `AnimationPlayer` was a learning goal nothing used yet, and a wilder idea was wanted that helps finish v0.5 and leads into v1.0 | Randall |
 | 2026-12-30 | **Keep the lights going out** as it is after round 2 | Once the cave is fully dark, it makes you want to go in. The easiest decision of the project so far | Randall |
 | 2026-12-30 | **The lights going out gets longer and much bolder** (its last tune round). The dark no longer ends by itself: it waits for a press | The first version worked, but the dark was over in a blink, and it was far too careful for the game's twist. Same idea, no new features, so v0.5 stays on track | Randall |
 | 2026-12-29 | **The dark reveals itself once you have at least bronze on every course in the light,** instead of after any finished run. The four lanterns go out by themselves, with no words | Players may be satisfied once they've mastered the light and never learn that more waits in the dark. Bronze leaves room for one fall a course, so it comes well before gold, and after the first few replays the Question is about | Randall |

@@ -38,6 +38,7 @@ There are no image or sound files from anywhere else: scripts draw all the art a
 | A character that's always in one state: idle, running, jumping or falling | [scripts/player.gd](scripts/player.gd) |
 | A data file you design yourself (a custom `Resource`) | [scripts/course_data.gd](scripts/course_data.gd), then the files in [courses/](courses) |
 | Floor tiles that fall after you step on them | [scripts/crumble.gd](scripts/crumble.gd) |
+| An animation the game writes while you play, then plays back | [scripts/gate_show.gd](scripts/gate_show.gd) |
 | Light and darkness | [scripts/dark.gd](scripts/dark.gd) |
 | Two screens that share one painted cave (inheritance) | [scripts/painted_cave.gd](scripts/painted_cave.gd), then [title_cave.gd](scripts/title_cave.gd) and [end_cave.gd](scripts/end_cave.gd) |
 | Making sounds out of numbers | [scripts/tone.gd](scripts/tone.gd) |

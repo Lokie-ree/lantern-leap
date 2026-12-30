@@ -175,7 +175,11 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
    - [ ] A tune for each course, on the same lantern chime. First draft, in half steps from the chime's first note: Ledge 0 4 7 9 12, Low Roof -3 0 -1 0 4, Bridge 5 0 9 5 12, the Fork 7 11 14 12. Question for the playtest: after a few runs in the light, can you tell which course you're on with your eyes closed?
      - Round 1 built 2026-12-28. The notes are in each course's file in `courses/`. No times change, and the scripted runners hear all four tunes in order, with a hole where a lantern was skipped (`tests/fork_check.tscn -- light`)
      - First playtest 2026-12-29, two runs on touch (best 54.48): the tunes all sound different, but can't be matched to a course yet. A tune per course may not be what keeps players going. Merged 2026-12-29, with no pass or fail given: the question asks for a few more runs
-   - [ ] **On hold behind level tuning (2026-12-29).** The gate plays back your run: only the notes you lit, holes included, before you choose to go again. Question: does it make you think of something to try?
+   - [x] **The gate performs your run** (off hold 2026-12-30, see the decision log), on Ledge only. The cave goes dim, the view pulls back to the whole course, and a shadow runs your exact path in two seconds. Lit lanterns flare and sing in your rhythm. Missed ones are a silent beat with a pale ring
+     - Round 1 built 2026-12-30, with `AnimationPlayer`. No times, medals or courses change. The show takes 3.4 s and replaces the half-second wait at the gate, so it adds about 2.9 s after Ledge on every run. On its own (`#ledge`), it plays before the end screen. The deep chord for lighting every lantern moved from the finish to the end of the show
+     - Checked by a scripted runner (`tests/gate_show_check.tscn`): the same notes, holes and rhythm as the run, in the light and the dark, and a restart at any point puts everything back
+     - Playtest 2026-12-30: "sick", and an instant pass. **Pass, 2026-12-30**
+     - Still open: does a hole make players want to go fix it, and after ten runs is it still welcome, or in the way?
    - [ ] **On hold behind level tuning (2026-12-29).** Footsteps, landings and crumbling tiles vary slightly each time
    - [ ] **Level tuning before v0.5** (added 2026-12-29, see the decision log), one small PR each:
      - [x] **Medals mean the same thing on every course** (merged 2026-12-29): gold is the hardest line with no mistakes, silver means you never fell, and bronze means you fell once. Gold, silver and bronze: Ledge 9.10, 9.70, 10.60. Low Roof 9.60, 10.30, 11.30. Bridge 11.40, 12.20, 13.60. The Fork 14.40, 16.50, 17.50
@@ -205,7 +209,6 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
 **Known gaps:**
 - Only one new player has tried full runs, so how hard it is for most new players isn't known
 - Only one player has tried full runs in the dark, so how it feels to anyone else isn't known
-- `AnimationPlayer` is part of the learning goal, and nothing uses it yet
 - It isn't known whether the game opens on the school's network and devices
 
 ## For later sittings
@@ -242,6 +245,7 @@ A skip passes if it saves at least 0.5 s against the way around it. A tier passe
 | Ledge's medal times and its light | 2 | **Keep**, 2026-12-29 |
 | The rough Fork's choice at the gap | 1 | **Keep** as it is, 2026-12-27, without a playtest of round 1. No more rounds before students play, unless something is broken |
 | The lights going out | 2 | **Keep**, 2026-12-30 |
+| The gate performing your run | 1 | **Keep**, 2026-12-30 |
 
 ## Passed gates
 - **Phase 2, Core slice:** Ledge passed by Randall 2026-12-25, with the twist pick moved later

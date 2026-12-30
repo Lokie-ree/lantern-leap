@@ -36,6 +36,7 @@ Small 2D Godot run-and-jump racer, the last of the Lantern trilogy (Drift, Echo,
 - Autoloads: `Touch` (fingers into named actions), `Sfx` (every sound, by name, made in code by `scripts/tone.gd`), `Run` (the course order, this run's splits, your best run, each course's best, the run count, the input used, whether you've been shown the dark, and the save file) and `Fade` (the moment between courses: ahead or behind, and the scene swap). A run's time is the sum of its splits. There's no second clock.
 - Tests that finish a course point `Run.save_path` at a file of their own, so they never touch real bests.
 - The player only sends signals (`landed`, `dropped`, `lantern_lit`...). `scripts/feel.gd` listens and does the sounds, dust and squash, so feel work never touches the jump.
+- A course with a `GateShow` (`scenes/gate_show.tscn`) plays your run back at the gate before the fade or the end screen. So far only Ledge has one. `scripts/gate_show.gd` writes the run into an `Animation` while you play, and a second, hand-made timeline moves the view. It starts after the time is saved, so it can't change one.
 - Crumbling floor is a `TileMapLayer` of its own with `scripts/crumble.gd` on it: every tile painted there falls 0.35 s after you touch it. Anything that restarts a run also calls `regrow` on the `crumbles` group. The gym and `scripts/course.gd` both do.
 - One tile is 16 px. Every course edge sits on the tile grid. Sizes and times in the Brief are in tiles and seconds.
 - Clock and physics count fixed steps, never screen frames.
@@ -120,6 +121,12 @@ After changing `scripts/run.gd`, `scripts/fade.gd` or `scripts/course.gd`, play 
 
 ```
 "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/run_check.tscn
+```
+
+After changing `scripts/gate_show.gd`, `scripts/lantern.gd` or Ledge, check that the gate plays back what you did. It must end with `GATE SHOW CHECK PASSED`:
+
+```
+"C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/gate_show_check.tscn
 ```
 
 ## Studio rules (how we work)

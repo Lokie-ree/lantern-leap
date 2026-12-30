@@ -78,6 +78,8 @@ func _finish(clock: int) -> void:
 	Input.action_release("jump")
 	Input.action_release("move_right")
 	_check("The gate lights first, and the results wait", _course._gate._lantern.lit and not _end.visible)
+	while _course._gate_show.playing:
+		await _wait(1)
 	await _wait(_end.wait_steps + 1)
 	_check("The end screen shows, and the clock on top hides", _all_shown(true) and not _course.get_node("Hud").visible)
 	await _take_picture(clock)

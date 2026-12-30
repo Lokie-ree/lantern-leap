@@ -27,8 +27,9 @@ var _tween: Tween
 @onready var _course_best: Label = %CourseBest
 
 
-## "beaten" is the name of the course you just set a new best on, or empty.
-func to_next_course(beaten: String) -> void:
+## "beaten" is the name of the course you just set a new best on, or empty. "wait" is false if the gate has already
+## had its moment.
+func to_next_course(beaten: String, wait: bool = true) -> void:
 	stop()
 	var total: float = Run.in_seconds(Run.sum(Run.splits))
 	var best: int = Run.best_so_far()
@@ -45,7 +46,8 @@ func to_next_course(beaten: String) -> void:
 	busy = true
 	show()
 	_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	_tween.tween_interval(wait_time)
+	if wait:
+		_tween.tween_interval(wait_time)
 	_tween.tween_property(_cover, "modulate:a", 1.0, out_time)
 	_tween.tween_callback(_swap)
 	_tween.tween_interval(hold_time)

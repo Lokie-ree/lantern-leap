@@ -145,6 +145,15 @@ func last_floor() -> Vector2:
 	return _floor_at
 
 
+## Which animation is playing, and which way the runner faces: enough to draw it again later.
+func pose() -> StringName:
+	return _sprite.animation
+
+
+func faces_left() -> bool:
+	return _sprite.flip_h
+
+
 ## 0 at a standstill, 1 at top speed.
 func speed_share() -> float:
 	return clampf(absf(velocity.x) / (top_speed * TILE), 0.0, 1.0)
