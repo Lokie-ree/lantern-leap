@@ -4,6 +4,9 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-30 | **Keep the lights going out** as it is after round 2 | Once the cave is fully dark, it makes you want to go in. The easiest decision of the project so far | Randall |
+| 2026-12-30 | **The lights going out gets longer and much bolder** (its last tune round). The dark no longer ends by itself: it waits for a press | The first version worked, but the dark was over in a blink, and it was far too careful for the game's twist. Same idea, no new features, so v0.5 stays on track | Randall |
+| 2026-12-29 | **The dark reveals itself once you have at least bronze on every course in the light,** instead of after any finished run. The four lanterns go out by themselves, with no words | Players may be satisfied once they've mastered the light and never learn that more waits in the dark. Bronze leaves room for one fall a course, so it comes well before gold, and after the first few replays the Question is about | Randall |
 | 2026-12-29 | **The end screen gets the title's cave,** laid out in mirrored pairs around one center line, with one set of rules for type. Each lantern shows your best medal on that course, not only this run's. The line naming the courses that hold your overall medal back is gone, because "Best: bronze" under each course already shows it | It wasn't at the title's level. Symmetry is what makes the title look polished, and with this much text, spacing, capitals and type matter | Randall, after three rounds of mockups |
 | 2026-12-29 | Keep the README and the other docs up to date as the game changes | The README is the first thing a player, collaborator or learner sees in the repo | Randall |
 | 2026-12-29 | From now to the end of the break, only polish, and staying true to the Brief | The game already feels much better, and it's simple to understand with no tutorial | Randall |

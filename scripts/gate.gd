@@ -35,5 +35,10 @@ func shine() -> void:
 	_lantern.catch_fire()
 
 
+## Out again, for a cave nobody has run through yet.
+func go_dark() -> void:
+	_lantern.put_out()
+
+
 func _draw() -> void:
 	draw_texture(ARCH, Vector2(-ARCH.get_width() / 2.0, -ARCH.get_height()))

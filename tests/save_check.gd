@@ -75,6 +75,12 @@ func _ready() -> void:
 	_check("Four golds from different runs add up to gold, and a slow run later doesn't take it away", Run.overall_medal(false) == CourseData.Medal.GOLD)
 	_check("The dark has medals of its own", Run.overall_medal(true) == CourseData.Medal.NONE)
 
+	_check("A new save hasn't shown the dark", not Run.dark_shown)
+	Run.remember_dark()
+	Run.dark_shown = false
+	Run.read_save()
+	_check("Once it has, that's saved, and the bests are still there", Run.dark_shown and Run.overall_medal(false) == CourseData.Medal.GOLD)
+
 	for damage: String in ["","{\"courses\": {\"led", "[1, 2]", "{\"courses\": 5}", "{\"courses\": {\"ledge\": 5}}", "{\"courses\": {\"ledge\": {\"version\": 1, \"lit\": \"fast\"}}}", "{\"courses\": {\"ledge\": {\"version\": 1, \"lit\": -3}}}"]:
 		var file: FileAccess = FileAccess.open(Run.save_path, FileAccess.WRITE)
 		file.store_string(damage)

@@ -10,14 +10,14 @@ extends Node2D
 const LIGHTS: StringName = &"dark_lights"
 const TILE: float = 16.0
 const TEXTURE_SIZE: int = 256
+## The background in the dark. It isn't dimmed with the rest, so it gets its own color. It matches unlit rock,
+## or you'd see every gap as an outline.
+const SKY := Color(0.0065, 0.009, 0.0155)
 
 @export var target_path: NodePath
 @export_group("The dark")
 ## What's left of the colors where no light reaches. Black hides everything.
 @export var ambient: Color = Color(0.05, 0.055, 0.07)
-## The background isn't dimmed with the rest, so it gets its own color. It matches unlit rock, or
-## you'd see every gap as an outline.
-@export var dark_sky: Color = Color(0.0065, 0.009, 0.0155)
 @export_group("Your light (tiles, seconds)")
 ## How far you see standing still, or right after a bonk.
 @export var reach_slow: float = 3.5
@@ -84,9 +84,13 @@ func reset() -> void:
 func _apply() -> void:
 	_modulate.color = ambient if on else Color.WHITE
 	_light.enabled = on
-	var sky: Color = ProjectSettings.get_setting("rendering/environment/defaults/default_clear_color")
-	RenderingServer.set_default_clear_color(dark_sky if on else sky)
+	RenderingServer.set_default_clear_color(sky(on))
 	get_tree().call_group(LIGHTS, "set_dark", on)
+
+
+## The color behind everything, with the lights out or on.
+static func sky(dark: bool) -> Color:
+	return SKY if dark else ProjectSettings.get_setting("rendering/environment/defaults/default_clear_color")
 
 
 ## A soft round light. Its texture is a gradient made in code, so there's no image file.

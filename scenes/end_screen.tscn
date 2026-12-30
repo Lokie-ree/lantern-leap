@@ -70,6 +70,7 @@ text = "New best   3.41 faster"
 horizontal_alignment = 1
 
 [node name="Corners" type="HBoxContainer" parent="Words"]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -133,6 +134,7 @@ text = "Tried the top"
 horizontal_alignment = 1
 
 [node name="Rock" type="HBoxContainer" parent="Words"]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0

@@ -19,6 +19,8 @@ const ALONE: Dictionary[String, CourseData] = {
 }
 ## The piece gym, for trying a new piece on a phone. It opens the same way, with #gym or "-- gym".
 const GYM: String = "res://scenes/piece_gym.tscn"
+## The end screen with four medals in hand, for watching the lights go out. It opens with #lights or "-- lights".
+const LIGHTS: String = "res://scenes/lights_demo.tscn"
 
 ## Seconds the lantern takes to light. Presses don't count until it's done.
 @export var light_time: float = 0.8
@@ -114,6 +116,9 @@ func _open_first_course() -> void:
 	Run.reset()
 	Run.joined = _alone == null and not _to_gym
 	var first: CourseData = _alone if _alone != null else Run.COURSES[0]
+	if _asked_for("lights"):
+		get_tree().change_scene_to_file(LIGHTS)
+		return
 	get_tree().change_scene_to_file(GYM if _to_gym else first.scene)
 
 
