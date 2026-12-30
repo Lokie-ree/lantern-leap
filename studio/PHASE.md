@@ -193,6 +193,8 @@ Started 2026-12-26. One small PR each, in this order (reordered by Randall, 2026
    - Left for the student playtest: which sounds are only decoration, or annoying
    - [ ] **The end screen, at the title's level** (added 2026-12-29, see the decision log): the same cave with the gate lit, the medals as hanging lanterns, and the text in mirrored pairs. Round 1 built 2026-12-29 from mockups Randall passed. No times or medals change
      - Question for the playtest: right after a run, do you find your time first, and then what to chase next?
+     - Playtest 2026-12-29, two full runs on touch: 51.33 in the light and a first full run in the dark on this build, 49.45. Merged. The middle felt a little jumbled, and everything else had enough room
+     - Round 2 built 2026-12-29: the total went from size 50 to 40, so there's now an even gap of about 19 pixels between it and the medals above, and between the line under it and the gate below. Before, the gaps were 16 and 12
 2. Phase 4, the twist: invite players into the dark after a finished run
 3. Try it on a controller, all the way through, and on an iPhone if one's around. It works on an iPad (played 2026-12-28)
 4. Finish: the "what I learned" note, the done checklist, and the v0.5 tag. Then no more changes before January 5
