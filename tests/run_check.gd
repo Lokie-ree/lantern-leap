@@ -89,14 +89,21 @@ func _second_run() -> void:
 
 func _restarts() -> void:
 	var started: int = Run.count
-	await _finish(540)
+	await _finish(540, false)
 	await _press("restart")
 	await _wait(5)
 	_check("Restarting as the gate lights takes you back to the start", _at_the_start())
-	await _wait(150)
+	await _wait(300)
 	_check("And the fade never comes", _at_the_start())
+	await _finish(540, false)
+	await _wait(100)
+	await _press("restart")
+	await _wait(5)
+	_check("Restarting while the gate plays your run back takes you back to the start", _at_the_start())
+	await _wait(300)
+	_check("And no fade follows that either", _at_the_start())
 	await _finish(540)
-	await _wait(35)
+	await _wait(5)
 	await _press("restart")
 	await _wait(5)
 	_check("Restarting as the screen goes dark takes you back to the start", _at_the_start())
@@ -112,7 +119,7 @@ func _restarts() -> void:
 	Input.action_press("move_right")
 	await _wait(20)
 	Input.action_release("move_right")
-	_check("The second course doesn't count as another run", Run.count == started + 4 and _course().running)
+	_check("The second course doesn't count as another run", Run.count == started + 5 and _course().running)
 	await _press("restart")
 	await _wait(5)
 	_check("Restarting on a later course restarts the whole run", _at_the_start())
@@ -165,7 +172,7 @@ func _until(end: EndScreen, step: int) -> void:
 
 
 ## Starts near the finish with this much on the clock, and runs across the line. The clock ends on "steps".
-func _finish(steps: int) -> void:
+func _finish(steps: int, wait_for_show: bool = true) -> void:
 	var course: Course = _course()
 	var player := course.get_node("Player") as Player
 	player.place(Vector2((course.finish - 2.5) * TILE, course.finish_floor * TILE - 12.0))
@@ -181,6 +188,8 @@ func _finish(steps: int) -> void:
 			course.steps = steps - 1
 	Input.action_release("move_right")
 	_check("%s finishes at %.2f" % [course.data.title, Run.in_seconds(steps)], course.finished and course.steps == steps)
+	while wait_for_show and course._gate_show != null and course._gate_show.playing:
+		await _wait(1)
 
 
 ## Holds right through the rest of the fade. The next course has to stay frozen until it's in full view, and

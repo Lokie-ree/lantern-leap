@@ -9,6 +9,7 @@
 [ext_resource type="Script" path="res://scripts/dark.gd" id="7_caa4s"]
 [ext_resource type="Resource" path="res://courses/ledge.tres" id="8_ledge"]
 [ext_resource type="PackedScene" path="res://scenes/end_screen.tscn" id="9_end"]
+[ext_resource type="PackedScene" path="res://scenes/gate_show.tscn" id="10_show"]
 
 [sub_resource type="CanvasItemMaterial" id="glow"]
 light_mode = 1
@@ -93,6 +94,8 @@ steady = true
 material = SubResource("glow")
 position = Vector2(0, -12)
 miss_drop = 3.2
+
+[node name="GateShow" parent="." instance=ExtResource("10_show")]
 
 [node name="Camera" type="Camera2D" parent="." unique_id=2037657703]
 process_callback = 0

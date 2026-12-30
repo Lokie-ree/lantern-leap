@@ -41,6 +41,8 @@ const GLASS: Vector2 = Vector2(5.0, 9.0)
 ## How far the ring spreads, in pixels.
 @export var flare_ring: float = 34.0
 @export var sparks: int = 10
+## A lantern you missed gets a ring too when your run is played back: pale, and closing on nothing.
+@export var missed: Color = Color(0.56, 0.66, 0.83)
 @export_group("Passing it (tiles)")
 ## You light it anywhere inside this box around it.
 @export var pass_size: Vector2 = Vector2(1.0, 8.0)
@@ -56,6 +58,8 @@ var _sparks: CPUParticles2D
 var _flaring: Tween
 ## 1 the moment it lights, then fading to 0.
 var _flare: float = 0.0
+## The same for a silent beat.
+var _silence: float = 0.0
 var _picture: int = 0
 
 
@@ -138,6 +142,8 @@ func catch_fire() -> void:
 	lit = true
 	_refresh()
 	_sparks.restart()
+	if _flaring != null:
+		_flaring.kill()
 	_flaring = create_tween()
 	_flaring.tween_method(_set_flare, 1.0, 0.0, flare_time)
 
@@ -147,8 +153,22 @@ func put_out() -> void:
 	lit = steady
 	if _flaring != null:
 		_flaring.kill()
+	_set_silence(0.0)
 	_set_flare(0.0)
 	_refresh()
+
+
+## A beat with no note, where this lantern would have been.
+func stay_dark() -> void:
+	if _flaring != null:
+		_flaring.kill()
+	_flaring = create_tween()
+	_flaring.tween_method(_set_silence, 1.0, 0.0, flare_time)
+
+
+func _set_silence(value: float) -> void:
+	_silence = value
+	queue_redraw()
 
 
 func _set_flare(value: float) -> void:
@@ -198,6 +218,8 @@ func _draw() -> void:
 		draw_texture_rect(GLOW, box, false, Color(color, minf(glow_strength + 0.4 * _flare, 1.0)))
 	if _flare > 0.0:
 		draw_arc(Vector2.ZERO, lerpf(flare_ring, 6.0, _flare), 0.0, TAU, 40, Color(color, 0.7 * _flare), 1.5, true)
+	if _silence > 0.0:
+		draw_arc(Vector2.ZERO, lerpf(6.0, flare_ring, _silence), 0.0, TAU, 40, Color(missed, 0.7 * _silence), 1.5, true)
 	var last: int = roundi(PICTURES.get_width() / PICTURE_SIZE.x) - 1
 	var picture: int = last if steady else (maxi(_picture, 1) if lit else 0)
 	var part := Rect2(Vector2(picture * PICTURE_SIZE.x, 0.0), PICTURE_SIZE)

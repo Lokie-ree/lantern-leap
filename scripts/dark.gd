@@ -34,6 +34,11 @@ const SKY := Color(0.0065, 0.009, 0.0155)
 @export_range(0.0, 1.0, 0.05) var flat_out: float = 0.95
 @export var light_color: Color = Color(1.0, 0.86, 0.66)
 
+@export_group("The gate's performance")
+## What's left of the colors when the cave goes dim to play your run back. Brighter than the dark, so you can
+## still make out the whole course.
+@export var stage_dim: Color = Color(0.32, 0.35, 0.46)
+
 var on: bool = false
 ## 0 = just your lantern, 1 = the longest reach.
 var fill: float = 0.0
@@ -86,6 +91,17 @@ func _apply() -> void:
 	_light.enabled = on
 	RenderingServer.set_default_clear_color(sky(on))
 	get_tree().call_group(LIGHTS, "set_dark", on)
+
+
+## Part of the way from normal to a dim stage. A run in the dark is already darker than that, so it stays put.
+func dim(share: float) -> void:
+	if not on:
+		_modulate.color = Color.WHITE.lerp(stage_dim, share)
+
+
+## On a dim stage, lanterns throw their light on the rock as they do in the dark.
+func stage_lights(lit: bool) -> void:
+	get_tree().call_group(LIGHTS, "set_dark", lit or on)
 
 
 ## The color behind everything, with the lights out or on.

@@ -54,6 +54,8 @@ var _was_dark: bool = false
 ## The lanterns you have to reach, from left to right. Each one plays its note from data.notes.
 var _tune: Array[Lantern] = []
 var _gate: Gate
+## The fade or the end screen, waiting for the gate to finish performing.
+var _next: Callable
 
 @onready var _player: Player = $Player
 @onready var _camera: FollowCamera = $Camera
@@ -64,6 +66,8 @@ var _gate: Gate
 ## Only courses with a bridge of light have one. The Fork has a second, near the finish.
 @onready var _bridge: LightBridge = get_node_or_null("Bridge") as LightBridge
 @onready var _last_bridge: LightBridge = get_node_or_null("LastBridge") as LightBridge
+## Only courses whose gate plays your run back have one.
+@onready var _gate_show: GateShow = get_node_or_null("GateShow") as GateShow
 @onready var _start: Vector2 = _player.position
 @onready var _miss_drop: float = _player.miss_drop
 @onready var _half_height: float = (_player.get_node("Shape") as CollisionShape2D).shape.get_rect().size.y / 2.0
@@ -80,12 +84,15 @@ func _ready() -> void:
 		_end.prepare()
 	_write_tune()
 	_build_gate()
+	if _gate_show != null:
+		_gate_show.cast(_player, _camera, _dark, _gate, _tune)
+		_gate_show.over.connect(func() -> void: _next.call())
 	_was_dark = _dark.on
 	_player.hands_off = Fade.busy
 	_show()
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("restart"):
 		_restart()
 		return
@@ -100,12 +107,16 @@ func _physics_process(_delta: float) -> void:
 		running = true
 		if _is_first():
 			Run.begin()
+		if _gate_show != null:
+			_gate_show.begin()
 	if running:
 		steps += 1
 		_follow_route()
 		# No falling whoosh on the way down to the finish: you haven't lost anything.
 		_player.miss_drop = INF if _past_the_top() or _going_down() else _miss_drop
 		_pay_for_bridge()
+		if _gate_show != null:
+			_gate_show.record(delta)
 		if _player.position.x >= finish * TILE:
 			running = false
 			finished = true
@@ -186,16 +197,20 @@ func _finish() -> void:
 	var best: int = Run.best(data, _dark.on)
 	var beaten: bool = not _mixed and Run.finish_course(data, _dark.on, steps)
 	if not Run.joined:
-		_end.show_run([data] as Array[CourseData], [steps] as Array[int], [beaten] as Array[bool], best, not _mixed, _dark.on, route_name(route()))
+		_next = _end.show_run.bind([data] as Array[CourseData], [steps] as Array[int], [beaten] as Array[bool], best, not _mixed, _dark.on, route_name(route()))
 	else:
 		Run.add_split(steps, _dark.on, not _mixed, beaten)
 		if Run.is_over():
 			best = Run.best_so_far()
 			beaten = Run.finish_run()
-			_end.show_run(Run.COURSES, Run.splits, Run.beaten, best, Run.counts, _dark.on, route_name(route()))
+			_next = _end.show_run.bind(Run.COURSES, Run.splits, Run.beaten, best, Run.counts, _dark.on, route_name(route()))
 		else:
-			Fade.to_next_course(data.title if beaten else "")
+			_next = Fade.to_next_course.bind(data.title if beaten else "", _gate_show == null)
 	Sfx.play("new_best" if beaten else "finish")
+	if _gate_show != null:
+		_gate_show.perform()
+		return
+	_next.call()
 	if not _tune.is_empty() and _tune.all(func(lantern: Lantern) -> bool: return lantern.lit):
 		Sfx.play("whole_tune")
 
@@ -238,6 +253,8 @@ func _is_first() -> bool:
 ## Restarting always means the whole run, so a later course sends you back to the first one.
 func _restart() -> void:
 	Fade.stop()
+	if _gate_show != null:
+		_gate_show.stop()
 	if not _is_first():
 		Run.reset()
 		get_tree().change_scene_to_file(Run.COURSES[0].scene)
