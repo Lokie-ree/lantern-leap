@@ -32,7 +32,7 @@ var medal: CourseData.Medal = CourseData.Medal.NONE:
 	set(value):
 		medal = value
 		burn = 1.0
-## How much of its flame is left. At 0 it's out, whatever its medal.
+## How much of its flame is left. At 0 it's out, whatever its medal. Setting the medal lights it again.
 var burn: float = 1.0:
 	set(value):
 		burn = value
@@ -61,11 +61,6 @@ func light_color() -> Color:
 		CourseData.Medal.BRONZE:
 			return bronze
 	return Color.TRANSPARENT
-
-
-## The flame dies. Setting the medal again lights it.
-func put_out(seconds: float) -> void:
-	create_tween().tween_property(self, "burn", 0.0, seconds)
 
 
 func _last() -> int:

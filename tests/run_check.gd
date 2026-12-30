@@ -139,16 +139,24 @@ func _dark_runs() -> void:
 
 ## Four medals in the light, for the first time ever, so the dark shows itself.
 func _lights_go_out(end: EndScreen) -> void:
+	var cues: Array[int] = end._cues.keys()
 	_check("The switch doesn't glow before you've seen the dark", not Touch.calling and not Run.dark_shown)
-	await _until(end, end.wait_steps + end.read_steps + end.out_steps * 2 + 1)
+	await _until(end, cues[2] + 1)
 	await _press("confirm")
-	_check("A press doesn't skip it", end.visible and _course().finished)
-	await _until(end, end.wait_steps + end.read_steps + end.out_steps * 4 + 1)
+	_check("A press doesn't skip it", end.visible and _course().finished and end._revealing)
+	await _take_picture("end_going_out")
+	await _until(end, cues[5] + 1)
 	_check("Then it's all dark, with four unlit lanterns and no times", (end.get_node("%Total") as Label).text == "" and _columns(end) == ["Ledge ", "Low Roof ", "Bridge ", "The Fork "])
+	_check("It's not remembered until you've seen them all", not Run.dark_shown)
+	await _until(end, cues.back() + 60)
 	_check("The switch glows, and it's remembered", Touch.calling and Run.dark_shown)
 	await _take_picture("end_dark")
-	await _until(end, end.wait_steps + end.read_steps + end.out_steps * 4 + end.dark_steps + 2)
-	_check("The lights come back with your run, still in the light", (end.get_node("%Total") as Label).text == "44.00" and not Run.lights_out)
+	await _wait(300)
+	_check("The dark waits for you", end._waiting and (end.get_node("%Total") as Label).text == "")
+	await _press("jump")
+	_check("A press lights the lanterns and brings your run back, without going again", (end.get_node("%Total") as Label).text == "44.00" and end.visible and not Run.lights_out)
+	await _wait(end.guard_steps)
+	_check("They're all burning again", end.get_node("%Splits").get_children().all(func(split: Node) -> bool: return (split.get_node("Lantern") as MedalLantern).burn == 1.0))
 
 
 func _until(end: EndScreen, step: int) -> void:

@@ -10,8 +10,9 @@ extends CanvasLayer
 ## capital, labels are quieter than what they label, and amber words only ever mean a new best.
 ##
 ## The dark switch works here too: it shows the other cave, with the bests and medals you have there. The first
-## time all four lanterns are lit in the light, they go out by themselves, so you see there's another set. It
-## doesn't say why. That's the game's twist, and finding it is part of the fun.
+## time all four lanterns are lit in the light, they go out by themselves, and the runner's own lantern finds
+## another set, unlit. It waits there until you press. It doesn't say why. That's the game's twist, and finding
+## it is part of the fun.
 ##
 ## Three sheets lie on top of each other: a plain backdrop, the painted cave, and the words. Hiding a
 ## CanvasLayer doesn't hide another one inside it, so they're shown and hidden together here.
@@ -35,16 +36,29 @@ const SHORTEST: float = 288.0
 @export_group("The lights go out (fixed steps, once ever)")
 ## How long you get to read your time first.
 @export var read_steps: int = 90
-## From one lantern going out to the next, and from the last one to the cave going dark.
-@export var out_steps: int = 22
-## How long the dark stays.
-@export var dark_steps: int = 130
-## Seconds each flame takes to die.
-@export var out_time: float = 0.3
+## From one lantern going out to the next. The last one makes you wait longer.
+@export var out_steps: int = 48
+@export var last_wait: float = 1.6
+## How long only the gate is lit, and then how long there's nothing but the runner's lantern.
+@export var gate_steps: int = 66
+@export var black_steps: int = 90
+## From one new lantern showing up to the next, and from the last one until a press lights them all again.
+@export var find_steps: int = 40
+@export var hold_steps: int = 70
+## Seconds each flame takes to die, and each new lantern to show.
+@export var out_time: float = 0.6
+## How much of the words is left when only the gate is lit.
+@export_range(0.0, 1.0, 0.05) var words_left: float = 0.15
 ## The note each lantern leaves behind, in half steps from the chime. They fall, the way lighting them climbs.
 @export var out_notes: Array[int] = [12, 9, 4, 0]
-## The note as the lights come back.
-@export var back_note: int = 12
+## The same notes an octave and more down, as the runner's lantern finds the new ones.
+@export var find_notes: Array[int] = [-12, -8, -5, -3]
+## The notes as they all light again, and the seconds between them.
+@export var back_notes: Array[int] = [0, 4, 7, 12]
+@export var back_time: float = 0.12
+## What the bottom line says, when a press goes again and when it lights the lanterns.
+@export var again_line: String = "Jump to go again"
+@export var light_line: String = "Jump to light the lanterns"
 @export_group("Layout")
 ## How wide a course's column gets, in pixels, and the most of the screen it may take.
 @export var column_width: float = 128.0
@@ -72,6 +86,11 @@ var _way: String = ""
 var _switch: bool = false
 ## True while the lanterns go out by themselves.
 var _revealing: bool = false
+## What happens at which fixed step while they do, like the cue sheet of a play.
+var _cues: Dictionary[int, Callable] = {}
+## True once the dark is waiting for you to press.
+var _waiting: bool = false
+var _tweens: Array[Tween] = []
 
 @onready var _back: CanvasLayer = $Back
 @onready var _shade: ColorRect = %Shade
@@ -79,6 +98,8 @@ var _revealing: bool = false
 @onready var _words: Control = $Words
 @onready var _splits: HBoxContainer = %Splits
 @onready var _middle: CenterContainer = %Middle
+@onready var _corners: Control = %Corners
+@onready var _rock: Control = %Rock
 @onready var _total: Label = %Total
 @onready var _verdict: Label = %Verdict
 @onready var _overall: Label = %Overall
@@ -122,6 +143,8 @@ func show_run(courses: Array[CourseData], splits: Array[int], beaten: Array[bool
 	_way = route
 	_switch = Run.lights_out
 	_revealing = not dark and not Run.dark_shown and _is_whole_run() and Run.overall_medal(false) != CourseData.Medal.NONE
+	_waiting = false
+	_write_cues()
 	for old: Node in _splits.get_children():
 		old.free()
 	for course: CourseData in courses:
@@ -135,6 +158,7 @@ func show_run(courses: Array[CourseData], splits: Array[int], beaten: Array[bool
 ## Shows the lit cave or the dark one. The one you just ran has this run's times. The other has your bests there,
 ## and if you've never been, there's nothing but four unlit lanterns.
 func _show_cave(dark: bool) -> void:
+	_settle()
 	var this_run: bool = dark == _ran_dark
 	var total: int = Run.sum(_times) if this_run else _best_total(dark)
 	_total.text = _clock(total)
@@ -272,13 +296,20 @@ func _physics_process(_delta: float) -> void:
 		_fade_in()
 	_follow_switch()
 	if _revealing:
-		_reveal(_steps - wait_steps - read_steps)
+		if _cues.has(_steps):
+			_cues[_steps].call()
+		if _waiting and _pressed():
+			_light_again()
 		return
 	if _steps < guard_steps:
 		return
 	_again.modulate.a = 1.0
-	if Input.is_action_just_pressed("confirm") or Input.is_action_just_pressed("jump"):
+	if _pressed():
 		go_again.emit()
+
+
+func _pressed() -> bool:
+	return Input.is_action_just_pressed("confirm") or Input.is_action_just_pressed("jump")
 
 
 ## The course's Dark node turns the switch, on every device. This only looks at which way it is.
@@ -293,22 +324,106 @@ func _follow_switch() -> void:
 	_show_cave(_switch)
 
 
-## The lanterns go out one by one, then the whole cave, and after a while it all comes back.
-func _reveal(step: int) -> void:
-	var lanterns: int = _splits.get_child_count()
-	if step >= 0 and step < lanterns * out_steps and step % out_steps == 0:
-		var i: int = step / out_steps
-		(_splits.get_child(i).get_node("Lantern") as MedalLantern).put_out(out_time)
-		_cave.put_out(i, out_time)
-		Sfx.play_lantern(out_notes[i])
-	elif step == lanterns * out_steps:
-		Sfx.play("spent")
-		_show_cave(true)
+## The whole moment, in order: the lanterns go out, then the gate, then it's black. The runner's lantern grows and
+## finds four new ones. Then it waits.
+func _write_cues() -> void:
+	_cues.clear()
+	var at: int = wait_steps + read_steps
+	var count: int = _courses.size()
+	for i: int in count:
+		if i > 0:
+			at += roundi(out_steps * (last_wait if i == count - 1 else 1.0))
+		_cues[at] = _put_out.bind(i)
+	at += gate_steps
+	_cues[at] = _go_black
+	at += black_steps
+	_cues[at] = _find_first
+	for i: int in range(1, count):
+		at += find_steps
+		_cues[at] = _find.bind(i)
+	at += hold_steps
+	_cues[at] = _wait_for_press
+
+
+## One flame dies, its time goes with it, and the whole cave sinks a little further.
+func _put_out(i: int) -> void:
+	var share: float = (i + 1.0) / _courses.size()
+	var split: Node = _splits.get_child(i)
+	Sfx.play_lantern(out_notes[i])
+	_glide(split.get_node("Lantern"), "burn", 0.0)
+	_glide(split, "modulate:a", words_left)
+	_cave.burn(i, 0.0, out_time)
+	_cave.sink(share, out_time)
+	_glide(_shade, "color", Dark.sky(false).lerp(Dark.sky(true), share))
+	for part: Control in [_middle, _corners, _rock]:
+		_glide(part, "modulate:a", lerpf(1.0, words_left, share))
+
+
+## The gate goes last. Now there's only the runner's own lantern.
+func _go_black() -> void:
+	Sfx.play("spent")
+	_show_cave(true)
+	_cave.only_runner()
+	for split: Control in _splits.get_children():
+		split.modulate.a = 0.0
+
+
+func _find_first() -> void:
+	_cave.fill(find_steps * _courses.size() * get_physics_process_delta_time())
+	_find(0)
+
+
+func _find(i: int) -> void:
+	Sfx.play_lantern(find_notes[i])
+	_glide(_splits.get_child(i), "modulate:a", 1.0)
+	if i == _courses.size() - 1:
 		_call_from_the_dark()
-	elif step == lanterns * out_steps + dark_steps:
-		Sfx.play_lantern(back_note)
-		_show_cave(false)
-		_revealing = false
+
+
+func _wait_for_press() -> void:
+	_waiting = true
+	_again.text = light_line
+	_again.modulate.a = 0.0
+	_glide(_again, "modulate:a", 1.0)
+
+
+## They catch one after another, and this run comes back.
+func _light_again() -> void:
+	_revealing = false
+	_waiting = false
+	# This press was for the lanterns. The next one goes again.
+	_steps = wait_steps
+	_show_cave(false)
+	_again.modulate.a = 0.0
+	for i: int in _courses.size():
+		(_splits.get_child(i).get_node("Lantern") as MedalLantern).burn = 0.0
+		_cave.burn(i, 0.0, 0.0)
+		var tween: Tween = create_tween()
+		tween.tween_interval(back_time * i)
+		tween.tween_callback(_catch.bind(i))
+		_tweens.append(tween)
+
+
+func _catch(i: int) -> void:
+	Sfx.play_lantern(back_notes[i])
+	_glide(_splits.get_child(i).get_node("Lantern"), "burn", 1.0)
+	_cave.burn(i, 1.0, out_time)
+
+
+func _glide(what: Object, property: String, to: Variant) -> void:
+	var tween: Tween = create_tween()
+	tween.tween_property(what, property, to, out_time).set_trans(Tween.TRANS_SINE)
+	_tweens.append(tween)
+
+
+## Drops anything still fading, and puts all the words back to full.
+func _settle() -> void:
+	for tween: Tween in _tweens:
+		tween.kill()
+	_tweens.clear()
+	_again.text = again_line
+	for part: Node in [_middle, _corners, _rock] + _splits.get_children():
+		(part as Control).modulate.a = 1.0
 
 
 ## From now on the switch glows here, so you know where the dark is.

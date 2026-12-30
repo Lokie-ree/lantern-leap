@@ -26,6 +26,9 @@ extends CanvasLayer
 @export var calling_ink: Color = Color(1.0, 0.72, 0.3)
 @export_range(0.0, 1.0, 0.05) var calling_glow: float = 0.35
 @export var calling_reach: float = 26.0
+## How much the glow swells and shrinks, and how many seconds that takes.
+@export_range(0.0, 1.0, 0.05) var calling_swell: float = 0.4
+@export var calling_time: float = 2.4
 ## The key's name under each symbol, for anyone without a touch screen.
 @export var key_size: int = 12
 @export var key_drop: float = 26.0
@@ -176,7 +179,7 @@ func _draw_controls() -> void:
 		var color: Color = calling_ink if calling else ink
 		if calling:
 			var box := Rect2(lights_inset - Vector2.ONE * calling_reach, Vector2.ONE * calling_reach * 2.0)
-			_canvas.draw_texture_rect(Lantern.GLOW, box, false, Color(calling_ink, calling_glow))
+			_canvas.draw_texture_rect(Lantern.GLOW, box, false, Color(calling_ink, calling_glow * (1.0 + calling_swell * sin(_time * TAU / calling_time))))
 		_canvas.draw_arc(lights_inset, restart_radius, 0.0, TAU, 32, color, 1.5, true)
 		_canvas.draw_arc(lights_inset, restart_radius / 2.0, PI / 2.0, PI * 1.5, 16, color, restart_radius, false)
 	if calling:
