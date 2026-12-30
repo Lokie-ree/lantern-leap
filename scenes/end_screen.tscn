@@ -46,18 +46,18 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = 86.0
-offset_bottom = -104.0
+offset_bottom = -105.0
 mouse_filter = 2
 
 [node name="Lines" type="VBoxContainer" parent="Words/Middle"]
 layout_mode = 2
-theme_override_constants/separation = -9
+theme_override_constants/separation = -8
 
 [node name="Total" type="Label" parent="Words/Middle/Lines"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.9, 0.93, 1, 1)
-theme_override_font_sizes/font_size = 50
+theme_override_font_sizes/font_size = 40
 text = "49.62"
 horizontal_alignment = 1
 
