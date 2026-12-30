@@ -10,6 +10,7 @@
 [ext_resource type="Resource" path="res://courses/fork.tres" id="8"]
 [ext_resource type="PackedScene" path="res://scenes/end_screen.tscn" id="9"]
 [ext_resource type="Script" path="res://scripts/crumble.gd" id="11"]
+[ext_resource type="PackedScene" path="res://scenes/gate_show.tscn" id="20_show"]
 
 [sub_resource type="CanvasItemMaterial" id="glow"]
 light_mode = 1
@@ -157,6 +158,9 @@ steady = true
 material = SubResource("glow")
 position = Vector2(0, -12)
 miss_drop = 3.2
+
+[node name="GateShow" parent="." instance=ExtResource("20_show")]
+view_middle = 6.0
 
 [node name="Camera" type="Camera2D" parent="."]
 process_callback = 0
