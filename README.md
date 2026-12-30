@@ -28,11 +28,12 @@ The game has no tutorial, so this page won't give away the tricks or the shortcu
 
 ## Times and medals
 - **Your bests are saved on your device,** for each course and for the whole run. The light and the dark have separate bests. If you switch between them partway through a run, that run doesn't count.
+- **You don't go into the dark alone.** Once you've finished a course in the light, a shadow of your best run there goes ahead of you in the dark, carrying a lantern. Keep up with it and you can see.
 - **Medals go by your time, and mean the same thing on every course.** A gold time takes the hardest route with no mistakes. Silver is for a run where you never fall, and bronze leaves room for one fall.
 - **Your overall medal is the lowest of your four.** Course medals add up across runs, so you don't need four golds in one go.
 
 ## Where it stands
-The game is finished enough to play from start to end: four painted courses, a tune for each, saved bests and medals, in the light and in the dark. What's left before v0.5 is one last idea for the dark and the final checks. Then students play it. After that, v1.0 is planned to add course select, a pause menu, settings and fuller audio.
+The game is finished enough to play from start to end: four painted courses, a tune for each, saved bests and medals, in the light and in the dark. What's left before v0.5 is the final checks. Then students play it. After that, v1.0 is planned to add course select, a pause menu, settings and fuller audio.
 
 ## Run it yourself
 1. Get [Godot 4.7.2](https://github.com/godotengine/godot/releases/tag/4.7.2-stable), the standard version. It's free, and the game doesn't use C#.

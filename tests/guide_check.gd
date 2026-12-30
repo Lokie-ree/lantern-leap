@@ -1,7 +1,8 @@
 extends "res://tests/gate_show_check.gd"
-## Runs Ledge in the light, then in the dark, and checks that the best lit run goes ahead as a guide: the same path, step
+## Runs every course in the light, then in the dark, and checks that the best lit run goes ahead as a guide: the same path, step
 ## for step, and only when it should. Run it after changing scripts/guide.gd, scripts/run_path.gd or scripts/run.gd:
 ## "C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe" --headless --fixed-fps 60 --path . res://tests/guide_check.tscn
+## To run one course, add "-- ledge", "-- roof", "-- bridge" or "-- fork" to the end.
 
 const LEDGE: CourseData = preload("res://courses/ledge.tres")
 
@@ -18,9 +19,54 @@ func _ready() -> void:
 	process_physics_priority = 20  # after the course has moved the guide
 	Run.save_path = "user://guide_check_%d.json" % OS.get_process_id()
 	Run.read_save()
-	_open(LedgeRunner.new(), LedgeRunner.SCENE)
+	var only: PackedStringArray = OS.get_cmdline_user_args()
+	if only.is_empty() or "ledge" in only:
+		await _check_ledge()
+	if only.is_empty() or "roof" in only:
+		_open(RoofRunner.new(), RoofRunner.SCENE)
+		await _check_led(["clean", "fall"])
+	if only.is_empty() or "bridge" in only:
+		_open(BridgeRunner.new(), BridgeRunner.SCENE)
+		await _check_led(["clean", "fall"])
+	if only.is_empty() or "fork" in only:
+		_open(ForkRunner.new(), ForkRunner.SCENE)
+		await _check_led(["best", "all_four", "bottom"])
+	if FileAccess.file_exists(Run.save_path):
+		DirAccess.remove_absolute(Run.save_path)
+	print("GUIDE CHECK ", "FAILED" if _failed else "PASSED")
+	get_tree().quit(1 if _failed else 0)
+
+
+func _open(runner: Node, scene: String) -> void:
+	Run.lights_out = false
+	super(runner, scene)
 	_guide = _course.get_node("Guide") as Guide
 	_player = _course.get_node("Player") as Player
+
+
+## Takes each route in the light and then in the dark, from the slowest to the fastest, so every one gets to lead.
+func _check_led(ways: Array[String]) -> void:
+	ways.reverse()
+	for way: String in ways:
+		_spots.clear()
+		_off = 0.0
+		_writing = true
+		var lit: float = await _runner.call(way)
+		_writing = false
+		var course: CourseData = _course.data
+		_check("%s, %s: the run in the light is the one to follow" % [course.title, way], lit < INF and Run.path(course) != null and Run.path(course).size() == _spots.size())
+		await _turn_lights()
+		_watching = true
+		var dark: float = await _runner.call(way)
+		_watching = false
+		_check("%s, %s: it leads the way in the dark, exactly on your path (%.3f)" % [course.title, way, _off], _guide.leads() and _off < 0.1)
+		_check("%s, %s: your run is the same with it, %.2f s" % [course.title, way, dark], is_equal_approx(lit, dark))
+		await _turn_lights()
+	await _close()
+
+
+func _check_ledge() -> void:
+	_open(LedgeRunner.new(), LedgeRunner.SCENE)
 	var dark := _course.get_node("Dark") as Dark
 
 	await _turn_lights()
@@ -68,14 +114,11 @@ func _ready() -> void:
 		_check("Damaged path, no guide: %s" % damage, RunPath.unpack(damage) == null)
 
 	await _close()
-	DirAccess.remove_absolute(Run.save_path)
-	print("GUIDE CHECK ", "FAILED" if _failed else "PASSED")
-	get_tree().quit(1 if _failed else 0)
 
 
 func _physics_process(delta: float) -> void:
 	super(delta)
-	if _course == null or not _course.running and not _course.finished:
+	if not is_instance_valid(_course) or not _course.running and not _course.finished:
 		return
 	if _writing and _spots.size() < _course.steps:
 		_spots.append(_player.position)

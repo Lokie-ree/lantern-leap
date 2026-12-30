@@ -89,7 +89,7 @@ func follow(steps: int, dark: bool) -> void:
 
 ## You finished. A run in the light that counts becomes the one to follow, if it's the fastest yet.
 func finish(keep: bool) -> void:
-	if keep and _now.size() <= RunPath.LONGEST:
+	if keep and _now.size() > 0 and _now.size() <= RunPath.LONGEST:
 		Run.keep_path(_course, _now)
 	_leaving = create_tween()
 	_leaving.tween_method(_set_presence, 1.0, 0.0, leave_time)

@@ -37,7 +37,7 @@ Small 2D Godot run-and-jump racer, the last of the Lantern trilogy (Drift, Echo,
 - Tests that finish a course point `Run.save_path` at a file of their own, so they never touch real bests.
 - The player only sends signals (`landed`, `dropped`, `lantern_lit`...). `scripts/feel.gd` listens and does the sounds, dust and squash, so feel work never touches the jump.
 - A course with a `GateShow` (`scenes/gate_show.tscn`) plays your run back at the gate before the fade or the end screen. All four have one. A new course needs its own, just before the Camera in its scene, with `view_middle` set so the whole course fits on screen. `scripts/gate_show.gd` writes the run into an `Animation` while you play, and a second, hand-made timeline moves the view. It starts after the time is saved, so it can't change one.
-- A course with a `Guide` (`scenes/guide.tscn`, just before the Player) sends your best run in the light ahead of you in the dark, carrying the big light, while your own gets smaller. Only Ledge has one, on trial. `scripts/run_path.gd` is the recorded run, saved with that course's best. After changing any of it, run `tests/guide_check.tscn` the way you run the checks below. It must end with `GUIDE CHECK PASSED`.
+- A course with a `Guide` (`scenes/guide.tscn`, just before the Player) sends your best run in the light ahead of you in the dark, carrying the big light, while your own gets smaller. All four have one, and a new course needs its own. `scripts/run_path.gd` is the recorded run, saved with that course's best.
 - Crumbling floor is a `TileMapLayer` of its own with `scripts/crumble.gd` on it: every tile painted there falls 0.35 s after you touch it. Anything that restarts a run also calls `regrow` on the `crumbles` group. The gym and `scripts/course.gd` both do.
 - One tile is 16 px. Every course edge sits on the tile grid. Sizes and times in the Brief are in tiles and seconds.
 - Clock and physics count fixed steps, never screen frames.
@@ -80,6 +80,7 @@ Then run every check whose row matches what you changed, putting its name in pla
 | `medal_check` | A file in `courses/` | `MEDAL CHECK PASSED` | |
 | `title_check` and `end_check` | The title, the end screen or any input | `TITLE CHECK PASSED`, `END CHECK PASSED` | |
 | `save_check` | `scripts/run.gd` | `SAVE CHECK PASSED` | |
+| `guide_check` | `scripts/guide.gd`, `run_path.gd`, `run.gd`, `course.gd` or any course | `GUIDE CHECK PASSED` | `-- ledge`, `roof`, `bridge`, `fork` |
 | `run_check` (whole runs, title to end screen) | `scripts/run.gd`, `fade.gd` or `course.gd` | `RUN CHECK PASSED` | |
 | `gate_show_check` | `scripts/gate_show.gd`, `lantern.gd`, `light_bridge.gd`, `crumble.gd` or any course | `GATE SHOW CHECK PASSED` | `-- ledge`, `roof`, `bridge`, `fork` |
 

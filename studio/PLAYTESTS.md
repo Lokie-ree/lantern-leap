@@ -255,3 +255,4 @@ Two per target, then keep, cut or park.
 | The lights going out | 2 | **Keep**, 2026-12-30 |
 | The gate performing your run | 1 | **Keep**, 2026-12-30 |
 | The same show on the other three courses | 1 | **Keep**, 2026-12-30 |
+| Your best run lighting the dark, on Ledge | 1 | **Keep** for now, 2026-12-30 |

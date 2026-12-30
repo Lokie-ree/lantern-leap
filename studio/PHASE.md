@@ -9,9 +9,11 @@ This page is only what's left. What was built, and what each playtest showed, is
 
 ## The open piece: your best run lights the dark
 In the dark, a shadow of you carries a lantern along your best run in the light, and lights the cave as it goes. Keep up and you can see. Fall behind and you're in the dark until you catch it.
-- [ ] **On Ledge first,** for Randall to test. 2 tune rounds, 0 used, then keep or cut
-  - Questions for the playtest: does it make the dark too easy? Does following it feel better, or worse, than finding your own way?
-- [ ] **If it's a keep,** decide whether the other three courses get it
+- [x] **On Ledge first.** Round 1 built and played 2026-12-30. **A keep for now** (Randall)
+  - The shadow runs at the exact speed of your best run in the light and never waits. Your own light reaches 5 tiles at most while it leads, where it was 17 at top speed
+  - Bests from before this have a time but no path. The next finished run in the light becomes the guide, even a slower one. After that, only a faster run replaces it
+- [ ] **On Low Roof, Bridge and the Fork too.** Built 2026-12-30 with the same numbers, not played yet
+  - Questions for the playtest: is the dark still a challenge, or too easy now? On the Fork, if your best run in the light fell to a lower route, that's where the shadow goes. Is that a help or a trap?
 
 ## Left before v0.5 (Phase 5, Finish)
 Every box gets checked in Finish, once Phase 4 passes. The tag comes last.
