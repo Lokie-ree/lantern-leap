@@ -39,6 +39,7 @@ There are no image or sound files from anywhere else: scripts draw all the art a
 | A data file you design yourself (a custom `Resource`) | [scripts/course_data.gd](scripts/course_data.gd), then the files in [courses/](courses) |
 | Floor tiles that fall after you step on them | [scripts/crumble.gd](scripts/crumble.gd) |
 | Light and darkness | [scripts/dark.gd](scripts/dark.gd) |
+| Two screens that share one painted cave (inheritance) | [scripts/painted_cave.gd](scripts/painted_cave.gd), then [title_cave.gd](scripts/title_cave.gd) and [end_cave.gd](scripts/end_cave.gd) |
 | Making sounds out of numbers | [scripts/tone.gd](scripts/tone.gd) |
 | Drawing with math: a run made of sine and cosine, and rock cracks made with the distance formula | [tools/make_runner.gd](tools/make_runner.gd) and [tools/make_slate_tiles.gd](tools/make_slate_tiles.gd) |
 | Testing a course with a scripted runner | [tests/course_check.gd](tests/course_check.gd) |

@@ -52,7 +52,7 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.75, 0.8, 0.9, 1)
 theme_override_font_sizes/font_size = 16
-text = "best 9.10"
+text = "Best 9.10"
 horizontal_alignment = 1
 
 [node name="Gap" type="Control" parent="Middle/Lines"]
@@ -65,5 +65,5 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.55, 0.61, 0.72, 1)
 theme_override_font_sizes/font_size = 14
-text = "tap to begin"
+text = "Tap to begin"
 horizontal_alignment = 1

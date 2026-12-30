@@ -123,7 +123,12 @@ Every sound tells the player something, so a good run *sounds* different from a 
 Plain in layout, and painted to match the courses (2026-12-28). Prototype 4 polishes them.
 - **Between courses** (Randall, 2026-12-26): the short fade shows how far ahead of or behind your best run you are, such as "0.4 ahead". It's what makes the light a real choice later in a run: protect a lead, or jump to catch up.
 - **Title:** the dark, *Lantern Leap*, your best total, and "tap to begin". On a touch screen, a first tap lights a lantern and turns on full screen and sound, and a second one begins (Randall, 2026-12-26).
-- **End screen,** in this order of size: total time (biggest), then `NEW BEST` or how far off your best you were, then the Fork route (Safe, Middle, Tried the top, or Fast; see the rule below), then each course's split with a small medal, then your overall medal and the courses holding it back, then run number and input used. Rivals and your own best drove replay in Echo, and early feedback on this Brief agreed, so medals stay small. Ignores input for its first second so jumping across the finish line never skips it. "Go again" skips the title.
+- **End screen** (Randall, 2026-12-29): the title's cave after the run, with the gate lit and the runner standing in it. Everything mirrors around the middle, like the title:
+  - **Top:** the four courses, each with a lantern hanging from a chain, its name, this run's time and "Best: gold". The lantern shows your best medal on that course, collected across runs, and burns brighter the better it is. A time in amber beat your best there.
+  - **Middle:** the total, the biggest thing on the screen, and under it "New best" or how far off your best you were.
+  - **Corners:** your overall medal on the left, and the Fork route (Safe, Middle, Tried the top, or Fast; see the rule below) on the right. On the rock below them, the run number and the input used, with "Jump to go again" between.
+  - **Type, on the title too:** three sizes of text under the title's name (the total, then times and the line under the total, then everything else). Every line starts with a capital and nothing is in all caps. Labels are quieter than their answers. Amber words only mean a new best.
+  - Rivals and your own best drove replay in Echo, so the times come first. The screen ignores input for its first second so jumping across the finish line never skips it. "Go again" skips the title.
 
 ## Win and lose
 - **Win:** reach the end of the Fork. Everyone who keeps going gets there.

@@ -27,9 +27,9 @@ func _ready() -> void:
 	# ones the game doesn't use, so they change nothing else.
 	await _press(_key(KEY_T))
 	await _finish(620)
-	_check("A first finish says so", "first time" in _verdict())
-	_check("It's run 1, on keyboard", _run_line() == "run 1   keyboard")
-	_check("No medal, so its lantern stays unlit", (_split("Medal") as Label).text == "" and (_split("Lantern") as MedalLantern).medal == CourseData.Medal.NONE)
+	_check("A first finish says so", "Your first time" in _verdict())
+	_check("It's run 1, on keyboard", _run_line() == "Run 1, Keyboard")
+	_check("No medal, so its lantern stays unlit", (_split("Medal") as Label).text == "No medal yet" and (_split("Lantern") as MedalLantern).medal == CourseData.Medal.NONE)
 	await _go_again("Enter", _key(KEY_ENTER))
 	_check("The gate is dark again for the next run", not _course._gate._lantern.lit)
 	await _press(_button(JOY_BUTTON_X))
@@ -37,16 +37,18 @@ func _ready() -> void:
 	drag.index = 9
 	await _press([drag])
 	await _finish(540)
-	_check("A faster run is a NEW BEST", "NEW BEST" in _verdict() and "1.33 faster" in _verdict())
-	_check("Run 2 lists its own inputs, not the last run's", _run_line() == "run 2   controller + touch")
-	_check("The medal shows", (_split("Medal") as Label).text == "silver" and (_split("Lantern") as MedalLantern).medal == CourseData.Medal.SILVER)
-	_check("A course on its own has one split", _end.get_node("%Splits").get_child_count() == 1)
+	_check("A faster run is a new best", "New best" in _verdict() and "1.33 faster" in _verdict())
+	_check("Run 2 lists its own inputs, not the last run's", _run_line() == "Run 2, Controller + touch")
+	_check("The medal shows", (_split("Medal") as Label).text == "Best: silver" and (_split("Lantern") as MedalLantern).medal == CourseData.Medal.SILVER)
+	_check("A course on its own has one split, and no overall medal", _end.get_node("%Splits").get_child_count() == 1 and not (_end.get_node("%OverallPair") as Control).visible)
+	_check("Its time is amber, because it beat an earlier best", _amber("Time"))
 	await _go_again("Space", _key(KEY_SPACE))
 	await _finish(540)
-	_check("The same time matches your best", "matched" in _verdict())
+	_check("The same time matches your best", "matched" in _verdict() and not _amber("Time"))
 	await _go_again("Up", _key(KEY_UP))
 	await _finish(555)
 	_check("A slower run says how far off", "0.25 off your best" in _verdict())
+	_check("The lantern keeps your best medal", (_split("Medal") as Label).text == "Best: silver")
 	await _go_again("Controller A", _button(JOY_BUTTON_A))
 	await _finish(520)
 	await _go_again("A tap on the right half", _tap(0.75))
@@ -72,7 +74,7 @@ func _finish(clock: int) -> void:
 	Input.action_release("move_right")
 	_check("The gate lights first, and the results wait", _course._gate._lantern.lit and not _end.visible)
 	await _wait(_end.wait_steps + 1)
-	_check("The end screen shows, and the clock on top hides", _end.visible and not _course.get_node("Hud").visible)
+	_check("The end screen shows, and the clock on top hides", _all_shown(true) and not _course.get_node("Hud").visible)
 	await _take_picture(clock)
 
 
@@ -88,7 +90,7 @@ func _restart_early() -> void:
 	_check("It finished, to restart early", _course.finished)
 	_course._restart()
 	await _wait(_end.wait_steps * 2)
-	_check("Restarting early keeps the results away", not _end.visible and not _course.finished)
+	_check("Restarting early keeps the results away", _all_shown(false) and not _course.finished)
 
 
 ## The same press twice: inside the first second it does nothing, and after it a new run is ready.
@@ -97,7 +99,7 @@ func _go_again(label: String, events: Array[InputEvent]) -> void:
 	_check("%s in the first second does nothing" % label, _end.visible and _course.finished)
 	await _wait(_end.guard_steps)
 	await _press(events)
-	_check("%s goes again, without jumping or starting the clock" % label, not _end.visible and _course.steps == 0 and not _course.running and _player.is_on_floor())
+	_check("%s goes again, without jumping or starting the clock" % label, _all_shown(false) and _course.steps == 0 and not _course.running and _player.is_on_floor())
 
 
 func _press(events: Array[InputEvent]) -> void:
@@ -156,8 +158,17 @@ func _verdict() -> String:
 	return (_end.get_node("%Verdict") as Label).text
 
 
+## The backdrop, the cave and the words are three sheets, and they have to come and go together.
+func _all_shown(shown: bool) -> bool:
+	return _end.visible == shown and (_end.get_node("Back") as CanvasLayer).visible == shown and (_end.get_node("Cave") as CanvasLayer).visible == shown
+
+
 func _run_line() -> String:
-	return (_end.get_node("%RunLine") as Label).text
+	return "%s, %s" % [(_end.get_node("%RunLine") as Label).text, (_end.get_node("%InputLine") as Label).text]
+
+
+func _amber(part: String) -> bool:
+	return _split(part).get_theme_color("font_color") == _end.new_best_color
 
 
 ## A part of the first course's column.

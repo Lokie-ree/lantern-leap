@@ -4,6 +4,7 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-29 | **The end screen gets the title's cave,** laid out in mirrored pairs around one center line, with one set of rules for type. Each lantern shows your best medal on that course, not only this run's. The line naming the courses that hold your overall medal back is gone, because "Best: bronze" under each course already shows it | It wasn't at the title's level. Symmetry is what makes the title look polished, and with this much text, spacing, capitals and type matter | Randall, after three rounds of mockups |
 | 2026-12-29 | Keep the README and the other docs up to date as the game changes | The README is the first thing a player, collaborator or learner sees in the repo | Randall |
 | 2026-12-29 | From now to the end of the break, only polish, and staying true to the Brief | The game already feels much better, and it's simple to understand with no tutorial | Randall |
 | 2026-12-29 | **One medal rule for every course:** gold is the hardest line with no mistakes, silver means you never fell, bronze means you fell once. Your overall medal is the lowest of the four, and course medals are collected across runs, not all in one | Gold should feel fair but not too easy, and a medal should mean the same thing on every course. It also gives leaderboards and collections something to build on later | Randall |

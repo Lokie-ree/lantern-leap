@@ -76,6 +76,8 @@ func _ready() -> void:
 	if _bridge != null:
 		_bridge.opened.connect(Sfx.play.bind("skip"))
 	_end.go_again.connect(_restart)
+	if not Run.joined or data == Run.COURSES.back():
+		_end.prepare()
 	_write_tune()
 	_build_gate()
 	_was_dark = _dark.on
@@ -184,13 +186,13 @@ func _finish() -> void:
 	var best: int = Run.best(data, _dark.on)
 	var beaten: bool = not _mixed and Run.finish_course(data, _dark.on, steps)
 	if not Run.joined:
-		_end.show_run([data] as Array[CourseData], [steps] as Array[int], best, not _mixed, route_name(route()))
+		_end.show_run([data] as Array[CourseData], [steps] as Array[int], [beaten] as Array[bool], best, not _mixed, _dark.on, route_name(route()))
 	else:
-		Run.add_split(steps, _dark.on, not _mixed)
+		Run.add_split(steps, _dark.on, not _mixed, beaten)
 		if Run.is_over():
 			best = Run.best_so_far()
 			beaten = Run.finish_run()
-			_end.show_run(Run.COURSES, Run.splits, best, Run.counts, route_name(route()), EndScreen.overall_line(_dark.on) if Run.counts else "")
+			_end.show_run(Run.COURSES, Run.splits, Run.beaten, best, Run.counts, _dark.on, route_name(route()))
 		else:
 			Fade.to_next_course(data.title if beaten else "")
 	Sfx.play("new_best" if beaten else "finish")

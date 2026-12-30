@@ -29,5 +29,11 @@ func light_up() -> void:
 	_lantern.catch_fire()
 
 
+## Lit, and lighting up the arch around it too. Only the end screen asks for this.
+func shine() -> void:
+	_lantern.set_dark(true)
+	_lantern.catch_fire()
+
+
 func _draw() -> void:
 	draw_texture(ARCH, Vector2(-ARCH.get_width() / 2.0, -ARCH.get_height()))

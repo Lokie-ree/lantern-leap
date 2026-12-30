@@ -389,7 +389,7 @@ func _restart() -> void:
 
 func _label() -> String:
 	var line := _course.get_node("EndScreen/%Route") as Label
-	return line.text if line.visible else ""
+	return line.text.to_lower() if (_course.get_node("EndScreen/%RoutePair") as Control).visible else ""
 
 
 func _check(label: String, ok: bool) -> void:
