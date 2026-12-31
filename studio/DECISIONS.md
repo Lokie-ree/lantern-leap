@@ -5,6 +5,7 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
 | 2026-12-30 | **On a phone, playing from the home screen is the right way to play.** The game gets its own lantern icon and opens full screen from there. The browser link still works, and on iPhones the title says how to add it | Chrome's message about leaving full screen annoyed several players, and an iPhone's browser never goes full screen. No page can change either one, but a home screen copy avoids both | Randall |
+| 2026-12-30 | **The new way between courses passes** in round 1, with the flame leaping from the gate to your lantern. Merge it | It's another of the game's big moments. The animation problems are gone, and no jitter showed up on a phone | Randall |
 | 2026-12-30 | **Work on the moments between courses:** the animation, the sound of the gate's playback, and some jitter at the start of Bridge and the Fork | They stood out in full runs on a phone, next to everything else that's been polished | Randall |
 | 2026-12-30 | **The guide passes on all four courses, and its glowing trails stay.** Phase 4 is done | It plays well everywhere, on a controller too. The trails show the parabolas that the jump code makes | Randall |
 | 2026-12-30 | **Your best run lighting the dark is a keep for now, and goes on Low Roof, Bridge and the Fork too** | It landed on the first try on Ledge, and it may make the dark easier to get into for new players. What students say decides the rest | Randall |

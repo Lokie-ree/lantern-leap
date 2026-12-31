@@ -11,7 +11,6 @@ This page is only what's left. What was built, and what each playtest showed, is
 The tag comes last.
 - [ ] **Every Feature is built, or cut with a reason.** All 7 in the Brief are built
 - [ ] **Everything works on touch, keyboard and controller,** from the title to the end screen. A controller passed, 2026-12-30 (Randall). A real iPhone still needs a try from the home screen: in the browser, it can't hide the address bar. An Android phone and an iPad both work, and the home screen copy passed on Android, 2026-12-30
-- [ ] **The moments between courses feel right** (round 1 of 2 built 2026-12-30, waiting for Randall's playtest on a phone): the flame's leap, the playback's sound, and no jitter at the start of Bridge and the Fork
 - [ ] **Every check in [CLAUDE.md](../CLAUDE.md) passes** with no errors
 - [ ] **The Question's test is ready to run:** a tally sheet with first time, best time, went again unasked, and what they'd do differently
 - [ ] **The Keep list in the Brief is finished,** with the values behind it
