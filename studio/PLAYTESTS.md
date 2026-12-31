@@ -234,6 +234,14 @@ Phase 4, the twist, 2026-12-29 to 2026-12-30.
   - Playtest 2026-12-30, on all four courses, and on a controller: **Pass.** The trails stay, because they draw the jump's own parabolas
   - Questions for students: with the shadow, is the dark still a challenge? On the Fork, is following it down to a lower route a dare or a trap?
 
+## Between courses
+Phase 5, asked for 2026-12-30 after full runs on a phone.
+- **Round 1 built 2026-12-30.** No course, medal or clock changes. Question for the playtest: does it carry you into the next course, and is it still welcome after ten runs?
+  - The way across: the dark closes in on the gate's flame, the flame leaps over your time on a parabola, and the next course opens out of your lantern. It takes about 2 s, where the plain fade took 1.7
+  - The view used to stop dead at the gate, and on Bridge and the Fork it dropped for a quarter of a second and jumped back. Now it follows you to a stop
+  - The playback's sound: crumbling floor and landings played up to 60 times a second, each one cutting off the last. Now they're softer and spaced out, and the notes are plucked, with no echo to smear them together
+  - The jitter: never seen in a test browser, even slowed down four times. What did show up was a freeze while a course loads, about twice as long on Bridge and the Fork (0.7 s against 0.4 s, slowed down). Every light was drawing its own copy of one picture. They share it now, and all of them load in about 0.15 s. The flame also waits for smooth frames before it leaps
+
 ## Piece gym results
 A skip passes if it saves at least 0.5 s against the way around it. A tier passes if it lands within 1 s of its target.
 

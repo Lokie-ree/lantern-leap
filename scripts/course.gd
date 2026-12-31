@@ -268,6 +268,16 @@ func _set_light(light: int) -> void:
 			bridge.feed(_player.light)
 
 
+## Where the gate's flame is on the screen right now, and where the lantern in your hand is. The flame leaps from
+## one to the other between courses.
+func gate_light() -> Vector2:
+	return _gate.get_global_transform_with_canvas() * Vector2(0.0, -_gate.lantern_height)
+
+
+func runner_light() -> Vector2:
+	return _player.get_global_transform_with_canvas() * Guide.HAND
+
+
 func seconds() -> float:
 	return Run.in_seconds(steps)
 

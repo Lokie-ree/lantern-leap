@@ -26,6 +26,14 @@ const HAIR: float = 0.0002
 @export var play_time: float = 2.0
 ## Stand still for longer than this many seconds and the rest of the wait is left out.
 @export var longest_wait: float = 0.5
+@export_group("Its sound")
+## The notes lead. Landings, falls and crumbling floor play this many decibels softer than they did in your run.
+@export var small_sounds_softer: float = 7.0
+## The big ones, like landing the long jump, only step back a little.
+@export var big_sounds_softer: float = 3.0
+## Your run goes by about five times faster here, so tiles that fell one by one would rattle like a machine. Each
+## small sound waits at least this many seconds before it plays again.
+@export var small_sounds_apart: float = 0.13
 @export_group("The view (tiles)")
 ## How much of the course you see once the view has pulled back, from left to right.
 @export var view_from: float = -2.0
@@ -81,11 +89,15 @@ var _still: float = 0.0
 var _heard: Array[bool] = []
 ## When you passed each lantern, or -1. If it never lights, that's where its silence goes.
 var _passed: Array[float] = []
-## Where the view was when you finished.
+## Where the view was when it started to pull back.
 var _from: Vector2
+## False while the camera still follows you to a stop, in the moment before that.
+var _let_go_of_view: bool = false
 ## True while the stage is set, until everything is put back for the next run.
 var _staged: bool = false
 var _last_spot: Vector2
+## Seconds until each small sound may play again.
+var _resting: Dictionary[String, float] = {}
 
 @onready var _stage: AnimationPlayer = $Stage
 @onready var _tape: AnimationPlayer = $Tape
@@ -176,9 +188,8 @@ func perform() -> void:
 	if _tape.has_animation_library(&""):
 		_tape.remove_animation_library(&"")
 	_tape.add_animation_library(&"", library)
-	_from = _camera.get_screen_center_position()
-	_camera.set_physics_process(false)
-	_camera.limit_enabled = false
+	_resting.clear()
+	_let_go_of_view = false
 	_dark.set_physics_process(false)
 	_staged = true
 	playing = true
@@ -231,7 +242,7 @@ func _roll() -> void:
 ## Your run calls these, at the moments they happened to you.
 func _light(i: int) -> void:
 	_tune[i].catch_fire()
-	Sfx.play_lantern(_tune[i].note)
+	Sfx.pluck_lantern(_tune[i].note)
 
 
 func _miss(i: int) -> void:
@@ -239,15 +250,16 @@ func _miss(i: int) -> void:
 
 
 func _land() -> void:
-	Sfx.play("thump")
+	_play_small("thump")
 
 
 func _fall() -> void:
-	Sfx.play("drop")
+	_play_small("drop")
 
 
 func _let_go(cell: Vector2i) -> void:
-	_crumble.drop(cell)
+	_crumble.drop(cell, false)
+	_play_small("crumble")
 
 
 ## The bridge plays its own chord as it turns solid.
@@ -261,7 +273,13 @@ func _change_bridge(i: int, light: int, open: bool, spent: bool) -> void:
 
 
 func _repeat(sound: String) -> void:
-	Sfx.play(sound)
+	Sfx.play(sound, big_sounds_softer)
+
+
+func _play_small(sound: String) -> void:
+	if _resting.get(sound, 0.0) <= 0.0:
+		_resting[sound] = small_sounds_apart
+		Sfx.play(sound, small_sounds_softer)
 
 
 ## The "bow" animation starts with this: the shadow reaches the gate and becomes you again.
@@ -314,7 +332,9 @@ func _key_change(track: int, value: Variant) -> void:
 		_run.track_insert_key(track, _clock, value)
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
+	for sound: String in _resting:
+		_resting[sound] -= delta
 	if _shadow.visible and _tape.is_playing():
 		# One step behind, so the line never sticks out in front of the shadow.
 		_trail.add_point(_last_spot)
@@ -339,6 +359,11 @@ func _distance() -> float:
 func _set_stage() -> void:
 	if _camera == null:
 		return
+	if pulled_back > 0.0 and not _let_go_of_view:
+		_let_go_of_view = true
+		_from = _camera.get_screen_center_position()
+		_camera.set_physics_process(false)
+		_camera.limit_enabled = false
 	var screen: Vector2 = get_viewport_rect().size
 	var wide: float = screen.x / (_view_width() * TILE)
 	var half_height: float = screen.y / wide / TILE / 2.0
