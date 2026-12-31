@@ -6,6 +6,8 @@ extends Node2D
 ## next course, and after the last one the end screen shows how you did.
 
 const TILE: float = 16.0
+## How the Touch autoload finds the course you're on.
+const GROUP: String = "course"
 
 ## Which way you went, on a course with tiers. "Safe" is the bottom tier.
 enum Route { NONE, SAFE, MIDDLE, TRIED_THE_TOP, FAST }
@@ -76,6 +78,7 @@ var _next: Callable
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	process_physics_priority = 5  # after the player has moved
 	_player.landed.connect(_on_landed)
 	_player.lantern_lit.connect(func(_note: int) -> void: _set_light(_player.light + 1))
