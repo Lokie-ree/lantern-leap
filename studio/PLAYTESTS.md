@@ -241,7 +241,7 @@ Phase 5, asked for 2026-12-30 after full runs on a phone.
   - The view used to stop dead at the gate, and on Bridge and the Fork it dropped for a quarter of a second and jumped back. Now it follows you to a stop
   - The playback's sound: crumbling floor and landings played up to 60 times a second, each one cutting off the last. Now they're softer and spaced out, and the notes are plucked, with no echo to smear them together
   - The jitter: never seen in a test browser, even slowed down four times. What did show up was a freeze while a course loads, about twice as long on Bridge and the Fork (0.7 s against 0.4 s, slowed down). Every light was drawing its own copy of one picture. They share it now, and all of them load in about 0.15 s. The flame also waits for smooth frames before it leaps
-  - Playtest 2026-12-30, on an Android phone: the flame's leap is one of the game's big moments, the animation problems are gone, and no jitter showed up. No verdict yet on the playback's sound, or on ten runs in a row
+  - Playtest 2026-12-30, on an Android phone: the flame's leap is one of the game's big moments, the animation problems are gone, and no jitter showed up. The playback's sound is fine too, so it needs no more tuning. No verdict yet on ten runs in a row
 
 ## Full screen on phones
 - [x] **A home screen copy** with its own icon, which opens full screen on its own

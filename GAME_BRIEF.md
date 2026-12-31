@@ -214,9 +214,17 @@ Steps 1 to 6 are done (2026-12-28). What's left before v0.5 is in `studio/PHASE.
 - Exact tile layouts, Course 2's hanging entrance lip height and width, and medal times. **Medal rule (Randall, 2026-12-29):** gold = the hardest line with no mistakes, silver = you never fell, bronze = you fell once. The overall medal is the lowest of your four course medals, and course medals are collected across runs.
 
 ## Keep
-- **Running and jumping,** as built and measured. They "feel great" (2026-12-25)
+What passed, with the values behind it. The names in code font are settings in the scripts.
+- **Running and jumping,** as built and measured. They "feel great" (2026-12-25). In `player.gd`: `top_speed` 9, `ground_acceleration` 30, `air_acceleration` 15, `jump_height` 3.5, `jump_time` 0.4, `fall_multiplier` 1.5, and 6 steps each of `coyote_steps` and `buffer_steps`
 - **Sound from the first playable room.** It made Ledge "10 times more playable" (2026-12-22)
-- **Ledge's wide gap,** with both rocks, the bridge of light and the hook (2026-12-25). The light stays as part of the course, and isn't the twist (2026-12-28)
+- **Ledge's wide gap,** with both rocks, the bridge of light and the hook (2026-12-25). 8 tiles, with the far side 1 lower. The light stays as part of the course, and isn't the twist (2026-12-28)
+- **Crumbling floor that makes you hurry** (2026-12-27). In `crumble.gd`: `countdown` 0.35 s
+- **One medal rule for every course** (2026-12-29). Gold, silver and bronze: Ledge 9.10, 9.70, 10.60. Low Roof 9.60, 10.30, 11.30. Bridge 11.40, 12.20, 13.60. The Fork 14.40, 16.50, 17.50
+- **The look:** jagged slate, the hooded runner and hanging lanterns, all drawn in code (2026-12-28)
+- **The lights going out** (2026-12-30). About 10 seconds, and the dark waits for you
+- **The gate playing your run back** (2026-12-30). In `gate_show.gd`: `play_time` 2 s
+- **Your best run lighting the dark,** with its glowing trail (2026-12-30, a keep for now until students play). In `dark.gd`: your own light reaches `reach_guided` 5 tiles while it leads, and `reach_fast` 17 without it
+- **The flame's leap between courses** (2026-12-30). In `fade.gd`: `leap_time` 1 s
 
 ## Avoid
 - A miss that restarts the course
