@@ -7,7 +7,10 @@ extends Node
 ## How far off the rhythm may be, in seconds.
 const OFF_BEAT: float = 0.035
 ## What the show has to repeat as often as you did it.
-const BIG_SOUNDS: Array[String] = ["drop", "skip", "spent", "crumble"]
+const BIG_SOUNDS: Array[String] = ["skip", "spent"]
+## What it repeats if you did it, but never faster than this many fixed steps apart.
+const SMALL_SOUNDS: Array[String] = ["thump", "drop", "crumble"]
+const APART: int = 7
 
 
 ## The runners from the other checks, without the checks themselves.
@@ -86,6 +89,9 @@ var _runner: Node
 ## Every sound since the last restart, and when each note played, in fixed steps.
 var _heard: Array[String] = []
 var _beats: Array[int] = []
+## When each small sound last played, and the shortest wait between two of the same.
+var _last: Dictionary[String, int] = {}
+var _closest: int = 9999
 var _step: int = 0
 
 
@@ -147,17 +153,31 @@ func _close() -> void:
 func _forget() -> void:
 	_heard.clear()
 	_beats.clear()
+	_last.clear()
+	_closest = 9999
 	_step = 0
 
 
 func _on_sound(sound: String) -> void:
 	_heard.append(sound)
-	if sound.begins_with("lantern_"):
+	if _is_note(sound):
 		_beats.append(_step)
+	if sound in SMALL_SOUNDS:
+		_closest = mini(_closest, _step - _last.get(sound, -9999))
+		_last[sound] = _step
+
+
+## You play the chime, and the gate plucks it.
+func _is_note(sound: String) -> bool:
+	return sound.begins_with("lantern_") or sound.begins_with("pluck_")
 
 
 func _notes() -> Array[String]:
-	return _heard.filter(func(sound: String) -> bool: return sound.begins_with("lantern_"))
+	var notes: Array[String] = []
+	for sound: String in _heard:
+		if _is_note(sound):
+			notes.append(sound.get_slice("_", 1))
+	return notes
 
 
 func _turn_lights() -> void:
@@ -182,6 +202,7 @@ func _watch(label: String, seconds: float, lit: int) -> void:
 	var notes: Array[String] = _notes()
 	var beats: Array[int] = _beats.duplicate()
 	var big: Array = BIG_SOUNDS.map(func(sound: String) -> int: return _heard.count(sound))
+	var small: Array = ["drop", "crumble"].map(func(sound: String) -> bool: return sound in _heard)
 	var steps: int = _course.steps
 	var scenery: Array = _scenery()
 	var whole: bool = lit == _course._tune.size()
@@ -192,7 +213,8 @@ func _watch(label: String, seconds: float, lit: int) -> void:
 		await get_tree().physics_frame
 	print("%s: the show takes %.2f s" % [label, _step / 60.0])
 	_check("%s: it plays the notes you lit, and no others" % label, _notes() == notes)
-	_check("%s: and the falls, big jumps, bridges and crumbling floor %s" % [label, big], BIG_SOUNDS.map(func(sound: String) -> int: return _heard.count(sound)) == big)
+	_check("%s: and the big jumps and bridges %s" % [label, big], BIG_SOUNDS.map(func(sound: String) -> int: return _heard.count(sound)) == big)
+	_check("%s: and falls and crumbling floor %s, without rattling" % [label, small], ["drop", "crumble"].map(func(sound: String) -> bool: return sound in _heard) == small and _closest >= APART)
 	_check("%s: the deep chord only if every lantern is lit" % label, ("whole_tune" in _heard) == whole)
 	var faster: float = seconds / _show.play_time
 	var on_beat: bool = _beats.size() == beats.size()

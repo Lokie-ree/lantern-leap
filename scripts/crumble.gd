@@ -94,12 +94,13 @@ func _touch(feet: Rect2) -> void:
 			Sfx.play("crackle")
 
 
-## Lets a tile go right now. The gate calls it too, when it plays your run back.
-func drop(cell: Vector2i) -> void:
+## Lets a tile go right now. The gate calls it too, when it plays your run back, and does its own sound.
+func drop(cell: Vector2i, heard: bool = true) -> void:
 	_left.erase(cell)
 	erase_cell(cell)
 	_falling[cell] = 0.0
-	Sfx.play("crumble")
+	if heard:
+		Sfx.play("crumble")
 	fell.emit(cell)
 
 
