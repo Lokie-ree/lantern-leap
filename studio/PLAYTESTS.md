@@ -243,6 +243,11 @@ Phase 5, asked for 2026-12-30 after full runs on a phone.
   - The jitter: never seen in a test browser, even slowed down four times. What did show up was a freeze while a course loads, about twice as long on Bridge and the Fork (0.7 s against 0.4 s, slowed down). Every light was drawing its own copy of one picture. They share it now, and all of them load in about 0.15 s. The flame also waits for smooth frames before it leaps
   - Playtest 2026-12-30, on an Android phone: the flame's leap is one of the game's big moments, the animation problems are gone, and no jitter showed up. No verdict yet on the playback's sound, or on ten runs in a row
 
+## Full screen on phones
+- [x] **A home screen copy** with its own icon, which opens full screen on its own
+  - Chrome's message about leaving full screen can't be turned off by a page, and iPhones don't let a page go full screen at all. The copy never has to ask, so neither gets in the way
+  - Playtest 2026-12-30 on an Android phone: the right way to play on mobile, and the icon beats Godot's default one. **Pass, 2026-12-30.** Not tried on a real iPhone yet
+
 ## Piece gym results
 A skip passes if it saves at least 0.5 s against the way around it. A tier passes if it lands within 1 s of its target.
 

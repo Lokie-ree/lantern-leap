@@ -19,6 +19,7 @@ func _ready() -> void:
 	get_tree().current_scene = null
 
 	var title: Title = await _open_title()
+	_check("The iPhone line stays hidden everywhere else", not title.get_node("%HomeScreen").visible)
 	_check("With no best, there's no best line", not title.get_node("%Best").visible)
 	await _take_picture("title_first")
 	await _begin("Enter", _key(KEY_ENTER))

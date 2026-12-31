@@ -10,7 +10,7 @@ This page is only what's left. What was built, and what each playtest showed, is
 ## Left before v0.5 (Phase 5, Finish)
 The tag comes last.
 - [ ] **Every Feature is built, or cut with a reason.** All 7 in the Brief are built
-- [ ] **Everything works on touch, keyboard and controller,** from the title to the end screen. A controller passed, 2026-12-30 (Randall). A real iPhone hasn't been tried yet. An Android phone and an iPad both work
+- [ ] **Everything works on touch, keyboard and controller,** from the title to the end screen. A controller passed, 2026-12-30 (Randall). A real iPhone still needs a try from the home screen: in the browser, it can't hide the address bar. An Android phone and an iPad both work, and the home screen copy passed on Android, 2026-12-30
 - [ ] **Every check in [CLAUDE.md](../CLAUDE.md) passes** with no errors
 - [ ] **The Question's test is ready to run:** a tally sheet with first time, best time, went again unasked, and what they'd do differently
 - [ ] **The Keep list in the Brief is finished,** with the values behind it
@@ -21,6 +21,8 @@ After the tag, no more changes before January 5.
 
 ## When students play
 **The Question:** if nobody explains anything, will players keep finding faster ways through, and go again to try them? It's a yes if at least 3 of 5 start another run unasked, and can then name one thing they'll do differently. Write down their words.
+
+**Before the first run:** on a phone, add the game to the home screen and play from there. On an iPhone, that copy starts with no saved times.
 
 **Watch, and don't explain:**
 - Do they find the short hop on their own? The first new player hadn't after about 5 runs
