@@ -44,6 +44,8 @@ var _lit: bool = false
 @onready var _lantern: Control = %Lantern
 @onready var _best: Label = %Best
 @onready var _begin: Label = %Begin
+## How to get full screen on an iPhone.
+@onready var _home_screen: Label = %HomeScreen
 
 
 func _ready() -> void:
@@ -57,6 +59,7 @@ func _ready() -> void:
 	if best != -1:
 		_best.text = "Best %.2f" % Run.in_seconds(best)
 	asleep = DisplayServer.is_touchscreen_available()
+	_home_screen.visible = _in_iphone_browser()
 
 
 func _physics_process(_delta: float) -> void:
@@ -102,6 +105,12 @@ func _asked_for(place: String) -> bool:
 	if OS.has_feature("web"):
 		return str(JavaScriptBridge.eval("window.location.hash", true)) == "#" + place
 	return place in OS.get_cmdline_user_args()
+
+
+## True on an iPhone, unless the game was opened from the home screen. No web page can go full screen in an
+## iPhone's browser, but a copy on the home screen opens without the address bar.
+func _in_iphone_browser() -> bool:
+	return OS.has_feature("web") and bool(JavaScriptBridge.eval("/iPhone|iPod/.test(navigator.userAgent) && !navigator.standalone", true))
 
 
 func _course_asked_for() -> CourseData:
