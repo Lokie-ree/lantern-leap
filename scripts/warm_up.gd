@@ -26,7 +26,7 @@ func _ready() -> void:
 	if _unshaded == null:
 		_unshaded = CanvasItemMaterial.new()
 		_unshaded.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
-	for look: CanvasItemMaterial in [null, _unshaded] as Array[CanvasItemMaterial]:
+	for look: Material in [null, _unshaded, Fade.cover_look()] as Array[Material]:
 		for layer: int in [1, LIT_LAYER] as Array[int]:
 			var speck := Node2D.new()
 			speck.material = look

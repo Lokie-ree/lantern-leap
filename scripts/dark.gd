@@ -45,6 +45,9 @@ const SKY := Color(0.0065, 0.009, 0.0155)
 ## still make out the whole course.
 @export var stage_dim: Color = Color(0.32, 0.35, 0.46)
 
+## The one soft picture every light shares. A picture each made the bigger courses freeze for longer as they loaded.
+static var _soft: GradientTexture2D
+
 var on: bool = false
 ## 0 = just your lantern, 1 = the longest reach.
 var fill: float = 0.0
@@ -118,8 +121,20 @@ static func sky(dark: bool) -> Color:
 	return SKY if dark else ProjectSettings.get_setting("rendering/environment/defaults/default_clear_color")
 
 
-## A soft round light. Its texture is a gradient made in code, so there's no image file.
+## A soft round light.
 static func make_light(color: Color, energy: float) -> PointLight2D:
+	if _soft == null:
+		_soft = _make_soft()
+	var light := PointLight2D.new()
+	light.texture = _soft
+	light.color = color
+	light.energy = energy
+	light.range_item_cull_mask = CAVE | RUNNER
+	return light
+
+
+## Its texture is a gradient made in code, so there's no image file.
+static func _make_soft() -> GradientTexture2D:
 	var gradient := Gradient.new()
 	gradient.offsets = PackedFloat32Array([0.0, 0.55, 1.0])
 	gradient.colors = PackedColorArray([Color.WHITE, Color(0.55, 0.55, 0.55), Color.BLACK])
@@ -130,9 +145,4 @@ static func make_light(color: Color, energy: float) -> PointLight2D:
 	texture.fill = GradientTexture2D.FILL_RADIAL
 	texture.fill_from = Vector2(0.5, 0.5)
 	texture.fill_to = Vector2(1.0, 0.5)
-	var light := PointLight2D.new()
-	light.texture = texture
-	light.color = color
-	light.energy = energy
-	light.range_item_cull_mask = CAVE | RUNNER
-	return light
+	return texture

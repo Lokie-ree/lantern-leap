@@ -65,8 +65,7 @@ func prepare(course: CourseData) -> void:
 	_trail.clear_points()
 	if _path != null:
 		_stand(0)
-		for part: Node2D in [_shadow, _light, _wake]:
-			part.reset_physics_interpolation()
+		_settle()
 
 
 ## True once there's a run to follow.
@@ -82,9 +81,12 @@ func record(player: Player) -> void:
 
 ## Call this every fixed step, moving or not. Step 1 is your first move.
 func follow(steps: int, dark: bool) -> void:
+	var hidden: bool = not visible
 	visible = dark and leads()
-	if leads():
+	if visible:
 		_stand(steps - 1)
+		if hidden:
+			_settle()
 
 
 ## You finished. A run in the light that counts becomes the one to follow, if it's the fastest yet.
@@ -94,6 +96,12 @@ func finish(keep: bool) -> void:
 	_leaving = create_tween()
 	_leaving.tween_method(_set_presence, 1.0, 0.0, leave_time)
 	_leaving.tween_callback(hide)
+
+
+## It just appeared somewhere new, so don't draw it sliding there.
+func _settle() -> void:
+	for part: Node2D in [_shadow, _light, _wake]:
+		part.reset_physics_interpolation()
 
 
 func _stand(step: int) -> void:
