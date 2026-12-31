@@ -229,6 +229,10 @@ Phase 4, the twist, 2026-12-29 to 2026-12-30.
 - **The lights go out** (built 2026-12-29): with a medal on every course in the light, the end screen's lanterns go out one by one, then the gate, until there's only the runner's lantern. It grows and finds four unlit ones, and the dark stays until you press jump. Once ever. Round 1 played 2026-12-30: works, but the dark was too quick and too careful. Round 2 of 2 built the same day: about 10 seconds from the finish to the whole dark cave, which now waits for you. After that the switch glows there, and it shows your bests in the other cave. `#lights` on the end of the web address plays the moment with made-up medals and a save of its own
   - Playtest 2026-12-30, round 2: once it's fully dark, it makes you want to go in. The easiest call of the project so far. **Keep, 2026-12-30**
   - Question for students: without being told anything, do they try the switch, or start a run in the dark?
+- **Your best run lights the dark** (built 2026-12-30, round 1): a shadow of you carries a lantern along your best run in the light, at its exact speed, and never waits. Your own light reaches 5 tiles at most while it leads, where it was 17 at top speed. It leaves a glowing trail. Bests from before this have a time but no path, so the next finished run in the light becomes the guide, even a slower one. After that, only a faster run replaces it
+  - Playtest 2026-12-30, on Ledge: it landed on the first try, and may make the dark easier to get into for new players. **Keep** for now
+  - Playtest 2026-12-30, on all four courses, and on a controller: **Pass.** The trails stay, because they draw the jump's own parabolas
+  - Questions for students: with the shadow, is the dark still a challenge? On the Fork, is following it down to a lower route a dare or a trap?
 
 ## Piece gym results
 A skip passes if it saves at least 0.5 s against the way around it. A tier passes if it lands within 1 s of its target.
@@ -255,3 +259,5 @@ Two per target, then keep, cut or park.
 | The lights going out | 2 | **Keep**, 2026-12-30 |
 | The gate performing your run | 1 | **Keep**, 2026-12-30 |
 | The same show on the other three courses | 1 | **Keep**, 2026-12-30 |
+| Your best run lighting the dark, on Ledge | 1 | **Keep** for now, 2026-12-30 |
+| The same guide on the other three courses | 1 | **Keep**, 2026-12-30 |

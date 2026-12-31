@@ -4,6 +4,8 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-30 | **The guide passes on all four courses, and its glowing trails stay.** Phase 4 is done | It plays well everywhere, on a controller too. The trails show the parabolas that the jump code makes | Randall |
+| 2026-12-30 | **Your best run lighting the dark is a keep for now, and goes on Low Roof, Bridge and the Fork too** | It landed on the first try on Ledge, and it may make the dark easier to get into for new players. What students say decides the rest | Randall |
 | 2026-12-30 | **Phase 4 reopens for one more piece: your best run in the light guides you through the dark.** Build it on Ledge first, to test. Courses and medal times stay frozen | The invitation into the dark is strong, but there isn't much new once you're inside. Students play in a few days, and this is a time for bold ideas, not careful ones | Randall |
 | 2026-12-30 | **Trim the docs, and make them more helpful to anyone new to the repo** | They had grown long, and things get missed in long docs | Randall |
 | 2026-12-30 | **The gate's show passes on Low Roof, Bridge and the Fork,** so all four courses have it | All four moments feel helpful and special, and may help newer players spot their own mistakes much faster | Randall |

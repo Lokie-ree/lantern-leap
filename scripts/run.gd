@@ -36,7 +36,8 @@ var count: int = 0
 var dark_shown: bool = false
 ## The kind of device that was used last.
 var latest_input: String = ""
-## One entry per course: {"version": 1, "lit": 546, "dark": 592}. Times are in fixed steps.
+## One entry per course: {"version": 1, "lit": 546, "dark": 592, "path": "..."}. Times are in fixed steps. The path
+## is the run in the light that guides you through the dark.
 var _courses: Dictionary = {}
 ## Your best runs, with every split, so you can be compared partway through:
 ## {"courses": "ledge 1, low_roof 1, ...", "lit": [546, 569, 676, 822], "dark": [...]}
@@ -189,6 +190,22 @@ func finish_course(course: CourseData, dark: bool, steps: int) -> bool:
 	_courses[course.key()] = entry
 	_write_save()
 	return before != -1
+
+
+## Your fastest run in the light that was written down, to follow in the dark. Null if there isn't one yet.
+func path(course: CourseData) -> RunPath:
+	return RunPath.unpack(_entry(course).get("path"))
+
+
+## Call this after finish_course. Bests from before paths were saved have a time and no path, so this compares
+## runs with the path, not with your best: the first one always counts.
+func keep_path(course: CourseData, run: RunPath) -> void:
+	var before: RunPath = path(course)
+	var entry: Dictionary = _entry(course)
+	if entry.is_empty() or (before != null and run.size() >= before.size()):
+		return
+	entry["path"] = run.pack()
+	_write_save()
 
 
 ## This course's entry, or an empty one if it's from another version of the course.

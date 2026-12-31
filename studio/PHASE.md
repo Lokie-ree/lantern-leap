@@ -1,22 +1,16 @@
 # Lantern Leap: where it stands
 
-**Phase:** 4 of 5, One twist. Reopened 2026-12-30 for one more piece (see the [decision log](DECISIONS.md)). The rest of the game is built, painted and [live](https://lantern-leap-tau.vercel.app).
-**Gate:** Randall has played the piece below and said keep or cut. Then Phase 5, Finish.
+**Phase:** 5 of 5, Finish. Phase 4 passed 2026-12-30. The game is built, painted and [live](https://lantern-leap-tau.vercel.app).
+**Gate:** every box below is checked.
 **Next stop:** v0.5, before students play it. They're back on January 5, 2027.
-**Rule:** only the piece below goes in. The courses and medal times are frozen until students have played, unless something is broken. New ideas go to the parking lot in the [Game Brief](../GAME_BRIEF.md).
+**Rule:** nothing new goes in. The courses and medal times are frozen until students have played, unless something is broken. New ideas go to the parking lot in the [Game Brief](../GAME_BRIEF.md).
 
 This page is only what's left. What was built, and what each playtest showed, is in [PLAYTESTS.md](PLAYTESTS.md). Both have spoilers.
 
-## The open piece: your best run lights the dark
-In the dark, a shadow of you carries a lantern along your best run in the light, and lights the cave as it goes. Keep up and you can see. Fall behind and you're in the dark until you catch it.
-- [ ] **On Ledge first,** for Randall to test. 2 tune rounds, 0 used, then keep or cut
-  - Questions for the playtest: does it make the dark too easy? Does following it feel better, or worse, than finding your own way?
-- [ ] **If it's a keep,** decide whether the other three courses get it
-
 ## Left before v0.5 (Phase 5, Finish)
-Every box gets checked in Finish, once Phase 4 passes. The tag comes last.
+The tag comes last.
 - [ ] **Every Feature is built, or cut with a reason.** All 7 in the Brief are built
-- [ ] **Everything works on touch, keyboard and controller,** from the title to the end screen. Randall has tried a controller. A real iPhone hasn't been tried yet. An Android phone and an iPad both work
+- [ ] **Everything works on touch, keyboard and controller,** from the title to the end screen. A controller passed, 2026-12-30 (Randall). A real iPhone hasn't been tried yet. An Android phone and an iPad both work
 - [ ] **Every check in [CLAUDE.md](../CLAUDE.md) passes** with no errors
 - [ ] **The Question's test is ready to run:** a tally sheet with first time, best time, went again unasked, and what they'd do differently
 - [ ] **The Keep list in the Brief is finished,** with the values behind it
@@ -35,6 +29,8 @@ After the tag, no more changes before January 5.
 - On the Fork, can they tell where each route goes, and why the last bridge went dark?
 - When the gate plays their run back, does a missed lantern make them want to fix it? Is the show still welcome after ten runs?
 - After the lights go out, do they try the switch, or start a run in the dark?
+- In the dark, do they follow the shadow of their best run? Is the dark still a challenge with it, or too easy?
+- On the Fork, if their best run in the light fell to a lower route, the shadow goes there too. Is that a dare or a trap?
 - Do they keep restarting at the Fork? If so, the choices are a cheaper miss, or a restart that goes back to the current course (that one changes the Brief)
 
 **Ask afterwards:**
@@ -52,10 +48,9 @@ After the tag, no more changes before January 5.
 - Polish ideas, not decided: more punch for the bridge opening, the long jump and a new best. Steps and landings that vary a little. How many lanterns you lit, on the end screen. Crisper art on tablets
 
 ## Passed gates
+- **Phase 4, One twist:** the lights going out, and your best run lighting the dark on every course, passed 2026-12-30
 - **Phase 3, Tune and juice:** the last piece, the gate playing back your run on every course, passed 2026-12-30
 - **Phase 2, Core slice:** Ledge passed by Randall 2026-12-25, with the twist pick moved later
 - **Phase 1, Brief:** approved by Randall 2026-12-18, reopened the same day to add course depth, and re-approved 2026-12-21
-
-Phase 4 is open again. Its first piece, the lights going out, is a keep (2026-12-30).
 
 The finished tune rounds are in [PLAYTESTS.md](PLAYTESTS.md#tune-rounds).
