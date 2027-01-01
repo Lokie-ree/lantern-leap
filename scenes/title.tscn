@@ -80,5 +80,5 @@ offset_top = -37.0
 offset_bottom = -20.0
 theme_override_colors/font_color = Color(0.55, 0.61, 0.72, 1)
 theme_override_font_sizes/font_size = 12
-text = "For full screen: Share, then Add to Home Screen"
+text = "For full screen: tap the three dots, Share, then Add to Home Screen"
 horizontal_alignment = 1
