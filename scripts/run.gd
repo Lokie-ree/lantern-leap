@@ -54,6 +54,8 @@ func _ready() -> void:
 ## Notes which kind of device is playing, so a time on touch is only compared with others on touch.
 ## _input hears every raw press before the game does, like a listener on window in the browser.
 func _input(event: InputEvent) -> void:
+	if Touch.held:
+		return  # it may only be the tap that brings back full screen
 	# Only presses count. Otherwise letting go of the press that went again would count for the new run.
 	var kind: String = ""
 	if event is InputEventScreenDrag or (event is InputEventScreenTouch and event.is_pressed()):

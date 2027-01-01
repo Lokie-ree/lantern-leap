@@ -241,12 +241,16 @@ Phase 5, asked for 2026-12-30 after full runs on a phone.
   - The view used to stop dead at the gate, and on Bridge and the Fork it dropped for a quarter of a second and jumped back. Now it follows you to a stop
   - The playback's sound: crumbling floor and landings played up to 60 times a second, each one cutting off the last. Now they're softer and spaced out, and the notes are plucked, with no echo to smear them together
   - The jitter: never seen in a test browser, even slowed down four times. What did show up was a freeze while a course loads, about twice as long on Bridge and the Fork (0.7 s against 0.4 s, slowed down). Every light was drawing its own copy of one picture. They share it now, and all of them load in about 0.15 s. The flame also waits for smooth frames before it leaps
-  - Playtest 2026-12-30, on an Android phone: the flame's leap is one of the game's big moments, the animation problems are gone, and no jitter showed up. No verdict yet on the playback's sound, or on ten runs in a row
+  - Playtest 2026-12-30, on an Android phone: the flame's leap is one of the game's big moments, the animation problems are gone, and no jitter showed up. The playback's sound is fine too, so it needs no more tuning. No verdict yet on ten runs in a row
 
 ## Full screen on phones
 - [x] **A home screen copy** with its own icon, which opens full screen on its own
   - Chrome's message about leaving full screen can't be turned off by a page, and iPhones don't let a page go full screen at all. The copy never has to ask, so neither gets in the way
   - Playtest 2026-12-30 on an Android phone: the right way to play on mobile, and the icon beats Godot's default one. **Pass, 2026-12-30.** Not tried on a real iPhone yet
+
+## Leaving the page mid-run
+- **Built 2026-12-31.** The browser stops sending frames to a hidden page, so the clock always stopped while you were away. But it started again by itself when you came back: 3 seconds with nothing pressed cost 3 seconds. Now the clock, the runner, the crumbling floor and the shadow all wait for your next move, jump or restart. If your first tap only brings back full screen, it doesn't count as a move
+  - Checked by `tests/hold_check.tscn`, and in a test browser on keyboard and touch. No course, medal or save changes. Not tried on a real phone yet
 
 ## Piece gym results
 A skip passes if it saves at least 0.5 s against the way around it. A tier passes if it lands within 1 s of its target.

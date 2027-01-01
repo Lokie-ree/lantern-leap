@@ -3,6 +3,8 @@ extends CanvasLayer
 ## so no other script ever has to ask which one you're playing with. Carried over from Lantern Echo.
 ##
 ## Left half: drag to run. Right half: touch to jump, and keep holding to jump higher.
+##
+## It also holds the game still: while a phone is upright, and when you leave the page in the middle of a run.
 
 @export_group("Thumbstick")
 ## How far your thumb moves before you run. Past this you're at full speed: there's no slow walk.
@@ -35,6 +37,9 @@ extends CanvasLayer
 
 ## True while the dark switch glows and both symbols show on every device, not only on touch screens.
 var calling: bool = false
+## True from when you leave the page mid-run until your next move. Everything waits: the clock, the runner, the
+## crumbling floor and the shadow you're chasing.
+var held: bool = false
 
 var _stick_finger: int = -1
 var _stick_home: Vector2 = Vector2.ZERO
@@ -43,6 +48,10 @@ var _jump_finger: int = -1
 var _canvas: Node2D
 var _view: Vector2
 var _time: float = 0.0
+## True until your first tap after coming back.
+var _just_returned: bool = false
+## The browser's link back to _on_visibility_change. It stops working if nothing holds on to it.
+var _visibility_callback: JavaScriptObject
 
 
 func _ready() -> void:
@@ -54,6 +63,10 @@ func _ready() -> void:
 	_canvas.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR  # for the key names
 	_canvas.draw.connect(_draw_controls)
 	add_child(_canvas)
+	if OS.has_feature("web"):
+		# The same document.addEventListener("visibilitychange", ...) you'd put in a React useEffect.
+		_visibility_callback = JavaScriptBridge.create_callback(_on_visibility_change)
+		JavaScriptBridge.get_interface("document").addEventListener("visibilitychange", _visibility_callback)
 
 
 ## The view's shape follows the screen, and it changes when the page goes full screen.
@@ -63,8 +76,43 @@ func _measure() -> void:
 
 func _process(delta: float) -> void:
 	_time += delta
-	get_tree().paused = _is_upright()
+	_pause_or_play()
 	_canvas.queue_redraw()
+
+
+## Autoloads go before the scene, so the press that ends the wait still counts as a move or a jump.
+func _physics_process(_delta: float) -> void:
+	if held and ["move_left", "move_right", "jump", "restart"].any(func(action: String) -> bool: return Input.is_action_just_pressed(action)):
+		held = false
+		_pause_or_play()
+
+
+func _pause_or_play() -> void:
+	get_tree().paused = held or _is_upright()
+
+
+## The page was hidden (a locked phone, a call, another tab or app) or came back.
+func _on_visibility_change(_args: Array) -> void:
+	if JavaScriptBridge.get_interface("document").hidden:
+		hold()
+
+
+## Freezes a run in progress until your next move. Between runs there's no clock to protect.
+func hold() -> void:
+	var course := get_tree().get_first_node_in_group(Course.GROUP) as Course
+	if course == null or not course.running:
+		return
+	held = true
+	_just_returned = true
+	_let_go()
+	_pause_or_play()
+
+
+## Leaving can drop the page out of full screen, and the page asks for it back on your next tap. That tap shouldn't
+## also be a move. A home screen copy is always full screen, and an iPhone's browser never is, so there it plays.
+func _tap_restores_full_screen() -> bool:
+	return OS.has_feature("web") and bool(JavaScriptBridge.eval(
+		"!window.fromHomeScreen && !document.fullscreenElement && !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)", true))
 
 
 func _notification(what: int) -> void:
@@ -88,6 +136,10 @@ func _input(event: InputEvent) -> void:
 
 
 func _finger_down(finger: int, at: Vector2) -> void:
+	if _just_returned:
+		_just_returned = false  # only ever one tap, even if the browser says no to full screen
+		if held and _tap_restores_full_screen():
+			return
 	if _tap_anywhere():
 		Input.action_press("confirm")
 		Input.action_release("confirm")
