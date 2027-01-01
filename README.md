@@ -2,7 +2,7 @@
 
 A 2D run-and-jump racer made in **Godot 4.7.2**. Run through a dark cave, find a faster way, and go again.
 
-**[Play it in your browser](https://lantern-leap-tau.vercel.app)** on a computer, phone or tablet. There's nothing to install. On a phone, it's best from your home screen, where it fills the whole screen: open the browser's menu (on an iPhone, Share), choose Add to Home Screen, and start it from the lantern icon. On an iPhone that copy keeps its own bests, so add it before you chase times.
+**[Play it in your browser](https://lantern-leap-tau.vercel.app)** on a computer, phone or tablet. There's nothing to install. On a phone, it's best from your home screen, where it fills the whole screen: open the browser's menu (in Safari on an iPhone, tap the menu beside the address, which is three lines on iOS 27 or three dots on iOS 26, then Share, then View More if you see it), choose Add to Home Screen, and start it from the lantern icon. On an iPhone that copy keeps its own bests, so add it before you chase times.
 
 **New here?** Pick what brought you:
 - **I want to play.** Use the link above, then see [Controls](#controls) and [Times and medals](#times-and-medals).
@@ -75,7 +75,7 @@ There are no image or sound files from anywhere else: scripts draw all the art a
 | How wide a gap can be, worked out from the jump | "Measuring stick" in the [Game Brief](GAME_BRIEF.md) (spoilers) |
 
 ## How it's made
-Randall directs the game and makes every creative call. Claude, an AI, writes the code. The whole process is in this repo. Everything here but CLAUDE.md is full of spoilers, so play first:
+Randall directs the game and makes every creative call. Claude, an AI, writes the code. The whole process is in this repo. Everything here but CLAUDE.md and WHAT_I_LEARNED.md is full of spoilers, so play first:
 
 | File | Open it to find out | Length |
 | --- | --- | --- |
@@ -83,6 +83,7 @@ Randall directs the game and makes every creative call. Claude, an AI, writes th
 | [GAME_BRIEF.md](GAME_BRIEF.md) | What the game is trying to do, and the math behind every jump | Long |
 | [studio/DECISIONS.md](studio/DECISIONS.md) | Why something is the way it is: every decision, with its reason | Long, newest first |
 | [studio/PLAYTESTS.md](studio/PLAYTESTS.md) | What was built and tried, course by course, and what didn't work | Long, with a contents list |
+| [studio/WHAT_I_LEARNED.md](studio/WHAT_I_LEARNED.md) | What went right, what went wrong, and where the math is | Medium |
 | [CLAUDE.md](CLAUDE.md) | The rules Claude follows, and the checks to run after a change | Medium |
 
 Lantern Leap is the last of a trilogy, after [Lantern Drift](https://github.com/Lokie-ree/lantern-drift) and [Lantern Echo](https://github.com/Lokie-ree/lantern-echo).
