@@ -132,4 +132,9 @@ func _open_first_course() -> void:
 
 
 func _arrange_cave() -> void:
-	_cave.arrange(size, _lantern.get_global_rect().get_center())
+	var lantern_at: Vector2 = _lantern.get_global_rect().get_center()
+	_cave.arrange(size, lantern_at)
+	# The loading screen's lantern shrinks into this one, so tell the page how far it is from the middle.
+	if OS.has_feature("web"):
+		var above_middle: float = (lantern_at.y / size.y - 0.5) * 100.0
+		JavaScriptBridge.eval("document.documentElement.style.setProperty('--lantern-at', %f)" % above_middle, true)

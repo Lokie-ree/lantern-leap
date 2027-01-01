@@ -106,13 +106,14 @@ out. Only opacity and transform move, because those keep going while Godot is bu
 #status-progress::-webkit-progress-value { background: #ffb84d; }
 #status-progress::-moz-progress-bar { background: #ffb84d; }
 #status.leaving { opacity: 0; pointer-events: none; }
-#status.leaving #status-splash { transform: translateY(max(-62 * 100vw / 576, -62 * 100vh / 288)) scale(0.2); }
+#status.leaving #status-splash { transform: translateY(calc(var(--lantern-at, -21) * 1vh)) scale(0.2); }
 #status.leaving #status-progress { visibility: hidden; }
 @keyframes breathe { from { opacity: 1; } to { opacity: 0.82; } }
 </style>
 <script>
 // Godot's page deletes the loading screen in one frame. This lets it fade into the title first. The lantern goes out
 // as it shrinks into the unlit one hanging above the title, ready for the tap that lights it.
+// title.gd says where that one is (--lantern-at), because it hangs higher once you have a best time.
 document.addEventListener('DOMContentLoaded', function () {
 	var loading = document.getElementById('status');
 	loading.remove = function () {
@@ -201,7 +202,7 @@ document.addEventListener('touchend', function () {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":524772,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":524980,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
