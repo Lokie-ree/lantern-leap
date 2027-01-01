@@ -4,6 +4,7 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2026-12-31 | **The freeze passes.** Merge it | It looks good in testing | Randall |
 | 2026-12-31 | **Leaving the page freezes the run until your next move, and that goes in before v0.5** | The Brief promises it, but the clock started again by itself when you came back, so a phone call could ruin a time | Randall |
 | 2026-12-30 | **The gate's playback sound stays as it is.** Its second tune round isn't needed | The reworked version sounds fine | Randall |
 | 2026-12-30 | **On a phone, playing from the home screen is the right way to play.** The game gets its own lantern icon and opens full screen from there. The browser link still works, and on iPhones the title says how to add it | Chrome's message about leaving full screen annoyed several players, and an iPhone's browser never goes full screen. No page can change either one, but a home screen copy avoids both | Randall |

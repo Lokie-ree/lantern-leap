@@ -250,7 +250,8 @@ Phase 5, asked for 2026-12-30 after full runs on a phone.
 
 ## Leaving the page mid-run
 - **Built 2026-12-31.** The browser stops sending frames to a hidden page, so the clock always stopped while you were away. But it started again by itself when you came back: 3 seconds with nothing pressed cost 3 seconds. Now the clock, the runner, the crumbling floor and the shadow all wait for your next move, jump or restart. If your first tap only brings back full screen, it doesn't count as a move
-  - Checked by `tests/hold_check.tscn`, and in a test browser on keyboard and touch. No course, medal or save changes. Not tried on a real phone yet
+  - Checked by `tests/hold_check.tscn`, and in a test browser on keyboard and touch. No course, medal or save changes
+  - Playtest 2026-12-31: looks good. **Pass, 2026-12-31**
 
 ## Piece gym results
 A skip passes if it saves at least 0.5 s against the way around it. A tier passes if it lands within 1 s of its target.
