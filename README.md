@@ -2,7 +2,7 @@
 
 A 2D run-and-jump racer made in **Godot 4.7.2**. Run through a dark cave, find a faster way, and go again.
 
-**[Play it in your browser](https://lantern-leap-tau.vercel.app)** on a computer, phone or tablet. There's nothing to install. On a phone, it's best from your home screen, where it fills the whole screen: open the browser's menu (in Safari on an iPhone, tap the three dots by the address bar, then Share, and scroll down), choose Add to Home Screen, and start it from the lantern icon. On an iPhone that copy keeps its own bests, so add it before you chase times.
+**[Play it in your browser](https://lantern-leap-tau.vercel.app)** on a computer, phone or tablet. There's nothing to install. On a phone, it's best from your home screen, where it fills the whole screen: open the browser's menu (in Safari on an iPhone, tap the menu beside the address, which is three lines on iOS 27 or three dots on iOS 26, then Share, then View More if you see it), choose Add to Home Screen, and start it from the lantern icon. On an iPhone that copy keeps its own bests, so add it before you chase times.
 
 **New here?** Pick what brought you:
 - **I want to play.** Use the link above, then see [Controls](#controls) and [Times and medals](#times-and-medals).
