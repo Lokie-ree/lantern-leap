@@ -1,55 +1,72 @@
 # Lantern Leap: what I learned
 
-> **Draft, waiting for Randall's annotations.** Claude drafted the facts from `GAME_BRIEF.md`, `DECISIONS.md`, `PLAYTESTS.md`, the scripts and PRs 1 to 53. The **My take** lines come from Randall's reflection on 2027-01-01, lightly tidied.
-
-**Spoilers:** tricks and shortcuts are in here. [Play the game](https://lantern-leap-tau.vercel.app) first.
+> Facts drafted by Claude from `GAME_BRIEF.md`, `DECISIONS.md`, `PLAYTESTS.md`, the scripts and PRs 1 to 54. The **My take** lines and the questions are Randall's own words, lightly tidied, from notes handwritten on a printed Brief and a reflection on 2027-01-01. No tricks or shortcuts are given away here.
 
 ## The prototype in one paragraph
 Lantern Leap is a small 2D run-and-jump racer made in Godot 4.7.2, planned from December 18, 2026 and built from December 21 to 31. It's the last of the Lantern trilogy. You run four courses through a dark cave. The first three each teach one trick, and the last one, the Fork, asks for all of them. You learn the courses in the light, then run them in the dark, where a shadow of your best run carries a lantern ahead of you. It plays on touch, keyboard and controller, in the browser.
 
 ## Did it answer the Question?
-*If nobody explains anything, will players keep finding faster ways through, and go again to try them?*
+**Not yet.** Students haven't played, and only they can answer it. The Question stays off this page until they have, because knowing what we're watching for could change how they play.
 
-**Not yet.** Students play v0.5 after the break, and their session decides it. It's a yes if at least 3 of 5 start another run without being asked, and can then name one thing they'll do differently.
-
-The one sign so far: the first new player went from over 100 seconds to about 70 within 10 runs with no coaching, and asked for more courses.
+**My take:** I think so. But it's a hunch and not a verified fact, and AI won't help me here. If I had to call it today, I'd vote yes. I wish I could predict what they'll say, but I'll have to wait.
 
 ## What I noticed about how I work
 **My take:** Every move I make, whether I'm directing a game or designing a lesson, begins with the end in mind. Then I track progress, adjust, ship, and expect feedback so I can improve the work.
 
-Where that shows up in this game:
-
-| The habit | In Lantern Leap |
+| The habit | Where it shows up in Lantern Leap |
 | --- | --- |
-| **Begin with the end in mind** | The Fork was designed first, and the other three courses lead into it |
+| **Begin with the end in mind** | The last course was designed first, and the other three lead into it |
 | **Track progress** | One page says what's left, and every decision is logged with its reason |
 | **Adjust** | Two tune rounds for each target, then keep it, cut it or park it |
-| **Ship** | 52 merged pull requests, each one small, and a link anyone can open |
-| **Expect feedback** | The Question's test and the student tally sheet were written before students play |
+| **Ship** | More than 50 small changes merged, and a link anyone can open |
+| **Expect feedback** | The student playtest was planned before the game was finished |
 
-**My take:** I noticed how much fun I was having. I highlighted and annotated first, before deciding what I wanted to say about it, and I started asking myself questions.
+**My take:** I highlighted and annotated what stood out before I thought about what I wanted to say. Then I noticed how much fun I was having, and that I was starting to ask myself questions.
+
+## Questions I wrote in the margins
+The questions are mine. Claude looked up the answers in the project's notes and code.
+
+| I asked | What the project shows |
+| --- | --- |
+| **Shortcuts exist in games. Why can't I accept shortcuts when I partner with AI, if it can build the whole thing?** | I drew an arrow from this one to the line that says learning is the point of this prototype |
+| **Depth comes from many small choices. Why is that so complicated to put into motion?** | Every choice has to be worth making. If one way is always best, there's no choice left. The first drawings had shortcuts that saved no time at all |
+| **Why would anyone think of timing a course with a scripted runner?** | It runs the same way every time. So when the time changes, it's the course that changed, not the player |
+| **The Brief was approved, then reopened the same day. What happened?** | The courses were too simple. Three more days of planning gave them more than one good way through |
+| **The twist took a whole week to pick. Why?** | A different idea was tried first. The four courses had to be joined into one run before the right one was clear |
+| **All four courses were painted in one day. Really?** | Yes. Scripts draw the rock, so once one course looked right, the other three could use the same tiles |
+| **How could sound be related to math?** | A note is a sine wave. Multiply its frequency by 2 and it goes up an octave. The fade at the end is an exponential |
+| **Was the sound not good before? What made it better the second time?** | Every course played the same first notes. Now each one has its own tune, because we decided what the sound had to say first |
+| **Brain fatigue? Even for a math teacher who knows code?** | Yes. By December 29, the number of decisions had worn me out |
+| **Might some players need text?** | Still open. The game explains nothing on purpose, and the playtest will show whether that leaves anyone behind |
 
 ## What went right
-- **Testing pieces before painting courses.** The first paper layouts had shortcuts that saved no time. Each obstacle then got built and timed on its own first
-- **Going bolder on the big moments.** The lights going out was too careful in round 1. Round 2 was the easiest decision of the project
-- **Every big idea found a job.** `AnimationPlayer` sat unused until the gate started playing your run back
+- **Moving the next prototype to after the student playtest.** It made room for everything, and no planned feature was cut. **"Best decision I made all holiday."**
+- **Testing pieces before painting courses.** Each obstacle was built and timed on its own first. **"Initial hypotheses are sometimes no better than a guess!"**
+- **Going bolder on a big moment.** Round 1 was way too conservative. Round 2 was the easiest decision of the project. **"Keep going!"**
 
 ## What went wrong, and what I'd do differently
-- **Ledge was too shallow at first:** the same 9.03 seconds five runs in a row. *Next time: ask what's left to improve after the first clean run*
+- **The first course was too shallow:** the same 9.03 seconds, five runs in a row. *Next time: ask what's left to improve after the first clean run*
 - **Sound was designed too early,** before the game had a story for it to tell. *Next time: decide what the sound has to say first*
-- **A rule in the Brief went unbuilt until the last day.** Leaving the page was meant to freeze the run, and it didn't until PR 53. Echo had the same kind of gap. *Next time: give every Brief rule a test when it's written*
+- **Something we planned to learn was nearly missed.** `AnimationPlayer` was in the Brief, but sat unused until December 30. *Next time: check the Brief's learning goals at every gate, not only at the end*
+- **A rule in the Brief went unbuilt until the last day.** Leaving the page was meant to freeze the run, and it didn't. *Next time: give every Brief rule a test when it's written*
 
-## Math and reading, in a real project
-**My take:** Basic math, reading, writing, critical thinking and problem solving are still required, even in the age of AI. I read and write far more now than I did in school.
+**My take:** The light that leads you through the dark is safe for non-gamers, but it could be boring for hardcore gamers.
 
-| Skill | Where to find it here |
+## Math tells a story
+**My take:** Math becomes code, code becomes sound, and sound becomes a story. It also runs in reverse, from the story back to the math, like an inverse function. And parabolas are not the only functions in the game.
+
+We worked in that reverse direction. We chose the story first, or how high a jump should feel, then found the math that makes it happen.
+
+| Math | Where to find it |
 | --- | --- |
 | **Parabolas** | Every jump, and the glowing trail in the dark that draws them. `scripts/player.gd`, `scripts/guide.gd` |
 | **Working backward from a formula** | Pick how high and how long a jump is, and gravity and take-off speed follow. `_jump` in `scripts/player.gd` |
-| **Rate, distance and time** | How wide a gap can be, and how many hundredths of a second you have to jump it. "Measuring stick" in the Brief |
-| **Sine, cosine and the distance formula** | The runner's stride and the cracks in the rock. `tools/make_runner.gd`, `tools/make_slate_tiles.gd` |
-| **Reading a technical document** | The README, which starts with "New here?" |
-| **Reading tables and diagrams** | The course tables in the Brief, and Godot's editor itself |
+| **Exponentials** | How a note fades, and how each half step raises its pitch. `scripts/tone.gd`, `scripts/sfx.gd` |
+| **Sine and cosine** | Every sound wave, and the runner's stride. `scripts/tone.gd`, `tools/make_runner.gd` |
+| **The distance formula** | The cracks in the rock. `tools/make_slate_tiles.gd` |
+| **Rate, distance and time** | How wide a gap can be. "Measuring stick" in the Brief (spoilers) |
+
+**My take:** Basic math, reading, writing, critical thinking and problem solving are still required, even in the age of AI. I read and write way more now than I did in school.
 
 **Where do I start?** Make one change and see what happens. The README's [Your first change](../README.md#your-first-change) walks through it.
 
@@ -65,7 +82,9 @@ The first four are the ones this prototype was built to teach.
 | **Pausing the tree** (`get_tree().paused`) | Everything waits when you leave the page | One `isPaused` value in context |
 | **Inheritance** | The title and the end screen share one painted cave | A base class with two children |
 
-The Brief also listed `Timer` nodes as a habit to build, and the scripts never use one. The crumbling floor counts fixed steps instead, so every device gets the same race.
+**My take:** They all feel like mine, because I remember the concepts from web dev. I want more time with Camera2D. It seems like it would help with 3D in the future, and I want to master 2D complexity before 3D.
 
 ## What's next
-Students play v0.5, and what they say shapes v1.0: course select, a pause menu, settings and fuller audio. Parked ideas are in the [Game Brief](../GAME_BRIEF.md#parking-lot).
+Students play v0.5, and what they say shapes v1.0: course select, a pause menu, settings and fuller audio. Parked ideas are in the [Game Brief](../GAME_BRIEF.md#parking-lot) (spoilers).
+
+**My take:** I wonder how *deep* level design actually is. After this, maybe a new genre and feel.

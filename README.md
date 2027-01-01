@@ -75,7 +75,7 @@ There are no image or sound files from anywhere else: scripts draw all the art a
 | How wide a gap can be, worked out from the jump | "Measuring stick" in the [Game Brief](GAME_BRIEF.md) (spoilers) |
 
 ## How it's made
-Randall directs the game and makes every creative call. Claude, an AI, writes the code. The whole process is in this repo. Everything here but CLAUDE.md is full of spoilers, so play first:
+Randall directs the game and makes every creative call. Claude, an AI, writes the code. The whole process is in this repo. Everything here but CLAUDE.md and WHAT_I_LEARNED.md is full of spoilers, so play first:
 
 | File | Open it to find out | Length |
 | --- | --- | --- |
@@ -83,6 +83,7 @@ Randall directs the game and makes every creative call. Claude, an AI, writes th
 | [GAME_BRIEF.md](GAME_BRIEF.md) | What the game is trying to do, and the math behind every jump | Long |
 | [studio/DECISIONS.md](studio/DECISIONS.md) | Why something is the way it is: every decision, with its reason | Long, newest first |
 | [studio/PLAYTESTS.md](studio/PLAYTESTS.md) | What was built and tried, course by course, and what didn't work | Long, with a contents list |
+| [studio/WHAT_I_LEARNED.md](studio/WHAT_I_LEARNED.md) | What went right, what went wrong, and where the math is | Medium |
 | [CLAUDE.md](CLAUDE.md) | The rules Claude follows, and the checks to run after a change | Medium |
 
 Lantern Leap is the last of a trilogy, after [Lantern Drift](https://github.com/Lokie-ree/lantern-drift) and [Lantern Echo](https://github.com/Lokie-ree/lantern-echo).
