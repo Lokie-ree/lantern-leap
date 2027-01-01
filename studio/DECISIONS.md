@@ -4,6 +4,7 @@ One line per call Randall makes. Newest first. Don't re-open a logged decision u
 
 | Date | Decision | Why | Decided by |
 | --- | --- | --- | --- |
+| 2027-01-01 | **Tag v0.5.** Trying the home screen copy on an iPhone moves to the student playtest | The game, the checks and the "What I learned" note are done. Students' own iPhones will answer more than one borrowed phone could | Randall |
 | 2027-01-01 | The loading screen shows the game's own picture, which shrinks into its place on the title | Godot's gray screen and the hard cut to the title looked unpolished, and it's the first thing players see | Randall |
 | 2026-12-31 | **The freeze passes.** Merge it | It looks good in testing | Randall |
 | 2026-12-31 | **Leaving the page freezes the run until your next move, and that goes in before v0.5** | The Brief promises it, but the clock started again by itself when you came back, so a phone call could ruin a time | Randall |
